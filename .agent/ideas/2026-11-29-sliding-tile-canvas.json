@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "name": "sliding-tile-canvas",
+  "description": "拖拽滑块瓦片式个人主页生成器",
+  "tagline": "Tile Your Story",
+  "interaction": "拖拽画布上的瓦片模块，像玩滑块拼图一样自由重排个人主页。松手瞬间瓦片智能吸附补位，版式实时流转成型。每次滑动都是一次独特的自我表达。",
+  "directory": "seeds/sliding-tile-canvas/",
+  "status": "incubated"
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sliding Tile Canvas · 滑块拼图画布</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- === 流体渐变背景 === -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- === 主容器 === -->
+  <main class="shell">
+    <header class="shell-head">
+      <div class="head-left">
+        <h1 class="title">Sliding <span>Tile</span> Canvas</h1>
+        <p class="subtitle">滑块拼图画布 · 弹簧物理驱动的十五格谜题</p>
+      </div>
+      <div class="head-right">
+        <div class="theme-dots" id="themeDots" title="切换氛围配色"></div>
+      </div>
+    </header>
+
+    <!-- === HUD 控制台 === -->
+    <section class="hud glass">
+      <div class="hud-stat">
+        <span class="stat-label">MOVES</span>
+        <span class="stat-value mono" id="statMoves">0</span>
+      </div>
+      <div class="hud-stat">
+        <span class="stat-label">TIME</span>
+        <span class="stat-value mono" id="statTime">00:00</span>
+      </div>
+      <div class="hud-stat">
+        <span class="stat-label">BEST</span>
+        <span class="stat-value mono" id="statBest">—</span>
+      </div>
+      <div class="hud-seg" id="sizeSeg" role="group" aria-label="棋盘尺寸">
+        <button class="seg-btn" data-size="3">3×3</button>
+        <button class="seg-btn is-active" data-size="4">4×4</button>
+        <button class="seg-btn" data-size="5">5×5</button>
+      </div>
+      <button class="hud-btn" id="btnShuffle">⤨ 打乱</button>
+      <button class="hud-btn ghost" id="btnReset">↺ 复位</button>
+    </section>
+
+    <!-- === 画布舞台 === -->
+    <section class="stage glass">
+      <canvas id="board"></canvas>
+      <div class="win-veil" id="winVeil">
+        <div class="win-card glass">
+          <div class="win-glyph">◈</div>
+          <div class="win-title">PATTERN LOCKED</div>
+          <div class="win-sub mono" id="winDetail">—</div>
+          <button class="hud-btn" id="btnAgain">再来一局</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hint">
+      <span>点击同行 / 同列滑块整排推移</span>
+      <span class="dot">·</span>
+      <span>方向键操控空位</span>
+      <span class="dot">·</span>
+      <span>拖拽滑动同样有效</span>
+    </footer>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

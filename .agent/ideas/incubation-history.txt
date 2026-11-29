@@ -240,3 +240,4 @@ fragment-type-poster
 pixel-chess-desk
 stem-waveform-mixer
 voice-botanical-print
+sliding-tile-canvas

@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Sliding Tile Canvas 滑块拼图画布',
+      description: '沉浸式 Canvas 滑块拼图（十五格谜题）。弹簧-阻尼物理驱动每枚滑块的非线性推移与回弹，点击/拖拽/方向键整排推移、空位呼吸微光、洗牌弹簧散开动画、胜利波能震颤与粒子礼花，3×3/4×4/5×5 三档尺寸与最佳步数记录，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/sliding-tile-canvas/index.html',
+      tags: ['Interactive', 'Game', 'Canvas', 'Micro-interaction'],
+      icon: '⊞',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'game'
+    },
+    {
       title: 'Stem Waveform Mixer 分轨波形混音台',
       description: '沉浸式分轨波形混音台。Web Audio 实时合成六大分轨（底鼓/军鼓/踩镲/贝斯/琶音主音/和声垫），每轨独立活体波形、发光电平表、音量推子与静音/独奏，主总线巨幅镜像波形、16 步节拍指示、BPM 实时变速与点击涟漪冲击波，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
       path: '/seed/seeds/stem-waveform-mixer/index.html',
