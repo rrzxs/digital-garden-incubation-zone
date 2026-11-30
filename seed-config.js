@@ -2570,6 +2570,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'animation'
+    },
+    {
+      title: 'Waveform Scope 波形示波镜',
+      description: '沉浸式波形示波镜微交互体验。光标即探针——移动实时调制频率与幅值，弹簧物理十字线追随、点击注入冲击波涟漪扰动波形、双击巨浪脉冲，示波/利萨如/频谱/粒子四种模式 × 五种波形发生器 × 谐波余晖，Web Audio 信号监听音与冻结扫描，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/waveform-scope/index.html',
+      tags: ['Interactive', 'Waveform', 'Micro-interaction', 'Canvas'],
+      icon: '∿',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'visual'
     }
   ]);
 

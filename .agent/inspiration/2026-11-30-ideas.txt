@@ -1,0 +1,7 @@
+waveform-scope - 麦克风音频实时频谱与节拍网格可视化工具
+dither-chessboard - 可拖拽像素棋盘式个人卡片陈列布局生成器
+morph-sphere-lab - 蜡纹等高线变形球着色器艺术生成器
+shape-clock - 几何图形拼贴动态时钟桌面微应用
+note-stamper - 印章档案风阅读笔记摘录与批注工具
+particle-rain-field - 线框揭示与粒子雨3D氛围场景模拟器
+slide-tile-framer - 滑动瓦片式作品排版与定价卡互动组件

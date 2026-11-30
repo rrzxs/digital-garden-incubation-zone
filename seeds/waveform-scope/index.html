@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waveform Scope · 波形示波镜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="abyss">
+  <!-- ====== 流体渐变背景层 ====== -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="blob blob--1"></div>
+    <div class="blob blob--2"></div>
+    <div class="blob blob--3"></div>
+    <div class="blob blob--4"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ====== 顶部导航 ====== -->
+  <header class="top-bar glass">
+    <div class="top-bar__brand">
+      <span class="brand-sine" aria-hidden="true">∿</span>
+      <span class="brand-name">WAVEFORM<br />SCOPE</span>
+    </div>
+    <nav class="top-bar__nav">
+      <button class="nav-chip is-active" data-mode="scope">示波</button>
+      <button class="nav-chip" data-mode="lissajous">利萨如</button>
+      <button class="nav-chip" data-mode="spectrum">频谱</button>
+      <button class="nav-chip" data-mode="particles">粒子</button>
+    </nav>
+    <div class="top-bar__themes">
+      <button class="theme-dot" data-theme="abyss" title="深渊"></button>
+      <button class="theme-dot" data-theme="plasma" title="等离子"></button>
+      <button class="theme-dot" data-theme="aurora" title="极光"></button>
+      <button class="theme-dot" data-theme="ember" title="余烬"></button>
+    </div>
+  </header>
+
+  <!-- ====== 主舞台 ====== -->
+  <main class="stage">
+    <!-- 示波镜主体 -->
+    <section class="scope glass" id="scopePanel">
+      <div class="scope__head">
+        <div class="scope__title">
+          <span class="scope__live" id="livePulse"></span>
+          <h2 id="scopeTitle">OSCILLOSCOPE</h2>
+          <span class="scope__sub" id="scopeSub">移动光标调制信号 · 点击注入冲击波</span>
+        </div>
+        <div class="scope__readout">
+          <span class="readout-item"><b id="rdFreq">220.0</b><i>Hz</i></span>
+          <span class="readout-item"><b id="rdAmp">0.64</b><i>Vpp</i></span>
+          <span class="readout-item"><b id="rdPhase">0.0</b><i>°</i></span>
+        </div>
+      </div>
+      <div class="scope__viewport">
+        <canvas id="scopeCanvas"></canvas>
+        <div class="scope__grid-overlay" aria-hidden="true"></div>
+        <div class="scope__probe" id="probe" aria-hidden="true">
+          <span class="probe__cross"></span>
+          <span class="probe__label" id="probeLabel">PROBE · 0.00 / 0.00</span>
+        </div>
+      </div>
+      <div class="scope__foot">
+        <div class="wave-tabs" id="waveTabs">
+          <button class="wave-tab is-active" data-wave="sine">SINE</button>
+          <button class="wave-tab" data-wave="square">SQR</button>
+          <button class="wave-tab" data-wave="saw">SAW</button>
+          <button class="wave-tab" data-wave="triangle">TRI</button>
+          <button class="wave-tab" data-wave="noise">NOIZ</button>
+        </div>
+        <div class="scope__actions">
+          <button class="action-btn" id="btnFreeze" title="冻结 / 恢复扫描">
+            <span class="action-btn__dot"></span><span id="freezeLabel">RUN</span>
+          </button>
+          <button class="action-btn" id="btnTone" title="监听信号音">
+            <span class="action-btn__dot action-btn__dot--tone"></span><span id="toneLabel">TONE OFF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 侧边控制台 -->
+    <aside class="deck glass">
+      <h3 class="deck__title">SIGNAL DECK</h3>
+      <div class="deck__sub">非线性调制 · 弹簧探针物理</div>
+
+      <div class="ctrl">
+        <label class="ctrl__label"><span>FREQ 频率</span><b id="freqVal">220 Hz</b></label>
+        <input type="range" id="ctrlFreq" class="ctrl__range" min="20" max="880" step="1" value="220" />
+      </div>
+      <div class="ctrl">
+        <label class="ctrl__label"><span>AMP 幅值</span><b id="ampVal">0.64 Vpp</b></label>
+        <input type="range" id="ctrlAmp" class="ctrl__range" min="0.05" max="1" step="0.01" value="0.64" />
+      </div>
+      <div class="ctrl">
+        <label class="ctrl__label"><span>HARM 谐波余晖</span><b id="harmVal">4</b></label>
+        <input type="range" id="ctrlHarm" class="ctrl__range" min="1" max="8" step="1" value="4" />
+      </div>
+      <div class="ctrl">
+        <label class="ctrl__label"><span>DRIFT 相位漂移</span><b id="driftVal">0.20</b></label>
+        <input type="range" id="ctrlDrift" class="ctrl__range" min="0" max="1" step="0.01" value="0.2" />
+      </div>
+
+      <div class="deck__meter">
+        <div class="meter__label">ENERGY 场能</div>
+        <div class="meter__bar"><span id="energyBar"></span></div>
+        <div class="meter__read"><b id="energyVal">0.00</b><i>kEV</i></div>
+      </div>
+
+      <ul class="deck__log" id="logList">
+        <li>> scope.boot — waveform scope online</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

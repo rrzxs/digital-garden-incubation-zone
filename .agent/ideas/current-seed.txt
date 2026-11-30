@@ -1,1 +1,1 @@
-sliding-tile-canvas
+waveform-scope

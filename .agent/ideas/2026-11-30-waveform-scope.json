@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "name": "waveform-scope",
+  "description": "麦克风音频实时频谱与节拍网格可视化工具",
+  "tagline": "See Sound Live",
+  "interaction": "麦克风输入实时驱动频谱波形与滚动声谱图。节拍检测算法自动捕捉节奏脉冲，触发光标吸附与网格闪烁——慢节奏呼吸起伏，快节奏频闪跃动。",
+  "directory": "seeds/waveform-scope/",
+  "status": "incubated"
+}
