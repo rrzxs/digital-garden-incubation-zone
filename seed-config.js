@@ -2580,6 +2580,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'visual'
+    },
+    {
+      title: 'Dither Pixel Board 抖动像素板',
+      description: '沉浸式抖动像素画板。落笔即抖动——墨迹被 5 种算法（Bayer-2/4/8 阈值矩阵、Floyd ▲ Steinberg 误差扩散、蓝噪声）实时重铸为像素之尘，5 种色板（1-Bit/Game Boy/琥珀 CRT/CGA/蒸汽波）、注墨/漂白/涂抹笔刷、光标速度辉光、点击冲击波环形扰动、值噪声流场与 PNG 高清导出，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/dither-pixel-board/index.html',
+      tags: ['Interactive', 'Dither', 'Pixel Art', 'Micro-interaction'],
+      icon: '▦',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
     }
   ]);
 

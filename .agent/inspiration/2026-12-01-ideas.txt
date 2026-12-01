@@ -1,0 +1,7 @@
+muesli-notes - 阅读批注与灵感卡片收集工具
+waveform-lab - 音频波形与节奏网格可视化器
+scroll-world-builder - 粘性滚动插画叙事生成器
+morph-sphere-playground - 着色器形体渐变实验台
+particle-fx-studio - 粒子与线框揭示特效调试器
+shape-clock - 几何图形构成的生成式时钟
+dither-pixel-board - 拖拽式像素棋盘个人主页模板

@@ -1,0 +1,432 @@
+/* ============================================================
+   Dither Pixel Board — 抖动像素板
+   流体渐变背景 + 微晶玻璃态容器 + 非线性动效
+   ============================================================ */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 默认氛围: ABYSS 深渊 */
+  --bg-0: #05060e;
+  --blob-1: rgba(64, 72, 214, 0.34);
+  --blob-2: rgba(20, 148, 168, 0.28);
+  --blob-3: rgba(122, 56, 198, 0.26);
+  --ink: #e8ecf8;
+  --ink-dim: rgba(232, 236, 248, 0.58);
+  --ink-faint: rgba(232, 236, 248, 0.32);
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --edge: rgba(255, 255, 255, 0.1);
+  --accent: #6ee7ff;
+  --accent-soft: rgba(110, 231, 255, 0.16);
+}
+
+/* === 氛围主题 === */
+html[data-theme="moss"] {
+  --bg-0: #060b07;
+  --blob-1: rgba(52, 148, 84, 0.32);
+  --blob-2: rgba(150, 178, 58, 0.24);
+  --blob-3: rgba(24, 98, 110, 0.28);
+  --ink: #eaf6e6;
+  --ink-dim: rgba(234, 246, 230, 0.58);
+  --ink-faint: rgba(234, 246, 230, 0.32);
+  --accent: #a3e66a;
+  --accent-soft: rgba(163, 230, 106, 0.16);
+}
+html[data-theme="ember"] {
+  --bg-0: #0e0605;
+  --blob-1: rgba(224, 92, 48, 0.32);
+  --blob-2: rgba(198, 140, 46, 0.24);
+  --blob-3: rgba(150, 44, 88, 0.28);
+  --ink: #f9eee2;
+  --ink-dim: rgba(249, 238, 226, 0.58);
+  --ink-faint: rgba(249, 238, 226, 0.32);
+  --accent: #ffb35c;
+  --accent-soft: rgba(255, 179, 92, 0.16);
+}
+html[data-theme="ice"] {
+  --bg-0: #050a10;
+  --blob-1: rgba(120, 176, 224, 0.3);
+  --blob-2: rgba(180, 148, 226, 0.24);
+  --blob-3: rgba(84, 124, 200, 0.28);
+  --ink: #ecf3fb;
+  --ink-dim: rgba(236, 243, 251, 0.58);
+  --ink-faint: rgba(236, 243, 251, 0.32);
+  --accent: #9ecbff;
+  --accent-soft: rgba(158, 203, 255, 0.16);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg-0);
+  color: var(--ink);
+  font-family: 'Inter', 'Outfit', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.8s var(--ease-out), color 0.8s var(--ease-out);
+}
+
+/* ============ 流体网格渐变背景 ============ */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.blob-a {
+  width: 62vmax; height: 62vmax;
+  left: -18vmax; top: -22vmax;
+  background: var(--blob-1);
+  animation: drift-a 38s var(--ease-out) infinite alternate;
+}
+.blob-b {
+  width: 54vmax; height: 54vmax;
+  right: -16vmax; top: 12vmax;
+  background: var(--blob-2);
+  animation: drift-b 46s var(--ease-out) infinite alternate;
+}
+.blob-c {
+  width: 46vmax; height: 46vmax;
+  left: 28vmax; bottom: -24vmax;
+  background: var(--blob-3);
+  animation: drift-c 52s var(--ease-out) infinite alternate;
+}
+@keyframes drift-a {
+  0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate(9vmax, 7vmax) scale(1.14) rotate(12deg); }
+  100% { transform: translate(-4vmax, 14vmax) scale(0.94) rotate(-8deg); }
+}
+@keyframes drift-b {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-11vmax, -6vmax) scale(1.18); }
+  100% { transform: translate(5vmax, -13vmax) scale(0.9); }
+}
+@keyframes drift-c {
+  0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate(-7vmax, -9vmax) scale(1.1) rotate(-14deg); }
+  100% { transform: translate(8vmax, -3vmax) scale(1.06) rotate(10deg); }
+}
+.grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 1.2s steps(3) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-2%, 1.5%); }
+  66% { transform: translate(1.5%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ============ 舞台布局 ============ */
+.stage {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) clamp(18px, 4vw, 44px) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* ============ 标题 ============ */
+.masthead { text-align: center; }
+.eyebrow {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 56px);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  background: linear-gradient(120deg, var(--ink) 30%, var(--accent) 55%, var(--ink) 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: title-sheen 9s var(--ease-out) infinite alternate;
+}
+@keyframes title-sheen {
+  from { background-position: 0% 0; }
+  to   { background-position: 100% 0; }
+}
+.subtitle {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink-dim);
+  letter-spacing: 0.12em;
+}
+
+/* ============ 画板（微晶玻璃态） ============ */
+.board-shell {
+  position: relative;
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid var(--edge);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  padding: 14px;
+  transition: transform 0.55s var(--ease-out), box-shadow 0.55s var(--ease-out), border-color 0.55s var(--ease-out);
+}
+.board-shell:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 30px 86px rgba(0, 0, 0, 0.5),
+    0 0 0 1px var(--accent-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.board-shell.pulse {
+  transform: scale(1.008);
+}
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.board-vignette {
+  position: absolute;
+  inset: 14px;
+  border-radius: 12px;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.36);
+}
+
+/* === HUD === */
+.hud {
+  position: absolute;
+  left: 26px;
+  bottom: 26px;
+  display: flex;
+  gap: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  pointer-events: none;
+}
+.hud-item b {
+  color: var(--accent);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* ============ 控制台 ============ */
+.console {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.panel {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 16px 18px;
+  transition: background 0.5s var(--ease-out), transform 0.5s var(--ease-out), border-color 0.5s var(--ease-out);
+}
+.panel:hover {
+  background: var(--glass-strong);
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+.panel.actions { grid-column: 1 / -1; }
+.panel-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--ink-faint);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+.chip:hover {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+.chip:active { transform: scale(0.96); }
+.chip.active {
+  color: var(--bg-0);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 6px 22px var(--accent-soft);
+}
+.chip.action.primary {
+  color: var(--bg-0);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.chip.action.primary:hover { filter: brightness(1.12); }
+
+/* === 氛围主题色钮 === */
+.theme-row { gap: 10px; }
+.chip.theme {
+  width: 42px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9px;
+}
+.theme-abyss { background: linear-gradient(135deg, #1b2260, #0f6d80); }
+.theme-moss  { background: linear-gradient(135deg, #2a6e42, #96b23a); }
+.theme-ember { background: linear-gradient(135deg, #c9492a, #c68c2e); }
+.theme-ice   { background: linear-gradient(135deg, #6f9dc8, #b494e2); }
+.chip.theme:hover { transform: translateY(-2px) scale(1.05); }
+.chip.theme.active {
+  box-shadow: 0 0 0 2px var(--bg-0), 0 0 0 3.5px var(--accent);
+  transform: translateY(-1px);
+}
+
+/* === 滑杆 === */
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.slider-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--ink-faint);
+}
+.slider-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  min-width: 26px;
+  text-align: right;
+}
+input[type="range"] {
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent-soft);
+  transition: transform 0.35s var(--ease-spring);
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+input[type="range"]::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent-soft);
+}
+
+/* ============ 脚注 ============ */
+.footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+}
+.footnote .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+/* ============ Toast ============ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 34px;
+  transform: translate(-50%, 20px);
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+  z-index: 10;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 640px) {
+  .console { grid-template-columns: 1fr; }
+  .hud { display: none; }
+}

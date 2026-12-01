@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01",
+  "name": "dither-pixel-board",
+  "description": "拖拽式像素棋盘个人主页模板",
+  "tagline": "Drag Pixels, Paint Your Homepage",
+  "interaction": "一块采用抖动（Dither）复古质感的像素棋盘即个人主页——每个格子承载头像、简介、链接或作品模块。用户直接拖拽格子即可自由拼合与重排布局，松手时伴随像素级的吸附动画与咔哒音效，让搭建主页像玩拼图一样直观有趣。",
+  "directory": "seeds/dither-pixel-board/",
+  "status": "incubated"
+}

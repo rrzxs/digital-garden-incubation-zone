@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dither Pixel Board 抖动像素板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- === 流体渐变背景 === -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="stage">
+    <!-- === 顶部标题 === -->
+    <header class="masthead">
+      <p class="eyebrow">SEED · DITHER ENGINE</p>
+      <h1 class="title" id="title" data-text="DITHER PIXEL BOARD">DITHER PIXEL BOARD</h1>
+      <p class="subtitle">落笔即抖动 —— 每一笔都被误差扩散重铸为像素之尘</p>
+    </header>
+
+    <!-- === 主画板 === -->
+    <section class="board-shell" id="boardShell">
+      <canvas id="board" width="1152" height="720"></canvas>
+      <div class="board-vignette" aria-hidden="true"></div>
+      <div class="hud" id="hud">
+        <span class="hud-item">GRID <b id="hudGrid">144×90</b></span>
+        <span class="hud-item">ALGO <b id="hudAlgo">BAYER-4</b></span>
+        <span class="hud-item">PALETTE <b id="hudPalette">1-BIT INK</b></span>
+        <span class="hud-item">INK <b id="hudInk">0%</b></span>
+      </div>
+    </section>
+
+    <!-- === 控制台 === -->
+    <section class="console">
+      <div class="panel">
+        <p class="panel-label">ALGORITHM · 抖动算法</p>
+        <div class="chip-row" id="algoRow">
+          <button class="chip" data-algo="bayer2">BAYER-2</button>
+          <button class="chip active" data-algo="bayer4">BAYER-4</button>
+          <button class="chip" data-algo="bayer8">BAYER-8</button>
+          <button class="chip" data-algo="floyd">FLOYD ▲ STEINBERG</button>
+          <button class="chip" data-algo="blue">BLUE NOISE</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">PALETTE · 色板</p>
+        <div class="chip-row" id="paletteRow">
+          <button class="chip" data-palette="mono">1-BIT INK</button>
+          <button class="chip active" data-palette="gameboy">GAME BOY</button>
+          <button class="chip" data-palette="amber">AMBER CRT</button>
+          <button class="chip" data-palette="cga">CGA CYAN</button>
+          <button class="chip" data-palette="vapor">VAPORWAVE</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">BRUSH · 笔刷</p>
+        <div class="chip-row" id="brushRow">
+          <button class="chip active" data-brush="ink">INK 注墨</button>
+          <button class="chip" data-brush="light">LIGHT 漂白</button>
+          <button class="chip" data-brush="smear">SMEAR 涂抹</button>
+        </div>
+        <label class="slider-row">
+          <span class="slider-label">SIZE</span>
+          <input type="range" id="brushSize" min="2" max="24" value="9" step="1">
+          <span class="slider-value" id="brushSizeVal">9</span>
+        </label>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">FIELD · 场</p>
+        <div class="chip-row" id="fieldRow">
+          <button class="chip active" data-field="calm">CALM 静息</button>
+          <button class="chip" data-field="breeze">BREEZE 微风</button>
+          <button class="chip" data-field="storm">STORM 湍流</button>
+        </div>
+        <label class="slider-row">
+          <span class="slider-label">FLOW</span>
+          <input type="range" id="flowAmt" min="0" max="100" value="24" step="1">
+          <span class="slider-value" id="flowAmtVal">24</span>
+        </label>
+      </div>
+
+      <div class="panel actions">
+        <p class="panel-label">ACTIONS · 操作</p>
+        <div class="chip-row">
+          <button class="chip action" id="btnNoise">SEED NOISE 噪声播种</button>
+          <button class="chip action" id="btnInvert">INVERT 反相</button>
+          <button class="chip action" id="btnClear">CLEAR 清空</button>
+          <button class="chip action primary" id="btnExport">EXPORT PNG 导出</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">MOOD · 氛围</p>
+        <div class="chip-row theme-row" id="themeRow">
+          <button class="chip theme theme-abyss active" data-theme="abyss"></button>
+          <button class="chip theme theme-moss" data-theme="moss"></button>
+          <button class="chip theme theme-ember" data-theme="ember"></button>
+          <button class="chip theme theme-ice" data-theme="ice"></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      <span>DITHER PIXEL BOARD · maintained by EDEN</span>
+      <span class="dot"></span>
+      <span>拖拽落笔 · 点击脉冲 · SPACE 呼吸脉冲 · C 清空 · N 播种 · S 导出</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="main.js"></script>
+</body>
+</html>
