@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-02",
+  "name": "morph-sphere",
+  "description": "可调参数的形变球体着色器实验场",
+  "tagline": "Morph in motion",
+  "interaction": "拖动旋转球体，实时调节噪声频率、形变幅度与颜色渐变等滑杆，观察 GLSL 着色器即时重新编译并流畅变形。每一次参数微调都会让球体在有机脉动与几何棱角之间无缝切换，如同在掌中雕刻一坨会呼吸的光。",
+  "directory": "seeds/morph-sphere/",
+  "status": "incubated"
+}

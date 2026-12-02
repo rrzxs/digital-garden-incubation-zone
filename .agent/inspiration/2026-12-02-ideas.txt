@@ -1,0 +1,7 @@
+city-plotter - 等距城市地图标记生成器，可缩放探索
+beat-canvas - 音频波形与节拍网格实时可视化
+scrolly-world - 粘性滚动分镜长页叙事搭建器
+ink-dossier - 红章档案纸风格个人履历生成器
+morph-sphere - 可调参数的形变球体着色器实验场
+shape-clock - 几何图形拼贴的动态时钟屏保
+particle-rain - 粒子雨与线框揭示模拟玩具

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morph Sphere 形变球 - 沉浸式球体形变微交互体验</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="../../index.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>返回数字花园</span>
+    </a>
+
+    <div class="mesh-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <main class="app-shell" id="app-shell">
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <span class="nav-icon">◉</span>
+                <div class="nav-text">
+                    <h1 class="nav-title">Morph Sphere</h1>
+                    <span class="nav-subtitle">沉浸式球体形变微交互体验</span>
+                </div>
+            </div>
+            <div class="nav-controls">
+                <div class="theme-toggle" id="theme-toggle">
+                    <button class="theme-btn active" data-theme="deep-ocean" aria-label="深海">深海</button>
+                    <button class="theme-btn" data-theme="aurora" aria-label="极光">极光</button>
+                    <button class="theme-btn" data-theme="ember" aria-label="余烬">余烬</button>
+                    <button class="theme-btn" data-theme="void" aria-label="虚空">虚空</button>
+                </div>
+                <div class="mode-toggle" id="mode-toggle">
+                    <button class="mode-btn active" data-mode="repel" aria-label="斥力">斥力</button>
+                    <button class="mode-btn" data-mode="attract" aria-label="引力">引力</button>
+                    <button class="mode-btn" data-mode="vortex" aria-label="涡旋">涡旋</button>
+                </div>
+                <button class="icon-btn" id="btn-fullscreen" aria-label="全屏">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                </button>
+            </div>
+        </nav>
+
+        <div class="sphere-stage" id="sphere-stage">
+            <canvas id="sphere-canvas"></canvas>
+            <div class="stage-overlay" id="stage-overlay">
+                <span class="overlay-label">MORPH SPHERE</span>
+                <span class="overlay-hint">点击切换形态 · 移动光标扰动球体</span>
+            </div>
+            <div class="shape-rail" id="shape-rail">
+                <button class="shape-btn active" data-shape="sphere" aria-label="球体">
+                    <span class="shape-glyph glyph-sphere"></span>
+                    <span class="shape-name">球体</span>
+                </button>
+                <button class="shape-btn" data-shape="star" aria-label="星芒">
+                    <span class="shape-glyph glyph-star"></span>
+                    <span class="shape-name">星芒</span>
+                </button>
+                <button class="shape-btn" data-shape="crystal" aria-label="晶体">
+                    <span class="shape-glyph glyph-crystal"></span>
+                    <span class="shape-name">晶体</span>
+                </button>
+                <button class="shape-btn" data-shape="wave" aria-label="波场">
+                    <span class="shape-glyph glyph-wave"></span>
+                    <span class="shape-name">波场</span>
+                </button>
+                <button class="shape-btn" data-shape="liquid" aria-label="液态">
+                    <span class="shape-glyph glyph-liquid"></span>
+                    <span class="shape-name">液态</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="param-group">
+                <label class="param-label">弹性</label>
+                <input type="range" class="param-slider" id="param-stiffness" min="1" max="10" value="5" step="0.5">
+                <span class="param-value" id="val-stiffness">5.0</span>
+            </div>
+            <div class="param-group">
+                <label class="param-label">噪声</label>
+                <input type="range" class="param-slider" id="param-noise" min="0" max="100" value="45" step="1">
+                <span class="param-value" id="val-noise">45</span>
+            </div>
+            <div class="param-group">
+                <label class="param-label">光标力</label>
+                <input type="range" class="param-slider" id="param-force" min="0" max="100" value="55" step="1">
+                <span class="param-value" id="val-force">55</span>
+            </div>
+            <button class="pulse-btn" id="btn-pulse">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+                脉冲
+            </button>
+        </div>
+
+        <footer class="stage-footer">
+            <div class="footer-hint">
+                <span class="hint-key">Click Stage</span>
+                <span class="hint-sep">或</span>
+                <span class="hint-key">Click Sphere</span>
+                <span class="hint-label">循环形态 / 注入冲击波</span>
+            </div>
+            <div class="footer-meta">
+                <span class="meta-chip" id="fps-counter">60 FPS</span>
+                <span class="meta-chip" id="vertex-count">160 点</span>
+                <span class="meta-chip" id="mode-indicator">斥力 · 球体</span>
+            </div>
+        </footer>
+    </main>
+
+    <div class="transition-flash" id="transition-flash"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Morph Sphere 形变球',
+      description: '沉浸式球体形变微交互体验。弹簧-阻尼物理驱动的软体光球在球体/星芒/晶体/波场/液态五种形态间流变呼吸，光标力场（斥力/引力/涡旋）实时扰动球面顶点，点击冲击波行进波前与粒子礼花，呼吸节律、环绕轨道粒子与内核脉动，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/morph-sphere/index.html',
+      tags: ['Interactive', 'Physics', 'Morphing', 'Micro-interaction'],
+      icon: '◉',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
+    },
+    {
       title: 'Sliding Tile Canvas 滑块拼图画布',
       description: '沉浸式 Canvas 滑块拼图（十五格谜题）。弹簧-阻尼物理驱动每枚滑块的非线性推移与回弹，点击/拖拽/方向键整排推移、空位呼吸微光、洗牌弹簧散开动画、胜利波能震颤与粒子礼花，3×3/4×4/5×5 三档尺寸与最佳步数记录，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
       path: '/seed/seeds/sliding-tile-canvas/index.html',
