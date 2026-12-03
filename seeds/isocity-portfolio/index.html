@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IsoCity Portfolio · 等距城市作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="aurora">
+
+  <!-- ═══ 流体渐变背景 ═══ -->
+  <div class="bg-field" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="blob blob-d"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <!-- ═══ 顶部导航 ═══ -->
+  <header class="hud hud-top">
+    <div class="brand">
+      <span class="brand-mark">▦</span>
+      <div class="brand-text">
+        <h1 id="title" data-text="ISOCITY">ISOCITY</h1>
+        <p class="brand-sub">等距城市作品集 · Portfolio built as a living city</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="btn-reset" title="复位视角">
+        <span class="btn-label">RESET VIEW</span>
+      </button>
+      <div class="theme-dots" id="theme-dots" title="切换氛围配色">
+        <button class="theme-dot" data-theme="aurora" style="--c1:#7dd3fc;--c2:#c084fc"></button>
+        <button class="theme-dot" data-theme="dusk" style="--c1:#fb7185;--c2:#fbbf24"></button>
+        <button class="theme-dot" data-theme="abyss" style="--c1:#34d399;--c2:#22d3ee"></button>
+        <button class="theme-dot" data-theme="bloom" style="--c1:#f472b6;--c2:#a78bfa"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ 等距城市舞台 ═══ -->
+  <main class="stage" id="stage">
+    <div class="world" id="world">
+      <div class="ground" id="ground"></div>
+    </div>
+    <div class="stage-hint" id="stage-hint">
+      <span class="mono">HOVER</span> 悬停巡览街区 · <span class="mono">CLICK</span> 点击建筑进入作品
+    </div>
+  </main>
+
+  <!-- ═══ 作品详情面板 ═══ -->
+  <aside class="panel" id="panel" aria-hidden="true">
+    <button class="panel-close" id="panel-close" aria-label="关闭">✕</button>
+    <div class="panel-glow"></div>
+    <div class="panel-inner">
+      <div class="panel-kicker mono" id="p-kicker">DISTRICT 01</div>
+      <h2 class="panel-title" id="p-title"></h2>
+      <p class="panel-desc" id="p-desc"></p>
+      <div class="panel-meta">
+        <div class="meta-block">
+          <span class="meta-label mono">YEAR</span>
+          <span class="meta-value" id="p-year"></span>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label mono">ROLE</span>
+          <span class="meta-value" id="p-role"></span>
+        </div>
+        <div class="meta-block">
+          <span class="meta-label mono">STATUS</span>
+          <span class="meta-value" id="p-status"></span>
+        </div>
+      </div>
+      <div class="panel-stack" id="p-stack"></div>
+      <div class="panel-metrics" id="p-metrics"></div>
+      <a class="panel-cta" id="p-link" href="#" target="_blank" rel="noopener">
+        <span class="cta-text">进入街区参观</span>
+        <span class="cta-arrow">→</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ═══ 底部遥测 ═══ -->
+  <footer class="hud hud-bottom">
+    <div class="stat">
+      <span class="stat-num mono" id="s-buildings">0</span>
+      <span class="stat-label">建筑 BUILDINGS</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num mono" id="s-districts">0</span>
+      <span class="stat-label">作品 DISTRICTS</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num mono" id="s-traffic">0</span>
+      <span class="stat-label">车流 TRAFFIC</span>
+    </div>
+    <div class="cam-readout mono" id="cam-readout">CAM 58.0° / 45.0° · ×1.00</div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

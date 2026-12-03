@@ -2600,6 +2600,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'tool'
+    },
+    {
+      title: 'IsoCity Portfolio 等距城市作品集',
+      description: '沉浸式等距城市作品集。每件作品化为一片街区——CSS 3D 等距城市错峰生长入场，悬停楼宇抬升辉光，点击街区弹簧相机推镜聚焦并展开微晶玻璃态详情面板，车流巡航、行道树摇曳、窗格闪烁、尘埃粒子与乱码揭示标题，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/isocity-portfolio/index.html',
+      tags: ['Interactive', 'Isometric', 'Portfolio', 'Micro-interaction'],
+      icon: '▦',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'visual'
     }
   ]);
 

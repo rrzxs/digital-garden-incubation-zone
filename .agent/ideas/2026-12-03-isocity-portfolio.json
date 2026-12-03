@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "name": "isocity-portfolio",
+  "description": "等距城市地图漫游式作品集生成器",
+  "tagline": "Your Career, Rendered as a City",
+  "interaction": "用户拖拽平移一张精致的等距像素城市地图，每栋建筑对应一个项目/技能。悬停时建筑升起并弹出简介卡片，点击即可"走进"建筑查看作品详情，城市随作品集数据自动生长。",
+  "directory": "seeds/isocity-portfolio/",
+  "status": "incubated"
+}
