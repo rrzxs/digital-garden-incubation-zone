@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prose Storyboard Kit · 文学分镜工作台</title>
+    <meta name="description" content="沉浸式文学分镜工作台。粘贴一段散文，即刻拆解为分镜画格——每句自动分配运镜与时长，种子驱动的手绘线稿场景、播放模式的逐字揭示与镜头推演，流体渐变背景 + 微晶玻璃态容器">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- === 流体渐变背景 === -->
+    <div class="ambient-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="gradient-orb orb-4"></div>
+        <canvas id="particle-field"></canvas>
+        <div class="noise-layer"></div>
+    </div>
+
+    <a class="back-link" href="../../index.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+        </svg>
+        <span>返回花园</span>
+    </a>
+
+    <!-- === 主题切换 === -->
+    <div class="theme-switcher" id="theme-switcher">
+        <button class="theme-btn active" data-theme="aurora" title="Aurora">◈</button>
+        <button class="theme-btn" data-theme="ember" title="Ember">◈</button>
+        <button class="theme-btn" data-theme="ocean" title="Ocean">◈</button>
+        <button class="theme-btn" data-theme="void" title="Void">◈</button>
+    </div>
+
+    <main class="stage">
+
+        <!-- === 头部 === -->
+        <header class="hero">
+            <div class="hero-label mono">
+                <span class="label-dot"></span>
+                PROSE STORYBOARD KIT
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line" data-delay="0">Turn Prose</span>
+                <span class="title-line" data-delay="140">Into Storyboards</span>
+            </h1>
+            <p class="hero-sub">粘贴一段散文，每一句话都会成为一格格分镜——自动分配运镜、时长与手绘线稿氛围。让文字在镜头语言中重新呼吸。</p>
+        </header>
+
+        <!-- === 输入台 === -->
+        <section class="writer glass-panel" id="writer">
+            <div class="panel-head">
+                <span class="panel-title mono">01 · SCRIPT 剧本</span>
+                <div class="panel-actions">
+                    <button class="ghost-btn" id="btn-sample" title="填入示例散文">示例</button>
+                    <button class="ghost-btn" id="btn-clear" title="清空剧本">清空</button>
+                </div>
+            </div>
+            <textarea
+                id="prose-input"
+                class="prose-input"
+                spellcheck="false"
+                placeholder="在此写下你的散文……&#10;&#10;例如：黄昏降临时，风穿过麦田。远处的灯塔亮起了第一束光。她沿着海岸线走得很慢，好像在等待什么。潮水一次次涌上来，又退回黑暗里。">
+            </textarea>
+            <div class="writer-foot">
+                <div class="meta-row mono">
+                    <span id="char-count">0</span> 字 ·
+                    <span id="sentence-count">0</span> 句
+                </div>
+                <button class="primary-btn" id="btn-cut">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                    </svg>
+                    <span>剪成分镜</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- === 预览舞台 === -->
+        <section class="preview glass-panel" id="preview" hidden>
+            <div class="preview-grid">
+                <div class="viewer">
+                    <canvas id="viewer-canvas" width="640" height="400"></canvas>
+                    <div class="viewer-overlay">
+                        <div class="viewer-hud mono">
+                            <span id="hud-frame">FRAME 001</span>
+                            <span id="hud-move">EST.</span>
+                        </div>
+                        <div class="viewer-caption" id="viewer-caption"></div>
+                        <div class="safe-frame"></div>
+                    </div>
+                </div>
+                <div class="deck">
+                    <div class="deck-head">
+                        <span class="panel-title mono">02 · SHOT LIST 镜头表</span>
+                        <div class="panel-actions">
+                            <button class="ghost-btn" id="btn-play" title="播放分镜">▶ 播放</button>
+                            <button class="ghost-btn" id="btn-copy" title="复制镜头表文本">复制</button>
+                            <button class="ghost-btn" id="btn-reshuffle" title="重新分配运镜">换运镜</button>
+                        </div>
+                    </div>
+                    <div class="shot-scroll" id="shot-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === 空状态提示 === -->
+        <section class="empty-hint glass-panel" id="empty-hint">
+            <div class="hint-icon mono">✎</div>
+            <p>尚无分镜。写下几句话，按下「剪成分镜」，<br>文字将被翻译为镜头语言。</p>
+        </section>
+
+        <footer class="foot mono">
+            <span>PROSE → SHOTS · SEED-DRIVEN SKETCHES</span>
+            <span class="foot-dim">maintained by EDEN</span>
+        </footer>
+    </main>
+
+    <div class="toast mono" id="toast"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

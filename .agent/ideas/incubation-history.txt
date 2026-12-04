@@ -245,3 +245,4 @@ waveform-scope
 dither-pixel-board
 morph-sphere
 isocity-portfolio
+prose-storyboard-kit

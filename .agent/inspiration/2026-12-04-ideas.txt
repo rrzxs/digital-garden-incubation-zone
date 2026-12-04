@@ -1,0 +1,7 @@
+iso-city-explorer - 等距城市地图交互漫游微应用
+sticky-scene-narrator - 粘性滚动插画分镜叙事生成器
+ink-texture-forge - 程序化有机纹理Shader实验画布
+frozen-second-canvas - 定格一秒的实时油画生成窗景
+shape-clock-playground - 几何拼贴动态时钟桌面摆件
+prose-storyboard-kit - 文段转分镜草稿的叙事板工具
+calm-margin-notes - 静读批注与摘抄卡片生成器

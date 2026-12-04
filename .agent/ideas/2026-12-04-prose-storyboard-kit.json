@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-04",
+  "name": "prose-storyboard-kit",
+  "description": "文段转分镜草稿的叙事板工具",
+  "tagline": "Watch your words become scenes.",
+  "interaction": "用户将一段文字粘贴进画布，系统自动将其拆解为若干"镜头"，以手绘风格分镜格的形式横向铺开，每格标注景别、角色与关键动作。点击任意分镜可编辑画面描述、调整顺序或合并/拆分镜头，右侧实时生成连贯的叙事板时间线，支持一键导出为 PDF 分镜草稿。",
+  "directory": "seeds/prose-storyboard-kit/",
+  "status": "incubated"
+}

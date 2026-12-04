@@ -2610,6 +2610,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'visual'
+    },
+    {
+      title: 'Prose Storyboard Kit 文学分镜工作台',
+      description: '沉浸式文学分镜工作台。粘贴散文即刻剪成分镜画格——每句自动分配运镜（定场/推近/拉出/摇镜/跟随/环绕/特写/持镜）与时长，句子哈希种子驱动手绘线稿场景（山脉/海浪/城市/树林/沙丘），播放模式逐字揭示与镜头推演、换运镜洗牌与镜头表导出，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/prose-storyboard-kit/index.html',
+      tags: ['Interactive', 'Storyboard', 'Typography', 'Micro-interaction'],
+      icon: '▦',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
     }
   ]);
 
