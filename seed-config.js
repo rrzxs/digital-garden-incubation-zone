@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'IsoCity Story Map 等距城市故事地图',
+      description: '沉浸式等距城市叙事地图。CSS 3D 等距城市中六个街区即六个章节——弹簧相机推镜聚焦、悬停楼宇抬升辉光、乱码揭示章节标题、微晶玻璃态故事面板、车流巡航、云层漂移与窗格闪烁，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/isocity-story-map/index.html',
+      tags: ['Interactive', 'Isometric', 'Narrative', 'Micro-interaction'],
+      icon: '▦',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'visual'
+    },
+    {
       title: 'Morph Sphere 形变球',
       description: '沉浸式球体形变微交互体验。弹簧-阻尼物理驱动的软体光球在球体/星芒/晶体/波场/液态五种形态间流变呼吸，光标力场（斥力/引力/涡旋）实时扰动球面顶点，点击冲击波行进波前与粒子礼花，呼吸节律、环绕轨道粒子与内核脉动，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
       path: '/seed/seeds/morph-sphere/index.html',

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-05",
+  "name": "isocity-story-map",
+  "description": "等距视角城市地标交互故事地图",
+  "tagline": ""Every block tells a story."",
+  "interaction": "用户可以在一张精美的等距视角（isometric）迷你城市中自由平移和缩放，点击建筑、街道与地标会触发一段段微型故事，并从当前位置展开。随着探索的地标越多，城市会逐渐点亮并解锁新的街区和叙事线索，最终拼出属于这座城市的完整记忆图谱。",
+  "directory": "seeds/isocity-story-map/",
+  "status": "incubated"
+}
