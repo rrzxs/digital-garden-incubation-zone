@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seek and Reveal 寻迹揭示</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="aurora">
+  <!-- 流体渐变背景 -->
+  <div class="mesh-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="blob blob-d"></span>
+  </div>
+
+  <main class="stage">
+    <!-- 顶部 HUD -->
+    <header class="hud hud-top glass">
+      <div class="hud-brand">
+        <span class="brand-glyph">◎</span>
+        <div class="brand-text">
+          <h1>Seek &amp; Reveal</h1>
+          <p class="brand-sub">寻迹揭示 · 隐藏符文集</p>
+        </div>
+      </div>
+      <div class="hud-progress">
+        <span class="mono" id="progress-label">FOUND 0 / 8</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="hud-modes" id="mode-group">
+        <button class="mode-btn active" data-mode="lens" title="透镜 · 光标即揭示">Lens</button>
+        <button class="mode-btn" data-mode="sonar" title="声呐 · 点击发出脉冲环">Sonar</button>
+        <button class="mode-btn" data-mode="sweep" title="扫描 · 光标牵引扫描带">Sweep</button>
+      </div>
+      <div class="hud-actions">
+        <button class="icon-btn" id="btn-reshuffle" title="重新隐藏">↺</button>
+        <div class="theme-dots" id="theme-dots">
+          <button class="theme-dot active" data-theme="aurora" title="极光"></button>
+          <button class="theme-dot" data-theme="ember" title="熔烬"></button>
+          <button class="theme-dot" data-theme="abyss" title="深渊"></button>
+          <button class="theme-dot" data-theme="orchid" title="幽兰"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 画布舞台 -->
+    <section class="canvas-wrap glass" id="canvas-wrap">
+      <canvas id="stage-canvas"></canvas>
+      <div class="scanline-overlay" aria-hidden="true"></div>
+      <div class="hint mono" id="hint">MOVE THE LENS · CLICK TO CAPTURE</div>
+      <!-- 捕获揭示卡片 -->
+      <aside class="reveal-card glass" id="reveal-card">
+        <span class="reveal-glyph mono" id="reveal-glyph">◈</span>
+        <div class="reveal-info">
+          <span class="reveal-name mono" id="reveal-name">·····</span>
+          <span class="reveal-sub" id="reveal-sub">signal decrypted</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 底部日志 -->
+    <footer class="hud hud-bottom glass">
+      <div class="log-head mono">
+        <span class="log-title">◆ REVEAL LOG</span>
+        <span class="log-count mono" id="log-count">0 signals</span>
+      </div>
+      <ul class="log-list mono" id="log-list"></ul>
+    </footer>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

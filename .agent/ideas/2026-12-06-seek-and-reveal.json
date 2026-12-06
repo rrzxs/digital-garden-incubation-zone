@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-06",
+  "name": "seek-and-reveal",
+  "description": "插画世界里隐藏物品寻物微游戏",
+  "tagline": "Seek. Find. Smile.",
+  "interaction": "玩家在一幅充满细节的手绘插画场景中，通过缩放和拖动自由探索，寻找隐藏其中的小物件。点击发现隐藏物品时会触发细腻的动画反馈与音效，逐步点亮收集进度，营造轻松治愈的寻宝体验。",
+  "directory": "seeds/seek-and-reveal/",
+  "status": "incubated"
+}

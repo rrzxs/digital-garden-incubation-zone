@@ -2630,6 +2630,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'tool'
+    },
+    {
+      title: 'Seek and Reveal 寻迹揭示',
+      description: '沉浸式隐藏符文探寻体验。8 枚符文潜藏于噪声迷雾之下——透镜模式以弹簧-阻尼光标透镜挖孔揭示（滚轮变焦）、声呐模式点击脉冲环掠过符文闪烁、扫描模式光标牵引扫描带，捕获即刻乱码解密符文真名，粒子迸射、揭示卡片与信号日志，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/seek-and-reveal/index.html',
+      tags: ['Interactive', 'Reveal', 'Micro-interaction', 'Canvas'],
+      icon: '◎',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
     }
   ]);
 

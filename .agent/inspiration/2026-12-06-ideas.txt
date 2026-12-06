@@ -1,0 +1,7 @@
+afterglow-field - 照片转氛围色场，长按显影原图
+ink-voronoi-lab - 程序化水墨纹理生成器，可调噪声与笔触
+frozen-second-canvas - 实时油画滤镜，冻结城市一秒入画
+iso-city-canvas - 等距城市小地图，标记点探索微场景
+sticky-scene-tale - 粘性滚动拼接式插画长 narrative 页
+helix-work-spiral - 3D螺旋作品廊，滚轮旋转浏览项目
+seek-and-reveal - 插画世界里隐藏物品寻物微游戏
