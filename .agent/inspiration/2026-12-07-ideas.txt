@@ -1,0 +1,6 @@
+photo-aura-field - 上传照片生成氛围色域艺术海报
+ink-texture-forge - 可调参数的程序化水墨纹理生成器
+freeze-frame-painter - 实时油画滤镜定格动效画布
+sticky-scene-craft - 粘性滚动分镜世界故事搭建器
+iso-city-explorer - 等距立体城市标记互动小地图
+monet-ripple-canvas - 莫奈笔触涟漪沉浸式画境

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monet Ripple Canvas · 莫奈涟漪画布</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="lilies">
+  <!-- 流体渐变背景 -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-orb orb-a"></span>
+    <span class="aurora-orb orb-b"></span>
+    <span class="aurora-orb orb-c"></span>
+    <span class="aurora-grain"></span>
+  </div>
+
+  <main class="stage">
+    <!-- 顶部标题 -->
+    <header class="masthead reveal-item">
+      <p class="eyebrow"><span class="dot"></span>SEED · MONET RIPPLE CANVAS</p>
+      <h1 class="title">莫奈涟漪画布</h1>
+      <p class="subtitle">
+        一池印象派的光 —— 触碰水面，看涟漪如何折弯睡莲与天光。
+      </p>
+    </header>
+
+    <!-- 画布主体（微晶玻璃态容器） -->
+    <section class="canvas-shell reveal-item">
+      <div class="shell-chrome">
+        <span class="chrome-dots"><i></i><i></i><i></i></span>
+        <span class="chrome-title mono">pond://giverny — interactive oil-water</span>
+        <span class="chrome-badge mono" id="fpsBadge">60 FPS</span>
+      </div>
+      <canvas id="pond"></canvas>
+      <div class="canvas-hint mono" id="hint">移动光标拂动水面 · 点击投下一枚石子</div>
+    </section>
+
+    <!-- 控制台（微晶玻璃态） -->
+    <aside class="console reveal-item">
+      <div class="console-block">
+        <p class="block-label">画集 · Palette</p>
+        <div class="palette-row" id="paletteRow">
+          <button class="palette-chip is-active" data-palette="lilies" title="睡莲池">
+            <span class="chip-swatch" style="--sw1:#1d4e4a;--sw2:#e8a7b8"></span>
+            <span class="chip-name">睡莲池</span>
+          </button>
+          <button class="palette-chip" data-palette="sunrise" title="日出印象">
+            <span class="chip-swatch" style="--sw1:#2a4a6b;--sw2:#f2965a"></span>
+            <span class="chip-name">日出印象</span>
+          </button>
+          <button class="palette-chip" data-palette="willow" title="垂柳金光">
+            <span class="chip-swatch" style="--sw1:#2e4a2a;--sw2:#e9c46a"></span>
+            <span class="chip-name">垂柳金光</span>
+          </button>
+          <button class="palette-chip" data-palette="twilight" title="暮色花园">
+            <span class="chip-swatch" style="--sw1:#3a2a55;--sw2:#c98bb9"></span>
+            <span class="chip-name">暮色花园</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="console-block">
+        <p class="block-label">水情 · Hydrology</p>
+        <label class="slider-row">
+          <span class="slider-name">落石力度</span>
+          <input type="range" id="strengthRange" min="600" max="4200" value="2200" step="50" />
+          <span class="slider-val mono" id="strengthVal">2200</span>
+        </label>
+        <label class="slider-row">
+          <span class="slider-name">水波阻尼</span>
+          <input type="range" id="dampingRange" min="10" max="60" value="28" step="1" />
+          <span class="slider-val mono" id="dampingVal">0.028</span>
+        </label>
+        <label class="slider-row">
+          <span class="slider-name">折射焦散</span>
+          <input type="range" id="refractRange" min="4" max="36" value="18" step="1" />
+          <span class="slider-val mono" id="refractVal">18</span>
+        </label>
+        <label class="slider-row">
+          <span class="slider-name">粼光高光</span>
+          <input type="range" id="specRange" min="0" max="24" value="10" step="1" />
+          <span class="slider-val mono" id="specVal">10</span>
+        </label>
+        <label class="slider-row">
+          <span class="slider-name">细雨密度</span>
+          <input type="range" id="rainRange" min="0" max="100" value="0" step="1" />
+          <span class="slider-val mono" id="rainVal">0</span>
+        </label>
+      </div>
+
+      <div class="console-block actions">
+        <button class="action-btn" id="rainBtn">
+          <span class="btn-glyph">☂</span>启落细雨
+        </button>
+        <button class="action-btn" id="repaintBtn">
+          <span class="btn-glyph">✦</span>重新作画
+        </button>
+        <button class="action-btn" id="calmBtn">
+          <span class="btn-glyph">◌</span>抚平水面
+        </button>
+      </div>
+
+      <div class="console-block telemetry">
+        <p class="block-label">水情遥测 · Telemetry</p>
+        <div class="tele-grid mono">
+          <div class="tele-cell"><span class="tele-k">ENERGY</span><span class="tele-v" id="teleEnergy">0.00</span></div>
+          <div class="tele-cell"><span class="tele-k">DROPS</span><span class="tele-v" id="teleDrops">0</span></div>
+          <div class="tele-cell"><span class="tele-k">STIRS</span><span class="tele-v" id="teleStirs">0</span></div>
+          <div class="tele-cell"><span class="tele-k">PAINT</span><span class="tele-v" id="telePaint">#001</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="footnote mono reveal-item">
+      keys: [SPACE] rain · [R] repaint · [C] calm — maintainer: EDEN
+    </footer>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

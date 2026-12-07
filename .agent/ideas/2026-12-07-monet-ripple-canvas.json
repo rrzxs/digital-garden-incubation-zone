@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-07",
+  "name": "monet-ripple-canvas",
+  "description": "莫奈笔触涟漪沉浸式画境",
+  "tagline": "Where ripples become brushstrokes.",
+  "interaction": "鼠标划过画布时，光标轨迹激发莫奈笔触的涟漪扩散，色彩如水波般层层晕染。点击水面可投下一朵“睡莲”，涟漪交互叠加，实时重构一幅流动的印象派画境。",
+  "directory": "seeds/monet-ripple-canvas/",
+  "status": "incubated"
+}

@@ -2640,6 +2640,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'animation'
+    },
+    {
+      title: 'Monet Ripple Canvas 莫奈涟漪画布',
+      description: '沉浸式印象派涟漪画布。程序化生成的莫奈风格油画（睡莲池/日出印象/垂柳金光/暮色花园）沉于水面之下，双缓冲波动方程涟漪实时折射弯折睡莲与天光，光标拂动水面、点击落石、细雨模式与焦粼光高光，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/monet-ripple-canvas/index.html',
+      tags: ['Interactive', 'Simulation', 'Impressionism', 'Micro-interaction'],
+      icon: '≋',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
     }
   ]);
 

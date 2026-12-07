@@ -248,3 +248,4 @@ isocity-portfolio
 prose-storyboard-kit
 isocity-story-map
 seek-and-reveal
+monet-ripple-canvas
