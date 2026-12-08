@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-08",
+  "name": "panel-grid-poster",
+  "description": "六宫格色块动态海报排版生成器",
+  "tagline": "Six Blocks, Infinite Posters",
+  "interaction": "用户输入任意文字，内容自动分配到 2×3 六宫格色块中，形成杂志感海报构图。点击任意色块可单独换色、悬停触发色块翻转动画，按空格键一键随机化整个配色与排版方案，支持一键导出高清海报。",
+  "directory": "seeds/panel-grid-poster/",
+  "status": "incubated"
+}
