@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Poster Forge · 面板海报锻炉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="obsidian">
+  <!-- 流体渐变背景 -->
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="grain"></span>
+  </div>
+
+  <main class="stage">
+    <!-- 顶栏 -->
+    <header class="topbar glass">
+      <div class="brand">
+        <span class="brand-mark">⧉</span>
+        <div class="brand-text">
+          <h1>PANEL POSTER FORGE</h1>
+          <p>面板海报锻炉 · Spring-Damper Micro-Interaction</p>
+        </div>
+      </div>
+      <div class="edition-wrap">
+        <span class="edition-label">EDITION</span>
+        <span class="edition-value mono" id="editionValue">#001</span>
+      </div>
+    </header>
+
+    <!-- 控制台 -->
+    <section class="console glass">
+      <div class="console-row">
+        <label class="field-label" for="headlineInput">HEADLINE</label>
+        <input id="headlineInput" class="text-input" type="text" maxlength="18"
+               value="FORGE THE PANEL" autocomplete="off" spellcheck="false" />
+        <button class="btn btn-primary" id="castBtn" type="button">
+          <span class="btn-glow"></span>CAST 铸造
+        </button>
+      </div>
+      <div class="console-row">
+        <div class="seg-group" id="modeGroup" role="group" aria-label="力场模式">
+          <button class="seg active" data-mode="magnet" type="button">磁吸 Magnet</button>
+          <button class="seg" data-mode="repel" type="button">斥力 Repel</button>
+          <button class="seg" data-mode="wave" type="button">波场 Wave</button>
+          <button class="seg" data-mode="vortex" type="button">涡旋 Vortex</button>
+        </div>
+        <div class="seg-group" id="themeGroup" role="group" aria-label="氛围配色">
+          <button class="seg dot dot-obsidian active" data-theme="obsidian" type="button" title="曜石">曜石</button>
+          <button class="seg dot dot-aurora" data-theme="aurora" type="button" title="极光">极光</button>
+          <button class="seg dot dot-ember" data-theme="ember" type="button" title="熔金">熔金</button>
+          <button class="seg dot dot-abyss" data-theme="abyss" type="button" title="幽蓝">幽蓝</button>
+        </div>
+        <button class="btn btn-ghost" id="shuffleBtn" type="button">⤮ SHUFFLE 洗牌</button>
+      </div>
+    </section>
+
+    <!-- 海报主体 -->
+    <section class="poster-shell glass" id="posterShell">
+      <div class="poster-meta">
+        <span class="mono meta-left">FORGE.SERIES — SPRING DAMPER FIELD</span>
+        <span class="mono meta-right">CURSOR ≈ FORCE · CLICK ≈ SHOCKWAVE</span>
+      </div>
+      <div class="poster-grid" id="posterGrid" aria-label="面板海报网格"></div>
+      <div class="poster-meta poster-meta-bottom">
+        <span class="mono">MAINTAINED BY EDEN</span>
+        <span class="mono" id="fieldReadout">FIELD 0.00 · PANELS 72</span>
+        <span class="mono">cubic-bezier(0.16, 1, 0.3, 1)</span>
+      </div>
+    </section>
+
+    <!-- 底部提示 -->
+    <footer class="hint mono">
+      MOVE CURSOR TO BEND THE FIELD · CLICK TO DETONATE A SHOCKWAVE · TYPE &amp; CAST TO RE-FORGE
+    </footer>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

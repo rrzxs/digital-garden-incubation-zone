@@ -1,0 +1,7 @@
+aura-photo-field - 把照片转成色域氛围画，长按显影原图
+voronoi-ink-lab - 程序化水墨肌理与颗粒底纹生成器
+frozen-second-atelier - 将瞬间定格为实时油画的沉浸画室
+memory-atrium - 以三维展厅收藏地点与记忆的日志
+panel-poster-forge - 色块网格加粗字体的海报排版生成器
+painted-gallery-walk - 走进名画的视差沉浸画廊
+onsen-ambient-screen - 蒸汽氤氲的动态氛围屏与白噪放松

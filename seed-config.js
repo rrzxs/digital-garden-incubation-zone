@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Panel Poster Forge 面板海报锻炉',
+      description: '沉浸式面板海报锻炉。72 枚微晶玻璃态面板组成可锻造海报——弹簧-阻尼物理驱动的光标力场（磁吸/斥力/波场/涡旋）、点击行进波前冲击波级联、输入标题乱码揭示铸造、洗牌重组与 Edition 编号滚动，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/panel-poster-forge/index.html',
+      tags: ['Interactive', 'Grid', 'Poster', 'Micro-interaction'],
+      icon: '⧉',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
+    },
+    {
       title: 'Panel Grid Poster 面板海报',
       description: '沉浸式面板海报矩阵微交互体验。60 枚微晶玻璃态面板组成生成式海报——弹簧-阻尼物理驱动的光标邻近力场（磁吸/斥力/波场）、点击行进波前冲击波级联、聚焦面板 2×2 扩展与乱码揭示、洗牌重组 Edition 编号，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
       path: '/seed/seeds/panel-grid-poster/index.html',
