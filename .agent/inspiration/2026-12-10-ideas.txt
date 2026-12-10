@@ -1,0 +1,7 @@
+photo-aura-field - 把照片解构成氛围光色场的交互画布
+ink-texture-forge - 程序化水墨纹理生成与导出工具
+frozen-second-painter - 将一瞬街景冻结为实时油画渲染
+dual-mode-reader - 同一内容在两种模式间切换的叙事引擎
+spatial-memory-journal - 在三维空间中摆放收藏记忆的日志
+heritage-label-studio - 复古包装标签与海报拼贴生成器
+chromatic-type-poster - 色块构图与巨型字体海报设计器

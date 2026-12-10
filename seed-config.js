@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Ink Texture Forge 墨纹锻造炉',
+      description: '沉浸式墨纹锻造工作台。边缘行者扩散算法驱动墨滴以分形噪声边缘在宣纸上有机生长——落墨/运笔/晕染/吹墨四种锻造模式、光标搅动力场、点击冲击波推墨溅墨、四维锻造参数（扩散/墨粒/流动/湿度）、撒墨随机构图与高清 PNG 导出，4种墨色氛围（墨玄/靛青/朱砂/松绿），流体渐变背景 + 微晶玻璃态容器 + 非线性动效',
+      path: '/seed/seeds/ink-texture-forge/index.html',
+      tags: ['Interactive', 'Ink', 'Generative', 'Micro-interaction'],
+      icon: '◍',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
+    },
+    {
       title: 'Panel Poster Forge 面板海报锻炉',
       description: '沉浸式面板海报锻炉。72 枚微晶玻璃态面板组成可锻造海报——弹簧-阻尼物理驱动的光标力场（磁吸/斥力/波场/涡旋）、点击行进波前冲击波级联、输入标题乱码揭示铸造、洗牌重组与 Edition 编号滚动，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
       path: '/seed/seeds/panel-poster-forge/index.html',

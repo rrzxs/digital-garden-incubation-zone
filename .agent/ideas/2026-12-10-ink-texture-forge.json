@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-10",
+  "name": "ink-texture-forge",
+  "description": "程序化水墨纹理生成与导出工具",
+  "tagline": "Ink, forged by code.",
+  "interaction": "用户在画布上以鼠标或触控笔挥洒，程序实时模拟墨滴的扩散、晕染与飞白，每次笔触都生成独一无二的纹理。可通过滑杆调节墨浓度、水量、纸张颗粒与晕染速度，实时预览变化。满意后一键导出高清 PNG 或可平铺的无缝纹理，供设计或游戏资产使用。",
+  "directory": "seeds/ink-texture-forge/",
+  "status": "incubated"
+}

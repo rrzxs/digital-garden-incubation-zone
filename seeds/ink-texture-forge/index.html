@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ink Texture Forge · 墨纹锻造炉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== 流体渐变背景 ==================== -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-blob bg-blob-a"></div>
+    <div class="bg-blob bg-blob-b"></div>
+    <div class="bg-blob bg-blob-c"></div>
+    <div class="bg-blob bg-blob-d"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <!-- ==================== 主舞台 ==================== -->
+  <main class="stage">
+    <header class="forge-head">
+      <div class="head-left">
+        <h1 class="brand" data-scramble="INK TEXTURE FORGE">INK TEXTURE FORGE</h1>
+        <p class="brand-sub">墨纹锻造炉 <span class="mono">/ edge-walker diffusion · v1.0</span></p>
+      </div>
+      <div class="head-right mono" id="telemetry">
+        <span class="chip">WALKERS <b id="tm-walkers">0</b></span>
+        <span class="chip">DROPS <b id="tm-drops">0</b></span>
+        <span class="chip">INK <b id="tm-coverage">0.0%</b></span>
+      </div>
+    </header>
+
+    <section class="workbench">
+      <!-- 宣纸锻造台 -->
+      <div class="paper-frame" id="paper-frame">
+        <canvas id="paper"></canvas>
+        <canvas id="fx"></canvas>
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="paper-vignette" aria-hidden="true"></div>
+        <div class="paper-wash" id="paper-wash" aria-hidden="true"></div>
+        <div class="cursor-orb" id="cursor-orb" aria-hidden="true"></div>
+        <div class="paper-empty" id="paper-empty">
+          <span class="empty-glyph">❋</span>
+          <span class="empty-text">落墨于纸 — 点击锻造你的第一枚墨纹</span>
+        </div>
+      </div>
+
+      <!-- 微晶玻璃态控制台 -->
+      <aside class="console" id="console">
+        <div class="console-block">
+          <div class="block-label mono">MODE · 锻造模式</div>
+          <div class="mode-grid" id="mode-grid">
+            <button class="mode-btn active" data-mode="blot">
+              <span class="mode-icon">◍</span><span class="mode-name">落墨</span>
+            </button>
+            <button class="mode-btn" data-mode="brush">
+              <span class="mode-icon">✎</span><span class="mode-name">运笔</span>
+            </button>
+            <button class="mode-btn" data-mode="bleed">
+              <span class="mode-icon">◌</span><span class="mode-name">晕染</span>
+            </button>
+            <button class="mode-btn" data-mode="blow">
+              <span class="mode-icon">≋</span><span class="mode-name">吹墨</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="console-block">
+          <div class="block-label mono">INK · 墨色氛围</div>
+          <div class="palette-row" id="palette-row"></div>
+        </div>
+
+        <div class="console-block">
+          <div class="block-label mono">FORGE · 锻造参数</div>
+          <div class="slider-group">
+            <label class="slider-row">
+              <span class="slider-name">扩散 SPREAD</span>
+              <input type="range" id="sl-spread" min="0.2" max="2.4" step="0.01" value="1.1">
+              <span class="slider-val mono" id="sv-spread">1.10</span>
+            </label>
+            <label class="slider-row">
+              <span class="slider-name">墨粒 GRAIN</span>
+              <input type="range" id="sl-grain" min="0.3" max="2.2" step="0.01" value="1.0">
+              <span class="slider-val mono" id="sv-grain">1.00</span>
+            </label>
+            <label class="slider-row">
+              <span class="slider-name">流动 FLOW</span>
+              <input type="range" id="sl-flow" min="0" max="2" step="0.01" value="0.8">
+              <span class="slider-val mono" id="sv-flow">0.80</span>
+            </label>
+            <label class="slider-row">
+              <span class="slider-name">湿度 WET</span>
+              <input type="range" id="sl-wet" min="0.1" max="1" step="0.01" value="0.55">
+              <span class="slider-val mono" id="sv-wet">0.55</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="console-block">
+          <div class="block-label mono">ACTIONS · 操作</div>
+          <div class="action-grid">
+            <button class="action-btn" id="btn-splash">撒墨 <span class="key mono">SPACE</span></button>
+            <button class="action-btn" id="btn-clear">清纸 <span class="key mono">C</span></button>
+            <button class="action-btn action-primary" id="btn-export">导出 PNG <span class="key mono">E</span></button>
+          </div>
+        </div>
+
+        <div class="console-block console-foot mono">
+          <span>maintainer · EDEN</span><span id="foot-mode">MODE: BLOT</span>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="hint mono">
+      <span>DRAG 拖拽运笔</span><i></i><span>CLICK 落墨/冲击波</span><i></i><span>1–4 切换模式</span><i></i><span>光标即搅墨之力场</span>
+    </footer>
+  </main>
+
+  <div class="toast mono" id="toast"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
