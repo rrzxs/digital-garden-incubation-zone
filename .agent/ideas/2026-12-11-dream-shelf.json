@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "name": "dream-shelf",
+  "description": "清醒与梦境双模式阅读器",
+  "tagline": "Read awake. Read asleep.",
+  "interaction": "用户可在“清醒模式”下专注阅读并标注笔记；切换到“梦境模式”后，文字随之柔化漂移、重新排版，笔记化作漂浮的光点，可被“捕捉”回现实。两种模式间的切换通过一个上下滑动书本的仪式性手势完成。",
+  "directory": "seeds/dream-shelf/",
+  "status": "incubated"
+}

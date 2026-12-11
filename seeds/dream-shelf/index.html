@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Shelf · 梦境之架</title>
+    <meta name="description" content="沉浸式梦境之架。写下梦境即刻发酵装瓶——微晶玻璃瓶悬于玻璃梦架，月相封印、光标邻近弹簧倾斜悬浮、乱码揭示梦名、开瓶释放梦粒 burst 与玻璃态梦境详情面板，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Outfit:wght@200;300;400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="../../index.html" class="back-link" aria-label="返回数字花园">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>返回花园</span>
+    </a>
+
+    <!-- 流体网格渐变背景 -->
+    <div class="mesh-bg" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="blob blob-5"></div>
+        <div class="stars"></div>
+        <div class="grain"></div>
+    </div>
+
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- 顶部控制条 -->
+    <header class="topbar glass-bar">
+        <div class="brand">
+            <span class="brand-glyph">☾</span>
+            <div class="brand-text">
+                <span class="brand-title">Dream Shelf</span>
+                <span class="brand-sub">梦境之架 · 瓶中夜话</span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="hud" id="hud">
+                <span class="hud-dot" id="hud-dot"></span>
+                <span class="hud-text" id="hud-text">写下一个梦，让它入瓶</span>
+            </div>
+            <div class="palette-picker" role="group" aria-label="氛围配色">
+                <button class="palette-dot active" data-palette="aurora" style="--dot:#8ef0cf" title="极光 Aurora" aria-label="极光配色"></button>
+                <button class="palette-dot" data-palette="lilac"  style="--dot:#c9a8f0" title="丁香 Lilac" aria-label="丁香配色"></button>
+                <button class="palette-dot" data-palette="ember"  style="--dot:#f0a88e" title="余烬 Ember" aria-label="余烬配色"></button>
+                <button class="palette-dot" data-palette="abyss"  style="--dot:#8ea8f0" title="深渊 Abyss" aria-label="深渊配色"></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主舞台 -->
+    <main class="stage">
+        <section class="composer glass-panel" aria-label="梦境酿造台">
+            <div class="composer-head">
+                <span class="composer-kicker">DREAM FERMENTER · 梦境酿造</span>
+                <span class="composer-count" id="composer-count">架上 0 瓶梦</span>
+            </div>
+            <div class="composer-row">
+                <input id="dream-input" class="dream-input" type="text" maxlength="60"
+                       placeholder="今夜梦见了什么…" autocomplete="off" spellcheck="false" aria-label="梦境内容">
+                <input id="dream-title-input" class="dream-input dream-input--title" type="text" maxlength="18"
+                       placeholder="命名（可选）" autocomplete="off" spellcheck="false" aria-label="梦境命名">
+                <button id="bottle-btn" class="bottle-btn" aria-label="装瓶">
+                    <span class="bottle-btn-glyph">⌾</span>
+                    <span class="bottle-btn-text">装瓶</span>
+                </button>
+            </div>
+            <div class="composer-hint">文本将发酵为独特色相 · 悬停瓶身唤醒梦名 · 点击开瓶阅读</div>
+        </section>
+
+        <section class="shelf-zone" aria-label="梦架">
+            <div class="shelf-floor">
+                <div class="bottle-row" id="bottle-row"></div>
+                <div class="empty-hint glass-panel" id="empty-hint">
+                    <span class="empty-moon">☾</span>
+                    <p>架子还空着。<br>第一个梦正在等你为它封上软木塞。</p>
+                </div>
+            </div>
+            <div class="shelf-plank" aria-hidden="true">
+                <span class="shelf-glow"></span>
+                <span class="shelf-edge"></span>
+            </div>
+            <div class="shelf-shadow" aria-hidden="true"></div>
+        </section>
+
+        <footer class="footnote">
+            <span class="mono">DREAM.SHELF // v1.0</span>
+            <span class="dot">·</span>
+            <span>梦以 localStorage 封存，醒来仍在</span>
+        </footer>
+    </main>
+
+    <!-- 梦境详情面板 -->
+    <div class="dream-overlay" id="dream-overlay" aria-hidden="true">
+        <div class="dream-panel glass-panel" role="dialog" aria-modal="true" aria-label="梦境详情">
+            <button class="dream-close" id="dream-close" aria-label="关闭">×</button>
+            <div class="dream-moon" id="dream-moon">☾</div>
+            <div class="dream-date mono" id="dream-date"></div>
+            <h2 class="dream-title" id="dream-title"></h2>
+            <p class="dream-body" id="dream-body"></p>
+            <div class="dream-actions">
+                <button class="dream-btn dream-btn--release" id="dream-release">归还虚空</button>
+                <button class="dream-btn dream-btn--reseal" id="dream-reseal">重新封瓶</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast mono" id="toast" role="status"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

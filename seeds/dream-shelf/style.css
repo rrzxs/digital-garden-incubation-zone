@@ -1,0 +1,1085 @@
+/* ============================================================
+   Dream Shelf · 梦境之架
+   流体渐变背景 + 微晶玻璃态容器 + 非线性动效
+   动效曲线: cubic-bezier(0.16, 1, 0.3, 1)
+   ============================================================ */
+
+/* === Design Tokens === */
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --font-sans: 'Inter', 'Outfit', -apple-system, sans-serif;
+    --font-display: 'Outfit', 'Inter', sans-serif;
+    --font-mono: 'Share Tech Mono', 'Courier New', monospace;
+
+    /* 极光 Aurora (default) */
+    --bg-0: #060b11;
+    --bg-1: #0a1420;
+    --ink: #e9f4ef;
+    --ink-dim: rgba(233, 244, 239, 0.55);
+    --accent: #8ef0cf;
+    --accent-soft: rgba(142, 240, 207, 0.16);
+    --accent-glow: rgba(142, 240, 207, 0.45);
+    --glass-bg: rgba(148, 200, 180, 0.055);
+    --glass-bg-strong: rgba(148, 200, 180, 0.09);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-border-lit: rgba(255, 255, 255, 0.22);
+    --glass-blur: 18px;
+    --blob-a: #1f6f5c;
+    --blob-b: #2a4d8f;
+    --blob-c: #6a3f8f;
+    --blob-d: #145a50;
+    --blob-e: #35708f;
+    --plank: rgba(180, 230, 210, 0.08);
+    --plank-lit: rgba(142, 240, 207, 0.35);
+}
+
+body[data-palette="lilac"] {
+    --bg-0: #0b0714;
+    --bg-1: #150e24;
+    --ink: #f1eaf8;
+    --ink-dim: rgba(241, 234, 248, 0.55);
+    --accent: #c9a8f0;
+    --accent-soft: rgba(201, 168, 240, 0.16);
+    --accent-glow: rgba(201, 168, 240, 0.45);
+    --glass-bg: rgba(190, 160, 240, 0.055);
+    --glass-bg-strong: rgba(190, 160, 240, 0.09);
+    --blob-a: #6f3f9f;
+    --blob-b: #3f2f9f;
+    --blob-c: #9f3f7f;
+    --blob-d: #5a2f8f;
+    --blob-e: #8f3f5f;
+    --plank: rgba(220, 190, 255, 0.08);
+    --plank-lit: rgba(201, 168, 240, 0.35);
+}
+
+body[data-palette="ember"] {
+    --bg-0: #120a06;
+    --bg-1: #1f120a;
+    --ink: #f8efe6;
+    --ink-dim: rgba(248, 239, 230, 0.55);
+    --accent: #f0a88e;
+    --accent-soft: rgba(240, 168, 142, 0.16);
+    --accent-glow: rgba(240, 168, 142, 0.45);
+    --glass-bg: rgba(240, 180, 140, 0.055);
+    --glass-bg-strong: rgba(240, 180, 140, 0.09);
+    --blob-a: #8f4f1f;
+    --blob-b: #8f2f3f;
+    --blob-c: #6f3f1f;
+    --blob-d: #9f5f2f;
+    --blob-e: #8f6f2f;
+    --plank: rgba(255, 210, 180, 0.08);
+    --plank-lit: rgba(240, 168, 142, 0.35);
+}
+
+body[data-palette="abyss"] {
+    --bg-0: #050810;
+    --bg-1: #0a1020;
+    --ink: #e8eef8;
+    --ink-dim: rgba(232, 238, 248, 0.55);
+    --accent: #8ea8f0;
+    --accent-soft: rgba(142, 168, 240, 0.16);
+    --accent-glow: rgba(142, 168, 240, 0.45);
+    --glass-bg: rgba(150, 175, 240, 0.055);
+    --glass-bg-strong: rgba(150, 175, 240, 0.09);
+    --blob-a: #2f4f9f;
+    --blob-b: #1f6f8f;
+    --blob-c: #4f3f9f;
+    --blob-d: #233f8f;
+    --blob-e: #2f8f9f;
+    --plank: rgba(180, 200, 255, 0.08);
+    --plank-lit: rgba(142, 168, 240, 0.35);
+}
+
+/* === Base === */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: radial-gradient(ellipse at 50% 120%, var(--bg-1) 0%, var(--bg-0) 65%);
+    color: var(--ink);
+    overflow-x: hidden;
+    min-height: 100vh;
+    line-height: 1.6;
+    transition: background 1.2s var(--ease-out-expo);
+}
+
+.mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+/* === 返回链接 === */
+.back-link {
+    position: fixed;
+    top: 22px;
+    left: 26px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--ink-dim);
+    text-decoration: none;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    transition: all 0.45s var(--ease-out-expo);
+}
+
+.back-link:hover {
+    color: var(--ink);
+    border-color: var(--glass-border-lit);
+    background: var(--glass-bg-strong);
+    transform: translateX(4px);
+}
+
+/* === 流体网格渐变背景 === */
+.mesh-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.4;
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+
+.blob-1 { background: var(--blob-a); top: -20%; left: -15%; animation: drift-1 26s ease-in-out infinite alternate; }
+.blob-2 { background: var(--blob-b); top: 30%; right: -25%; animation: drift-2 32s ease-in-out infinite alternate; }
+.blob-3 { background: var(--blob-c); bottom: -30%; left: 20%; animation: drift-3 29s ease-in-out infinite alternate; }
+.blob-4 { background: var(--blob-d); top: -10%; right: 10%; width: 40vmax; height: 40vmax; animation: drift-4 24s ease-in-out infinite alternate; }
+.blob-5 { background: var(--blob-e); bottom: 10%; left: -20%; width: 45vmax; height: 45vmax; animation: drift-5 36s ease-in-out infinite alternate; }
+
+@keyframes drift-1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(12vw, 8vh) scale(1.18); }
+}
+@keyframes drift-2 {
+    from { transform: translate(0, 0) scale(1.1); }
+    to   { transform: translate(-10vw, -12vh) scale(0.92); }
+}
+@keyframes drift-3 {
+    from { transform: translate(0, 0) scale(0.95); }
+    to   { transform: translate(8vw, -10vh) scale(1.15); }
+}
+@keyframes drift-4 {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to   { transform: translate(-6vw, 10vh) rotate(30deg); }
+}
+@keyframes drift-5 {
+    from { transform: translate(0, 0) scale(1.05); }
+    to   { transform: translate(10vw, -6vh) scale(0.9); }
+}
+
+/* 星点层 */
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1.4px 1.4px at 12% 22%, rgba(255,255,255,0.65) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 28% 68%, rgba(255,255,255,0.45) 50%, transparent 51%),
+        radial-gradient(1.6px 1.6px at 46% 14%, rgba(255,255,255,0.7) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 62% 42%, rgba(255,255,255,0.4) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 74% 76%, rgba(255,255,255,0.6) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 86% 26%, rgba(255,255,255,0.5) 50%, transparent 51%),
+        radial-gradient(1.3px 1.3px at 92% 58%, rgba(255,255,255,0.55) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 8% 84%, rgba(255,255,255,0.42) 50%, transparent 51%);
+    animation: stars-breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes stars-breathe {
+    from { opacity: 0.35; }
+    to   { opacity: 0.85; }
+}
+
+/* 胶片颗粒 */
+.grain {
+    position: absolute;
+    inset: -100px;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain-shift 9s steps(10) infinite;
+}
+
+@keyframes grain-shift {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-30px, 15px); }
+    40% { transform: translate(20px, -25px); }
+    60% { transform: translate(-15px, -20px); }
+    80% { transform: translate(25px, 20px); }
+}
+
+#particle-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* === 顶栏 === */
+.topbar {
+    position: fixed;
+    top: 20px;
+    right: 26px;
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 16px;
+    border-radius: 18px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-glyph {
+    font-size: 22px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 10px var(--accent-glow));
+    animation: moon-sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes moon-sway {
+    from { transform: rotate(-8deg); }
+    to   { transform: rotate(8deg); }
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.brand-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+}
+
+.brand-sub {
+    font-size: 10px;
+    color: var(--ink-dim);
+    letter-spacing: 0.22em;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hud {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--glass-border);
+}
+
+.hud-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    animation: hud-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hud-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.hud-text {
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    transition: color 0.4s var(--ease-out-expo);
+}
+
+.palette-picker {
+    display: flex;
+    gap: 8px;
+}
+
+.palette-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--dot);
+    border: 2px solid transparent;
+    opacity: 0.55;
+    transition: all 0.45s var(--ease-out-expo);
+}
+
+.palette-dot:hover {
+    opacity: 0.9;
+    transform: scale(1.15);
+}
+
+.palette-dot.active {
+    opacity: 1;
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 12px var(--dot);
+    transform: scale(1.1);
+}
+
+/* === 玻璃容器基础 === */
+.glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* === 主舞台 === */
+.stage {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 42px;
+    padding: 120px 24px 60px;
+}
+
+/* === 酿造台 === */
+.composer {
+    width: min(680px, 92vw);
+    padding: 22px 26px 18px;
+    transition: border-color 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+
+.composer:focus-within {
+    border-color: var(--glass-border-lit);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        0 0 40px var(--accent-soft),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.composer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+}
+
+.composer-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    opacity: 0.85;
+}
+
+.composer-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+}
+
+.composer-row {
+    display: flex;
+    gap: 10px;
+}
+
+.dream-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 18px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--ink);
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    outline: none;
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.dream-input--title {
+    flex: 0 0 150px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.dream-input::placeholder {
+    color: var(--ink-dim);
+    opacity: 0.6;
+}
+
+.dream-input:focus {
+    border-color: var(--accent);
+    background: rgba(0, 0, 0, 0.38);
+    box-shadow: 0 0 24px var(--accent-soft);
+}
+
+.bottle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 22px;
+    border-radius: 14px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--bg-0);
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #ffffff));
+    box-shadow: 0 8px 24px var(--accent-soft);
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.bottle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px var(--accent-glow);
+}
+
+.bottle-btn:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.bottle-btn-glyph {
+    font-size: 15px;
+}
+
+.composer-hint {
+    margin-top: 12px;
+    font-size: 10.5px;
+    color: var(--ink-dim);
+    letter-spacing: 0.14em;
+    opacity: 0.75;
+}
+
+/* === 梦架区 === */
+.shelf-zone {
+    position: relative;
+    width: min(900px, 94vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.shelf-floor {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 18px;
+}
+
+.bottle-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 34px;
+    width: 100%;
+}
+
+/* === 玻璃瓶 === */
+.bottle {
+    --h: 160;
+    position: relative;
+    width: 86px;
+    height: 170px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    will-change: transform;
+    animation: bottle-enter 0.9s var(--ease-spring) backwards;
+}
+
+@keyframes bottle-enter {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.4) rotate(12deg);
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.bottle.dissolving {
+    animation: bottle-dissolve 0.7s var(--ease-out-expo) forwards;
+    pointer-events: none;
+}
+
+@keyframes bottle-dissolve {
+    30% { filter: brightness(2); }
+    100% {
+        opacity: 0;
+        transform: translateY(-70px) scale(0.5) rotate(-14deg);
+        filter: blur(10px) brightness(2.5);
+    }
+}
+
+.bottle-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: filter 0.5s var(--ease-out-expo);
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.4));
+}
+
+/* 软木塞 */
+.bottle-cork {
+    width: 20px;
+    height: 16px;
+    border-radius: 5px 5px 3px 3px;
+    background: linear-gradient(180deg, #c9a27a, #8f6a4a);
+    box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.3), inset 0 2px 2px rgba(255, 255, 255, 0.25);
+    z-index: 3;
+    transition: transform 0.5s var(--ease-spring);
+}
+
+.bottle:hover .bottle-cork,
+.bottle.uncorked .bottle-cork {
+    transform: translateY(-8px) rotate(-8deg);
+}
+
+/* 瓶颈 */
+.bottle-neck {
+    width: 22px;
+    height: 20px;
+    background:
+        linear-gradient(90deg,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 255, 255, 0.06) 30%,
+            hsla(var(--h), 80%, 65%, 0.28) 55%,
+            rgba(255, 255, 255, 0.14) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+}
+
+/* 瓶身 */
+.bottle-body {
+    position: relative;
+    width: 64px;
+    height: 110px;
+    border-radius: 22px 22px 26px 26px;
+    background:
+        linear-gradient(105deg,
+            rgba(255, 255, 255, 0.22) 0%,
+            rgba(255, 255, 255, 0.03) 28%,
+            rgba(255, 255, 255, 0.01) 70%,
+            rgba(255, 255, 255, 0.16) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 20px rgba(255, 255, 255, 0.06),
+        inset -6px 0 14px rgba(255, 255, 255, 0.05);
+    transition: box-shadow 0.5s var(--ease-out-expo);
+}
+
+/* 梦境液体 */
+.bottle-liquid {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    height: 74%;
+    border-radius: 0 0 22px 22px;
+    background: linear-gradient(180deg,
+        hsla(var(--h), 90%, 70%, 0.55),
+        hsla(var(--h), 85%, 45%, 0.8) 60%,
+        hsla(var(--h), 85%, 32%, 0.9));
+    box-shadow:
+        0 -6px 14px hsla(var(--h), 90%, 70%, 0.5),
+        inset 0 6px 12px hsla(var(--h), 90%, 80%, 0.4);
+    animation: liquid-sway 5s ease-in-out infinite alternate;
+    transform-origin: 50% 100%;
+}
+
+@keyframes liquid-sway {
+    from { transform: rotate(-1.6deg) skewX(1.2deg); }
+    to   { transform: rotate(1.6deg) skewX(-1.2deg); }
+}
+
+/* 液面高光 */
+.bottle-liquid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    border-radius: 50%;
+    background: hsla(var(--h), 95%, 82%, 0.85);
+    filter: blur(2px);
+}
+
+/* 瓶内上升气泡 */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), hsla(var(--h), 95%, 80%, 0.25) 60%, transparent);
+    animation: bubble-rise linear infinite;
+    opacity: 0;
+}
+
+@keyframes bubble-rise {
+    0%   { transform: translateY(0) translateX(0); opacity: 0; }
+    12%  { opacity: 0.9; }
+    85%  { opacity: 0.6; }
+    100% { transform: translateY(-88px) translateX(6px); opacity: 0; }
+}
+
+/* 瓶身铭牌 */
+.bottle-label {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: 46px;
+    padding: 4px 3px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    overflow: hidden;
+}
+
+.bottle-label-moon {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.1;
+}
+
+.bottle-label-name {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.5;
+}
+
+/* 瓶底光晕 */
+.bottle-halo {
+    position: absolute;
+    left: 50%;
+    bottom: -12px;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, hsla(var(--h), 90%, 60%, 0.4), transparent 70%);
+    filter: blur(6px);
+    transition: opacity 0.5s var(--ease-out-expo), width 0.5s var(--ease-out-expo);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.bottle:hover .bottle-halo,
+.bottle.near .bottle-halo {
+    opacity: 1;
+    width: 140px;
+}
+
+.bottle:hover .bottle-body {
+    box-shadow:
+        inset 0 0 20px rgba(255, 255, 255, 0.1),
+        0 0 30px hsla(var(--h), 90%, 60%, 0.4);
+}
+
+/* 悬浮梦名 */
+.bottle-title {
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    padding: 5px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    color: var(--ink);
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    border-radius: 9px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+}
+
+.bottle:hover .bottle-title,
+.bottle.near .bottle-title {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* === 梦架层板 === */
+.shelf-plank {
+    position: relative;
+    width: 100%;
+    height: 14px;
+    border-radius: 8px;
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.16) 0%,
+            var(--plank) 40%,
+            rgba(0, 0, 0, 0.28) 100%);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.shelf-glow {
+    position: absolute;
+    top: -2px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--plank-lit), transparent);
+    filter: blur(1px);
+    animation: shelf-glow-breathe 5s ease-in-out infinite alternate;
+}
+
+@keyframes shelf-glow-breathe {
+    from { opacity: 0.45; }
+    to   { opacity: 1; }
+}
+
+.shelf-edge {
+    position: absolute;
+    bottom: 3px;
+    left: 4%;
+    right: 4%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+}
+
+.shelf-shadow {
+    width: 82%;
+    height: 46px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.5), transparent 70%);
+    filter: blur(12px);
+}
+
+/* === 空架提示 === */
+.empty-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    color: var(--ink-dim);
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s var(--ease-out-expo), visibility 0.6s;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.empty-hint.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.empty-moon {
+    font-size: 30px;
+    color: var(--accent);
+    opacity: 0.5;
+    filter: drop-shadow(0 0 14px var(--accent-glow));
+    animation: moon-sway 6s ease-in-out infinite alternate;
+}
+
+/* === 页脚 === */
+.footnote {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 10.5px;
+    color: var(--ink-dim);
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+}
+
+.footnote .dot {
+    opacity: 0.5;
+}
+
+/* === 梦境详情面板 === */
+.dream-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(3, 6, 10, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s var(--ease-out-expo), visibility 0.5s;
+}
+
+.dream-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dream-panel {
+    position: relative;
+    width: min(560px, 92vw);
+    padding: 44px 46px 38px;
+    text-align: center;
+    transform: translateY(28px) scale(0.94);
+    opacity: 0;
+    transition: transform 0.6s var(--ease-out-expo), opacity 0.6s var(--ease-out-expo);
+    border-color: var(--glass-border-lit);
+}
+
+.dream-overlay.open .dream-panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.dream-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--ink-dim);
+    border-radius: 50%;
+    border: 1px solid transparent;
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.dream-close:hover {
+    color: var(--ink);
+    border-color: var(--glass-border-lit);
+    background: var(--glass-bg-strong);
+    transform: rotate(90deg);
+}
+
+.dream-moon {
+    font-size: 44px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 18px var(--accent-glow));
+    animation: moon-sway 5s ease-in-out infinite alternate;
+}
+
+.dream-date {
+    margin-top: 10px;
+    font-size: 10.5px;
+    color: var(--ink-dim);
+    letter-spacing: 0.2em;
+}
+
+.dream-title {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 0.02em;
+}
+
+.dream-body {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink);
+    opacity: 0.9;
+    word-break: break-word;
+}
+
+.dream-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.dream-btn {
+    padding: 11px 24px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg-strong);
+    color: var(--ink);
+    transition: all 0.4s var(--ease-out-expo);
+}
+
+.dream-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--glass-border-lit);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+}
+
+.dream-btn:active {
+    transform: scale(0.96);
+}
+
+.dream-btn--release:hover {
+    border-color: rgba(240, 120, 120, 0.55);
+    color: #f0a0a0;
+    box-shadow: 0 10px 26px rgba(240, 100, 100, 0.18);
+}
+
+.dream-btn--reseal {
+    color: var(--bg-0);
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #ffffff));
+    border-color: transparent;
+    box-shadow: 0 8px 22px var(--accent-soft);
+}
+
+.dream-btn--reseal:hover {
+    box-shadow: 0 12px 30px var(--accent-glow);
+}
+
+/* === Toast === */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 90;
+    padding: 11px 22px;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border-lit);
+    border-radius: 999px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo), visibility 0.45s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* === 响应式 === */
+@media (max-width: 760px) {
+    .topbar {
+        top: auto;
+        bottom: 16px;
+        right: 50%;
+        transform: translateX(50%);
+        width: max-content;
+        max-width: 92vw;
+    }
+
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .hud-text {
+        display: none;
+    }
+
+    .stage {
+        padding-bottom: 130px;
+    }
+
+    .composer-row {
+        flex-wrap: wrap;
+    }
+
+    .dream-input--title {
+        flex: 1 1 100%;
+    }
+
+    .bottle-btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .bottle-row {
+        gap: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blob, .stars, .grain, .bubble, .bottle-liquid {
+        animation: none;
+    }
+}

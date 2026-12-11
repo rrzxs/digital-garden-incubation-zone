@@ -2680,6 +2680,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'animation'
+    },
+    {
+      title: 'Dream Shelf 梦境之架',
+      description: '沉浸式梦境之架。写下梦境即刻发酵装瓶——微晶玻璃瓶悬于玻璃梦架，月相封印、文本哈希独特色相梦液、瓶内上升气泡与瓶口梦粒升腾，光标邻近弹簧倾斜悬浮、乱码揭示梦名、点击开瓶梦粒迸射与玻璃态详情面板、归还虚空溶解动画与点击冲击波，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色，localStorage 持久化',
+      path: '/seed/seeds/dream-shelf/index.html',
+      tags: ['Interactive', 'Dream', 'Physics', 'Micro-interaction'],
+      icon: '☾',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
     }
   ]);
 
