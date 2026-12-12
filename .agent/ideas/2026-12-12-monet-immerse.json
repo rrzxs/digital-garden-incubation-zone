@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "name": "monet-immerse",
+  "description": "沉浸式画作缩放叙事浏览器",
+  "tagline": "Step Inside the Canvas",
+  "interaction": "用户从莫奈画作的远景开始，通过滚轮或双指无缝深入画作细节，每一层缩放都展开一段与笔触、色彩和创作背景相关的故事。缩放深度即叙事深度——从整体意象漫游到颜料肌理，像显微镜一样"走进"莫奈的光影世界。",
+  "directory": "seeds/monet-immerse/",
+  "status": "incubated"
+}

@@ -2690,6 +2690,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'animation'
+    },
+    {
+      title: 'Monet Immerse 莫奈浸境',
+      description: '沉浸式印象派画室。程序化生成莫奈风格油画（睡莲池/日出印象/垂柳金光/暮色花园）以逐笔揭示动画铺陈画布——落笔速度感长触、悬停点彩、点击溅彩迸射与涟漪环、薄雾柔触四种笔触模式，弹簧-阻尼画笔光标非线性跟随、光尘粒子漂浮与画境切换乱码揭示，流体渐变背景 + 微晶玻璃态控制台，4种心境配色',
+      path: '/seed/seeds/monet-immerse/index.html',
+      tags: ['Interactive', 'Impressionism', 'Painting', 'Micro-interaction'],
+      icon: '≋',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
     }
   ]);
 

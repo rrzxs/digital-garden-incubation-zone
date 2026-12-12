@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monet Immerse 莫奈浸境 · 印象派画室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="lily">
+
+  <!-- === 流体渐变背景 === -->
+  <div class="aura-bg" aria-hidden="true">
+    <div class="aura-blob blob-a"></div>
+    <div class="aura-blob blob-b"></div>
+    <div class="aura-blob blob-c"></div>
+    <div class="aura-grain"></div>
+    <div class="aura-vignette"></div>
+  </div>
+
+  <!-- === 舞台 === -->
+  <main class="stage">
+
+    <!-- 顶部标题栏 -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <span class="glyph-logo">≋</span>
+        <div class="title-block">
+          <h1 class="title" data-scramble>Monet Immerse</h1>
+          <p class="subtitle">莫奈浸境 · 印象派画室</p>
+        </div>
+      </div>
+      <div class="masthead-right">
+        <div class="meta-chip mono" id="strokeCounter">0000 dabs</div>
+        <div class="meta-chip mono" id="sceneLabel">Nymphéas</div>
+      </div>
+    </header>
+
+    <!-- 画布区 -->
+    <section class="atelier" id="atelier">
+      <canvas id="paint"></canvas>
+      <div class="canvas-frame" aria-hidden="true"></div>
+      <div class="hint" id="hint">拖动落笔 · 点击溅彩 · 换一种心境再画</div>
+    </section>
+
+    <!-- 控制台 -->
+    <aside class="console glass" id="console">
+
+      <div class="console-section">
+        <div class="section-label mono">// SCENE 画境</div>
+        <div class="scene-row" id="sceneRow">
+          <button class="scene-btn active" data-scene="lily"><span class="swatch sw-lily"></span>睡莲池</button>
+          <button class="scene-btn" data-scene="sunrise"><span class="swatch sw-sunrise"></span>日出印象</button>
+          <button class="scene-btn" data-scene="willow"><span class="swatch sw-willow"></span>垂柳金光</button>
+          <button class="scene-btn" data-scene="dusk"><span class="swatch sw-dusk"></span>暮色花园</button>
+        </div>
+      </div>
+
+      <div class="console-section">
+        <div class="section-label mono">// BRUSH 笔触</div>
+        <div class="brush-row" id="brushRow">
+          <button class="brush-btn active" data-brush="stroke">落笔<span class="key mono">drag</span></button>
+          <button class="brush-btn" data-brush="point">点彩<span class="key mono">hover</span></button>
+          <button class="brush-btn" data-brush="splash">溅彩<span class="key mono">click</span></button>
+          <button class="brush-btn" data-brush="mist">薄雾<span class="key mono">soft</span></button>
+        </div>
+      </div>
+
+      <div class="console-section">
+        <div class="section-label mono">// SIZE 笔幅 <span class="mono" id="sizeVal">18</span></div>
+        <input type="range" id="sizeRange" class="range" min="6" max="42" value="18" step="1">
+        <div class="section-label mono">// FLOW 流速 <span class="mono" id="flowVal">0.60</span></div>
+        <input type="range" id="flowRange" class="range" min="0.10" max="1.00" value="0.60" step="0.05">
+      </div>
+
+      <div class="console-section">
+        <div class="section-label mono">// PALETTE 调色板</div>
+        <div class="palette" id="palette"></div>
+      </div>
+
+      <div class="console-actions">
+        <button class="action-btn" id="regenBtn">↺ 重绘画境</button>
+        <button class="action-btn" id="clearBtn">○ 留白画布</button>
+        <button class="action-btn primary" id="saveBtn">↓ 导出 PNG</button>
+      </div>
+    </aside>
+
+    <!-- 底部状态 -->
+    <footer class="footline mono">
+      <span id="footMode">STROKE · 落笔</span>
+      <span class="foot-sep">—</span>
+      <span>impression = light × motion</span>
+      <span class="foot-sep">—</span>
+      <span id="footHint">impression, soleil levant</span>
+    </footer>
+  </main>
+
+  <!-- 自定义画笔光标 -->
+  <div class="brush-cursor" id="brushCursor" aria-hidden="true"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
