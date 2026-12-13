@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawer Case Deck · 抽屉卡组陈列柜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 流体网格渐变背景 -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="blob blob-d"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- 尘埃粒子流场 -->
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <!-- 自定义光标 -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-halo" aria-hidden="true"></div>
+
+  <div class="page">
+    <!-- === 顶栏 === -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-glyph">▤</span>
+        <div class="brand-text">
+          <h1 class="brand-title" data-scramble>DRAWER·CASE·DECK</h1>
+          <p class="brand-sub">抽屉卡组陈列柜 — 拉开抽屉，翻开卡组</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="theme-dots" id="theme-dots" role="group" aria-label="氛围配色">
+          <button class="theme-dot" data-theme="aurora" title="极光"></button>
+          <button class="theme-dot" data-theme="ember" title="熔岩"></button>
+          <button class="theme-dot" data-theme="mint" title="薄荷"></button>
+          <button class="theme-dot" data-theme="noir" title="夜幕"></button>
+        </div>
+        <button class="btn" id="btn-shuffle">⤨ 洗牌</button>
+        <button class="btn btn-ghost" id="btn-collapse">▢ 收拢抽屉</button>
+      </div>
+    </header>
+
+    <!-- === 主舞台 === -->
+    <main class="stage-layout">
+
+      <!-- 抽屉陈列柜 -->
+      <section class="cabinet glass" id="cabinet" aria-label="卡组抽屉柜">
+        <div class="cabinet-head">
+          <span class="mono-label">CASE·CABINET</span>
+          <span class="cabinet-count mono" id="cabinet-count">05 CASES / 20 CARDS</span>
+        </div>
+        <div class="drawers" id="drawers"><!-- JS 注入 --></div>
+      </section>
+
+      <!-- 检阅台 -->
+      <section class="podium glass" id="podium" aria-label="卡牌检阅台">
+        <div class="podium-head">
+          <span class="mono-label">INSPECTION·PODIUM</span>
+          <span class="podium-no mono" id="podium-no">—</span>
+        </div>
+
+        <div class="podium-body" id="podium-empty">
+          <div class="empty-orb"><span>◎</span></div>
+          <p class="empty-text">拉开任意抽屉，点击一枚卡组<br/>它将飞抵此处接受检阅</p>
+        </div>
+
+        <div class="podium-body podium-detail hidden" id="podium-detail">
+          <div class="big-card-wrap">
+            <div class="big-card" id="big-card">
+              <div class="big-face big-front">
+                <span class="big-glyph" id="big-glyph">◇</span>
+                <span class="big-index mono" id="big-index">00</span>
+              </div>
+              <div class="big-face big-back">
+                <span class="big-back-glyph" id="big-back-glyph">◇</span>
+                <span class="big-back-index mono" id="big-back-index">00/20</span>
+              </div>
+            </div>
+            <p class="flip-hint mono">CLICK TO FLIP · 点击翻面</p>
+          </div>
+          <div class="podium-info">
+            <p class="case-tag mono" id="info-case">—</p>
+            <h2 class="card-title" id="info-title">—</h2>
+            <div class="chip-row" id="info-chips"></div>
+            <p class="card-desc" id="info-desc">—</p>
+            <div class="podium-nav">
+              <button class="btn btn-ghost" id="btn-prev">← 上一枚</button>
+              <button class="btn btn-ghost" id="btn-next">下一枚 →</button>
+              <button class="btn" id="btn-return">⇲ 归还抽屉</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot mono">
+      DRAG·OPEN → FAN·OUT → PICK·UP → FLIP · spring physics / cubic-bezier(0.16,1,0.3,1)
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

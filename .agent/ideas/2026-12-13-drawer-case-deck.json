@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-13",
+  "name": "drawer-case-deck",
+  "description": "像拉抽屉一样切换翻阅项目卡片",
+  "tagline": "Pull to reveal.",
+  "interaction": "项目卡片被设计成一排竖直堆叠的抽屉，用户抓住卡片的拉手向外拖拽，抽屉缓缓滑出并展开完整内容。相邻抽屉保持嵌套状态形成空间纵深，推回抽屉即折叠卡片，继续上下滑动即可翻阅整套卡组。",
+  "directory": "seeds/drawer-case-deck/",
+  "status": "incubated"
+}

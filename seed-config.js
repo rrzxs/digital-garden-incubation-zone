@@ -2700,6 +2700,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'animation'
+    },
+    {
+      title: 'Drawer Case Deck 抽屉卡组陈列柜',
+      description: '沉浸式抽屉卡组陈列柜。五格微晶玻璃抽屉收纳二十枚卡组——磁吸拉手手风琴开合、卡组错峰扇形展开、FLIP 弹簧飞卡检阅台、3D 翻面阅读铭文、乱码揭示标题、洗牌重组与键盘巡游，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/drawer-case-deck/index.html',
+      tags: ['Interactive', 'Deck', 'Micro-interaction', 'Glassmorphism'],
+      icon: '▤',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
     }
   ]);
 
