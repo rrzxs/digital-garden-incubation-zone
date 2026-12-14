@@ -1,0 +1,7 @@
+moodboard-particles - 拖拽聚合设计灵感卡片的可视化moodboard粒子墙
+dual-dream-shards - 双模式叙事探索式内容展示体验
+scroll-motion-forge - 给静态设计图添加循环动效的滚动编辑器
+voice-flow-sandbox - 可视化模拟语音助手编排任务流的沙盘
+spatial-journal-shelf - 在3D空间中陈列与翻阅的个人日志
+pixel-easter-egg - 藏在页面里的迷你像素风彩蛋探索游戏
+fluid-hero-studio - 鼠标跟随粒子流体驱动的首屏hero生成器

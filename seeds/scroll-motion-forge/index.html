@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Motion Forge 滚动动效锻炉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="aurora">
+
+    <!-- === 流体渐变背景 === -->
+    <div class="bg-field" aria-hidden="true">
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
+        <div class="bg-blob bg-blob-3"></div>
+        <div class="bg-grain"></div>
+        <canvas id="particle-canvas"></canvas>
+    </div>
+
+    <!-- === 顶部导航 === -->
+    <header class="topbar glass">
+        <div class="topbar-brand">
+            <span class="brand-glyph">⌁</span>
+            <span class="brand-name">Scroll&nbsp;Motion&nbsp;Forge</span>
+        </div>
+        <div class="topbar-hud">
+            <span class="hud-label">FORGE</span>
+            <span class="hud-value" id="hud-forge">01</span>
+            <span class="hud-sep">/</span>
+            <span class="hud-label">EASE</span>
+            <span class="hud-value mono">.16,1,.3,1</span>
+        </div>
+        <div class="mood-switch" id="mood-switch" title="切换氛围配色">
+            <button class="mood-dot" data-mood="aurora" aria-label="Aurora 配色"></button>
+            <button class="mood-dot" data-mood="ember" aria-label="Ember 配色"></button>
+            <button class="mood-dot" data-mood="abyss" aria-label="Abyss 配色"></button>
+            <button class="mood-dot" data-mood="orchid" aria-label="Orchid 配色"></button>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <!-- === 序幕 Hero === -->
+        <section class="hero" id="hero">
+            <p class="hero-kicker mono">SCROLL · MOTION · FORGE</p>
+            <h1 class="hero-title">
+                <span class="line">以滚动为锤</span>
+                <span class="line line-accent">锻造动效之刃</span>
+            </h1>
+            <p class="hero-sub">每一次滚动都是一次锻打——速度被铸入弹簧、倾斜、形变与光的轨迹。向下滑动，穿过六座锻炉，见证动效在你指尖成形的全过程。</p>
+            <div class="hero-scroll-hint">
+                <span class="hint-ring"></span>
+                <span class="hint-mouse"></span>
+                <span class="hint-text mono">SCROLL TO FORGE</span>
+            </div>
+        </section>
+
+        <!-- === 锻炉章节 === -->
+        <section class="forge-section" data-forge="0">
+            <div class="forge-index mono">01 / 06</div>
+            <article class="forge-card glass">
+                <div class="forge-meta mono">SPRING — 弹簧锻造</div>
+                <h2 class="forge-title">弹簧物理卡片</h2>
+                <p class="forge-desc">卡片以弹簧-阻尼系统归位：滚动推移、光标搅动，皆沿真实物理曲线回弹，拒绝生硬的属性突变。悬停感受金属般的应力倾斜。</p>
+                <div class="forge-stage" id="stage-spring">
+                    <div class="spring-card" id="spring-card">
+                        <span class="spring-glyph">⟐</span>
+                        <span class="spring-label mono">K=0.08 · D=0.85</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="forge-section" data-forge="1">
+            <div class="forge-index mono">02 / 06</div>
+            <article class="forge-card glass">
+                <div class="forge-meta mono">REVEAL — 解密淬火</div>
+                <h2 class="forge-title forge-scramble" data-scramble>乱码字符揭示</h2>
+                <p class="forge-desc">文字在滚入视口时从乱码中解密——每一个字符都有自己的淬火时刻，错峰浮现，如同炉火中逐渐清晰的花纹钢。</p>
+                <div class="forge-stage forge-stage-text" data-scramble-lines>
+                    <p class="scramble-line" data-text="FIRE GLOWS · IRON SINGS"></p>
+                    <p class="scramble-line" data-text="EVERY SCROLL IS A HAMMER STRIKE"></p>
+                    <p class="scramble-line" data-text="MOTION FORGED IN REAL TIME"></p>
+                </div>
+            </article>
+        </section>
+
+        <section class="forge-section" data-forge="2">
+            <div class="forge-index mono">03 / 06</div>
+            <article class="forge-card glass">
+                <div class="forge-meta mono">TILT — 倾斜回弹</div>
+                <h2 class="forge-title">3D 应力倾斜</h2>
+                <p class="forge-desc">容器在三维应力场中响应光标——倾斜、位移与光泽偏移由弹簧插值驱动，滚得越快，锻炉摇晃得越剧烈。</p>
+                <div class="forge-stage forge-stage-tilt" id="stage-tilt">
+                    <div class="tilt-panel glass-inner" id="tilt-panel">
+                        <span class="tilt-sheen"></span>
+                        <span class="tilt-glyph">∲</span>
+                        <span class="tilt-label mono">TILT ME · SCROLL ME</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="forge-section" data-forge="3">
+            <div class="forge-index mono">04 / 06</div>
+            <article class="forge-card glass">
+                <div class="forge-meta mono">SCALE — 熔融缩放</div>
+                <h2 class="forge-title">滚动速度形变</h2>
+                <p class="forge-desc">滚动速度实时铸入形变量——快滚时熔核拉伸膨胀，静止时冷却收缩归位。HUD 忠实记录当前的锻造速度。</p>
+                <div class="forge-stage forge-stage-scale" id="stage-scale">
+                    <div class="scale-orb" id="scale-orb">
+                        <span class="scale-core"></span>
+                    </div>
+                    <div class="scale-readout mono">VELOCITY <b id="scale-velocity">0.00</b> · SCALE <b id="scale-ratio">1.00</b></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="forge-section" data-forge="4">
+            <div class="forge-index mono">05 / 06</div>
+            <article class="forge-card glass">
+                <div class="forge-meta mono">PARALLAX — 深度折叠</div>
+                <h2 class="forge-title">多层深度视差</h2>
+                <p class="forge-desc">五层深度切片以不同系数响应滚动，折叠出错峰的空间纵深——近层疾驰，远层缓行，视差即层次。</p>
+                <div class="forge-stage forge-stage-parallax" id="stage-parallax">
+                    <div class="parallax-layer" data-depth="0.15"><span class="pl-glyph mono">L1</span></div>
+                    <div class="parallax-layer" data-depth="0.35"><span class="pl-glyph mono">L2</span></div>
+                    <div class="parallax-layer" data-depth="0.55"><span class="pl-glyph mono">L3</span></div>
+                    <div class="parallax-layer" data-depth="0.75"><span class="pl-glyph mono">L4</span></div>
+                    <div class="parallax-layer" data-depth="0.95"><span class="pl-glyph mono">L5</span></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="forge-section" data-forge="5">
+            <div class="forge-index mono">06 / 06</div>
+            <article class="forge-card glass">
+                <div class="forge-meta mono">SHOCKWAVE — 终锻冲击</div>
+                <h2 class="forge-title">点击冲击波淬火</h2>
+                <p class="forge-desc">最后一锤：点击任意位置释放行进冲击波，粒子被波前推开、弹簧归位，锻件在此刻定型。这是动效的完成式。</p>
+                <div class="forge-stage forge-stage-shock" id="stage-shock">
+                    <div class="shock-field" id="shock-field"></div>
+                    <span class="shock-hint mono">CLICK ANYWHERE IN THE ARENA</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- === 尾声 === -->
+        <section class="hero outro">
+            <p class="hero-kicker mono">FORGED · COMPLETE</p>
+            <h1 class="hero-title">
+                <span class="line">动效已成</span>
+                <span class="line line-accent">回炉重锻？</span>
+            </h1>
+            <button class="outro-btn" id="back-top">
+                <span class="mono">↺ REFORGE</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- === 滚动进度轨道 === -->
+    <div class="progress-rail" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

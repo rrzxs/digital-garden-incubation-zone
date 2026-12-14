@@ -2710,6 +2710,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'animation'
+    },
+    {
+      title: 'Scroll Motion Forge 滚动动效锻炉',
+      description: '沉浸式滚动动效锻造体验场。滚动即锤击——弹簧-阻尼可拖拽卡片、乱码字符错峰解密揭示、3D 应力倾斜面板、滚动速度驱动的熔融缩放形变、五层深度视差错峰位移与点击行进冲击波淬火粒子，六座锻炉贯穿全程，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/scroll-motion-forge/index.html',
+      tags: ['Interactive', 'Scroll', 'Physics', 'Micro-interaction'],
+      icon: '⌁',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
     }
   ]);
 

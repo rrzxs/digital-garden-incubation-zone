@@ -1,0 +1,543 @@
+/* ==========================================================================
+   Scroll Motion Forge — 滚动动效锻炉
+   流体渐变背景 + 微晶玻璃态容器 + 非线性动效
+   动效曲线: cubic-bezier(0.16, 1, 0.3, 1)
+   ========================================================================== */
+
+/* === Design Tokens === */
+:root {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Outfit', var(--font-sans);
+    --font-mono: 'Share Tech Mono', monospace;
+
+    --bg-base: #06080f;
+    --blob-1: #2de2e6;
+    --blob-2: #7b5cff;
+    --blob-3: #ff6ec7;
+    --accent: #2de2e6;
+    --accent-2: #ff6ec7;
+    --ink: #eef4ff;
+    --ink-dim: rgba(238, 244, 255, 0.62);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+/* 氛围配色 */
+body[data-mood="ember"] {
+    --blob-1: #ffb347; --blob-2: #ff5e3a; --blob-3: #ff2e88;
+    --accent: #ffb347; --accent-2: #ff2e88; --bg-base: #0f0706;
+}
+body[data-mood="abyss"] {
+    --blob-1: #1e90ff; --blob-2: #0f3d6e; --blob-3: #0b8793;
+    --accent: #4fc3f7; --accent-2: #0b8793; --bg-base: #030710;
+}
+body[data-mood="orchid"] {
+    --blob-1: #c084fc; --blob-2: #6d5cff; --blob-3: #f0abfc;
+    --accent: #c084fc; --accent-2: #f0abfc; --bg-base: #0a0614;
+}
+
+/* === Base === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg-base);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background 0.8s var(--ease-out);
+}
+
+.mono { font-family: var(--font-mono); letter-spacing: 0.08em; }
+
+::selection { background: var(--accent); color: var(--bg-base); }
+
+/* === 流体渐变背景 === */
+.bg-field {
+    position: fixed; inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 120% 90% at 50% -20%, rgba(255,255,255,0.05), transparent 60%),
+        var(--bg-base);
+    transition: background 0.8s var(--ease-out);
+}
+
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.32;
+    mix-blend-mode: screen;
+    will-change: transform;
+    transition: background 0.8s var(--ease-out);
+}
+.bg-blob-1 {
+    width: 55vmax; height: 55vmax; top: -18vmax; left: -12vmax;
+    background: var(--blob-1);
+    animation: drift-1 26s ease-in-out infinite alternate;
+}
+.bg-blob-2 {
+    width: 48vmax; height: 48vmax; top: 30vh; right: -16vmax;
+    background: var(--blob-2);
+    animation: drift-2 32s ease-in-out infinite alternate;
+}
+.bg-blob-3 {
+    width: 42vmax; height: 42vmax; bottom: -14vmax; left: 22vw;
+    background: var(--blob-3);
+    animation: drift-3 38s ease-in-out infinite alternate;
+}
+
+@keyframes drift-1 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(9vw, 12vh) scale(1.18); }
+}
+@keyframes drift-2 {
+    from { transform: translate(0, 0) scale(1.1) rotate(0deg); }
+    to { transform: translate(-11vw, -9vh) scale(0.92) rotate(28deg); }
+}
+@keyframes drift-3 {
+    from { transform: translate(0, 0) scale(0.95); }
+    to { transform: translate(8vw, -10vh) scale(1.2); }
+}
+
+.bg-grain {
+    position: absolute; inset: 0;
+    opacity: 0.05; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#particle-canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+}
+
+/* === 微晶玻璃态 === */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+}
+
+.glass-inner {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+}
+
+/* === 顶部导航 === */
+.topbar {
+    position: fixed; top: 18px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex; align-items: center; gap: 28px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    max-width: min(94vw, 760px);
+}
+
+.topbar-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 15px; white-space: nowrap;
+}
+.brand-glyph {
+    color: var(--accent);
+    animation: glyph-pulse 3.2s var(--ease-out) infinite;
+    text-shadow: 0 0 18px var(--accent);
+}
+@keyframes glyph-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.18); opacity: 0.7; }
+}
+
+.topbar-hud {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--ink-dim);
+}
+.hud-label { font-family: var(--font-mono); font-size: 10px; }
+.hud-value {
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--accent); min-width: 2.2em;
+}
+.hud-sep { opacity: 0.4; }
+
+.mood-switch { display: flex; gap: 8px; }
+.mood-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.mood-dot[data-mood="aurora"] { background: linear-gradient(135deg, #2de2e6, #7b5cff); }
+.mood-dot[data-mood="ember"] { background: linear-gradient(135deg, #ffb347, #ff2e88); }
+.mood-dot[data-mood="abyss"] { background: linear-gradient(135deg, #1e90ff, #0b8793); }
+.mood-dot[data-mood="orchid"] { background: linear-gradient(135deg, #c084fc, #f0abfc); }
+.mood-dot:hover { transform: scale(1.28); }
+.mood-dot.is-active {
+    transform: scale(1.28);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+}
+
+/* === 主页面 === */
+.page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px 40vh;
+}
+
+/* === Hero === */
+.hero {
+    min-height: 92vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; gap: 22px;
+    padding: 120px 0 40px;
+}
+
+.hero-kicker {
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--accent); letter-spacing: 0.45em;
+    animation: fade-up 1.2s var(--ease-out) both;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 8vw, 76px);
+    font-weight: 800; line-height: 1.14;
+    letter-spacing: -0.02em;
+    display: flex; flex-direction: column;
+}
+.hero-title .line { display: block; }
+.hero-title .line:nth-child(1) { animation: fade-up 1.2s var(--ease-out) 0.12s both; }
+.hero-title .line-accent {
+    background: linear-gradient(100deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: fade-up 1.2s var(--ease-out) 0.24s both;
+}
+
+.hero-sub {
+    max-width: 560px; color: var(--ink-dim);
+    font-size: 16px;
+    animation: fade-up 1.2s var(--ease-out) 0.36s both;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(34px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-scroll-hint {
+    margin-top: 30px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    animation: fade-up 1.2s var(--ease-out) 0.5s both;
+}
+.hint-mouse {
+    width: 22px; height: 36px;
+    border: 1.5px solid var(--ink-dim);
+    border-radius: 12px; position: relative;
+}
+.hint-mouse::after {
+    content: '';
+    position: absolute; top: 7px; left: 50%;
+    width: 3px; height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    animation: wheel 1.8s var(--ease-out) infinite;
+}
+@keyframes wheel {
+    0% { opacity: 0; transform: translate(-50%, 0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, 12px); }
+}
+.hint-ring {
+    position: absolute; margin-top: -12px;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    animation: ring-breathe 2.6s var(--ease-out) infinite;
+}
+@keyframes ring-breathe {
+    0%, 100% { transform: scale(0.86); opacity: 0.3; }
+    50% { transform: scale(1.12); opacity: 0.9; }
+}
+.hint-text { font-size: 10px; color: var(--ink-dim); letter-spacing: 0.3em; }
+
+/* === 锻炉章节 === */
+.forge-section {
+    min-height: 88vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 80px 0;
+    position: relative;
+}
+
+.forge-index {
+    font-size: 11px; color: var(--accent);
+    letter-spacing: 0.35em;
+    margin: 0 0 14px 8px;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.forge-section.is-in .forge-index { opacity: 1; transform: translateY(0); }
+
+.forge-card {
+    padding: 42px 46px 46px;
+    opacity: 0; transform: translateY(70px) scale(0.97);
+    transition:
+        opacity 1s var(--ease-out),
+        transform 1s var(--ease-out),
+        box-shadow 0.6s var(--ease-out),
+        border-color 0.6s var(--ease-out);
+}
+.forge-section.is-in .forge-card {
+    opacity: 1; transform: translateY(0) scale(1);
+}
+.forge-card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: var(--glass-shadow), 0 0 44px rgba(255, 255, 255, 0.05);
+}
+
+.forge-meta {
+    font-size: 10px; color: var(--accent);
+    letter-spacing: 0.32em; margin-bottom: 14px;
+}
+.forge-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700; letter-spacing: -0.01em;
+    margin-bottom: 14px;
+}
+.forge-desc {
+    color: var(--ink-dim); font-size: 15px;
+    max-width: 620px; margin-bottom: 30px;
+}
+
+/* === 锻炉舞台公共 === */
+.forge-stage {
+    position: relative;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.24);
+    overflow: hidden;
+}
+
+/* === 01 弹簧卡片 === */
+.forge-stage { min-height: 220px; }
+
+.spring-card {
+    position: absolute; left: 50%; top: 50%;
+    width: 130px; height: 130px;
+    margin: -65px 0 0 -65px;
+    border-radius: 22px;
+    background: linear-gradient(140deg, rgba(255,255,255,0.1), rgba(255,255,255,0.03));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    cursor: grab;
+    will-change: transform;
+    user-select: none;
+}
+.spring-card:active { cursor: grabbing; }
+.spring-glyph {
+    font-size: 34px; color: var(--accent);
+    text-shadow: 0 0 20px var(--accent);
+}
+.spring-label { font-size: 9px; color: var(--ink-dim); }
+
+/* === 02 乱码揭示 === */
+.forge-stage-text {
+    padding: 34px 30px;
+    display: flex; flex-direction: column; gap: 14px;
+}
+.scramble-line {
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 2.2vw, 17px);
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    min-height: 1.6em;
+}
+.scramble-line .ch {
+    display: inline-block;
+    opacity: 0; transform: translateY(10px) rotateX(60deg);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), color 0.3s;
+}
+.scramble-line .ch.is-settled { opacity: 1; transform: translateY(0) rotateX(0); }
+.scramble-line .ch.is-scrambling { opacity: 0.85; color: var(--accent); }
+
+/* === 03 应力倾斜 === */
+.forge-stage-tilt {
+    min-height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    perspective: 900px;
+}
+.tilt-panel {
+    position: relative;
+    width: min(320px, 74%); height: 160px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: box-shadow 0.4s var(--ease-out);
+}
+.tilt-sheen {
+    position: absolute; inset: 0;
+    border-radius: 18px;
+    background: radial-gradient(
+        420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgba(255, 255, 255, 0.16), transparent 42%
+    );
+    pointer-events: none;
+}
+.tilt-glyph {
+    font-size: 40px; color: var(--accent-2);
+    text-shadow: 0 0 24px var(--accent-2);
+    transform: translateZ(36px);
+}
+.tilt-label { font-size: 9px; color: var(--ink-dim); transform: translateZ(20px); }
+
+/* === 04 熔融缩放 === */
+.forge-stage-scale {
+    min-height: 260px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 24px;
+}
+.scale-orb {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 34% 30%, rgba(255,255,255,0.32), rgba(255,255,255,0.03) 55%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        0 0 34px color-mix(in srgb, var(--accent) 55%, transparent),
+        inset 0 0 22px rgba(255, 255, 255, 0.12);
+    will-change: transform;
+}
+.scale-core {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 26px var(--accent);
+    animation: core-pulse 3.4s var(--ease-out) infinite;
+}
+@keyframes core-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.92; }
+    50% { transform: scale(1.24); opacity: 0.65; }
+}
+.scale-readout {
+    font-size: 11px; color: var(--ink-dim);
+}
+.scale-readout b {
+    color: var(--accent); font-weight: 400;
+    display: inline-block; min-width: 3.4em;
+}
+
+/* === 05 深度视差 === */
+.forge-stage-parallax {
+    min-height: 280px;
+    position: relative;
+}
+.parallax-layer {
+    position: absolute; left: 50%; top: 50%;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(140deg, rgba(255,255,255,0.09), rgba(255,255,255,0.015));
+    width: min(300px, 66%);
+    height: 74px;
+    display: grid; place-items: center;
+    will-change: transform;
+}
+.parallax-layer .pl-glyph {
+    font-size: 12px; color: var(--accent);
+    letter-spacing: 0.3em;
+}
+
+/* === 06 冲击波 === */
+.forge-stage-shock { min-height: 280px; cursor: crosshair; }
+.shock-field { position: absolute; inset: 0; }
+.shock-particle {
+    position: absolute;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    will-change: transform, opacity;
+}
+.shock-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    pointer-events: none;
+    animation: shock-ring 0.9s var(--ease-out) forwards;
+}
+@keyframes shock-ring {
+    from { opacity: 0.9; transform: scale(0.1); }
+    to { opacity: 0; transform: scale(1); }
+}
+.shock-hint {
+    position: absolute; bottom: 14px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px; color: var(--ink-dim);
+    letter-spacing: 0.25em; pointer-events: none;
+}
+
+/* === 尾声 === */
+.outro { min-height: 78vh; }
+.outro-btn {
+    margin-top: 12px;
+    padding: 15px 38px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    color: var(--ink);
+    font-size: 13px; letter-spacing: 0.22em;
+    cursor: pointer;
+    transition:
+        transform 0.4s var(--ease-out),
+        box-shadow 0.4s var(--ease-out),
+        border-color 0.4s var(--ease-out);
+}
+.outro-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.outro-btn:active { transform: translateY(0) scale(0.96); }
+
+/* === 进度轨道 === */
+.progress-rail {
+    position: fixed; right: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 3px; height: 200px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 40;
+}
+.progress-fill {
+    width: 100%; height: 0%;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 12px var(--accent);
+    transition: height 0.25s linear;
+}
+
+/* === 响应式 === */
+@media (max-width: 720px) {
+    .topbar-hud { display: none; }
+    .forge-card { padding: 28px 24px 34px; }
+    .progress-rail { display: none; }
+}

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-14",
+  "name": "scroll-motion-forge",
+  "description": "给静态设计图添加循环动效的滚动编辑器",
+  "tagline": "**Breathing Life into Static Design**",
+  "interaction": "Upload any static design image, then scroll to control an infinite loop animation timeline. A forward scroll pushes the motion forward, while scrolling back seamlessly rewinds it—letting you sculpt hypnotic loops like editing a video, frame by frame.",
+  "directory": "seeds/scroll-motion-forge/",
+  "status": "incubated"
+}

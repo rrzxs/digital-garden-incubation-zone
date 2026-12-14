@@ -84,6 +84,20 @@ EOF
 printf '%s\n' "$CREATIVE_IDEAS" | normalize_ideas > "$IDEAS_FILE" || true
 
 IDEAS_COUNT=$(wc -l < "$IDEAS_FILE" 2>/dev/null || echo "0")
+
+# 兜底：模型输出非英文slug格式时（如中文目录名），请求AI重新格式化
+# 2026-12-14 曾因模型输出中文目录名导致 ideas.txt 为空
+if [ "$IDEAS_COUNT" -lt 3 ] && [ -n "$(printf '%s' "$CREATIVE_IDEAS" | grep -E ' - |：|: ')" ]; then
+  echo "[$(date +%H:%M:%S)] 创意格式非英文slug，请求AI重新格式化..." | tee -a "$LOG_FILE"
+  REFORMAT_PROMPT="把以下创意列表改写为标准格式。每行严格输出为：小写英文slug - 中文描述（20字内）。
+slug必须全为小写英文字母和连字符，禁止中文、数字开头。不要加编号，不要解释，直接输出改写后的列表。
+
+$(printf '%s\n' "$CREATIVE_IDEAS")"
+  REFORMATTED=$(opencode run "$REFORMAT_PROMPT" 2>>"$LOG_FILE" || echo "")
+  printf '%s\n' "$REFORMATTED" | normalize_ideas > "$IDEAS_FILE" || true
+  IDEAS_COUNT=$(wc -l < "$IDEAS_FILE" 2>/dev/null || echo "0")
+fi
+
 if [ "$IDEAS_COUNT" -lt 3 ]; then
   echo "[$(date +%H:%M:%S)] 警告: 创意提取不足 3 条，请检查来源或模型输出" | tee -a "$LOG_FILE"
 fi
