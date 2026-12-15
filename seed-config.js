@@ -2712,6 +2712,16 @@
       category: 'animation'
     },
     {
+      title: 'Prompt Loop Studio 提示词循环工作室',
+      description: '沉浸式提示词循环蜕变异步体验场。种子提示词在循环轨道上一圈圈变异——精炼/漂移/增强/分野四种变异模式 × CHAOS 混沌度调制，每次迭代诞生为弹簧物理轨道节点，光标力场排斥、点击行进冲击波、乱码揭示迭代账本与点击复制，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/prompt-loop-studio/index.html',
+      tags: ['Interactive', 'Prompt', 'Micro-interaction', 'Glassmorphism'],
+      icon: '↻',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
+    },
+    {
       title: 'Scroll Motion Forge 滚动动效锻炉',
       description: '沉浸式滚动动效锻造体验场。滚动即锤击——弹簧-阻尼可拖拽卡片、乱码字符错峰解密揭示、3D 应力倾斜面板、滚动速度驱动的熔融缩放形变、五层深度视差错峰位移与点击行进冲击波淬火粒子，六座锻炉贯穿全程，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
       path: '/seed/seeds/scroll-motion-forge/index.html',

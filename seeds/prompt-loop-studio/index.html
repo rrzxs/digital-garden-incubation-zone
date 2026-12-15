@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Loop Studio 提示词循环工作室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="aurora">
+
+  <!-- 流体渐变背景 -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="mesh-grain"></div>
+  </div>
+
+  <!-- 粒子流场画布 -->
+  <canvas id="field-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage-wrap">
+
+    <!-- 顶部标题 -->
+    <header class="stage-header">
+      <p class="stage-kicker mono">// ITERATIVE PROMPT FORGE</p>
+      <h1 class="stage-title" id="title-text">PROMPT LOOP STUDIO</h1>
+      <p class="stage-sub">写下一句提示词，看它在循环中一次次蜕变 —— 每一圈，都是更接近意图的一圈。</p>
+    </header>
+
+    <!-- 主舞台：循环轨道 -->
+    <section class="stage glass" id="stage">
+      <canvas id="loop-canvas"></canvas>
+
+      <!-- 冲击波 / 状态 HUD -->
+      <div class="stage-hud mono" aria-hidden="true">
+        <span id="hud-mode">MODE·REFINE</span>
+        <span id="hud-loop">LOOP 0</span>
+        <span id="hud-fps">60 FPS</span>
+      </div>
+
+      <!-- 空状态引导 -->
+      <div class="stage-empty" id="stage-empty">
+        <p class="mono empty-line">// AWAITING SEED PROMPT</p>
+        <p class="empty-hint">在下方控制台写下你的种子提示词，按下「启动循环」</p>
+      </div>
+
+      <div class="stage-edge edge-top"></div>
+      <div class="stage-edge edge-bottom"></div>
+    </section>
+
+    <!-- 迭代日志 -->
+    <section class="ledger glass" id="ledger">
+      <div class="ledger-head">
+        <span class="mono ledger-title">◤ ITERATION LEDGER 迭代账本</span>
+        <span class="mono ledger-count" id="ledger-count">0 ENTRIES</span>
+      </div>
+      <div class="ledger-list" id="ledger-list">
+        <p class="ledger-placeholder mono">// 每一次循环的蜕変都会记录在此</p>
+      </div>
+    </section>
+
+    <!-- 控制台 -->
+    <section class="console glass">
+
+      <!-- 种子提示词 -->
+      <div class="console-row console-input-row">
+        <label class="mono console-label" for="prompt-input">SEED</label>
+        <div class="input-shell">
+          <input id="prompt-input" type="text" maxlength="80"
+            value="画一座漂浮在暮色云海之上的灯塔" autocomplete="off" spellcheck="false">
+          <button class="btn btn-primary" id="btn-run">启动循环 <span class="arrow">↻</span></button>
+        </div>
+      </div>
+
+      <!-- 变异模式 -->
+      <div class="console-row">
+        <span class="mono console-label">MUTATE</span>
+        <div class="seg-group" id="mode-group" role="group" aria-label="变异模式">
+          <button class="seg active" data-mode="refine">精炼 Refine</button>
+          <button class="seg" data-mode="drift">漂移 Drift</button>
+          <button class="seg" data-mode="amplify">增强 Amplify</button>
+          <button class="seg" data-mode="diverge">分野 Diverge</button>
+        </div>
+      </div>
+
+      <!-- 参数 -->
+      <div class="console-row console-sliders">
+        <div class="slider-cell">
+          <label class="mono console-label" for="slider-chaos">CHAOS <b id="val-chaos">0.4</b></label>
+          <input type="range" id="slider-chaos" min="0" max="1" step="0.05" value="0.4">
+        </div>
+        <div class="slider-cell">
+          <label class="mono console-label" for="slider-speed">SPEED <b id="val-speed">1.0×</b></label>
+          <input type="range" id="slider-speed" min="0.2" max="2.4" step="0.1" value="1">
+        </div>
+        <div class="slider-cell">
+          <label class="mono console-label" for="slider-radius">FIELD <b id="val-radius">140</b></label>
+          <input type="range" id="slider-radius" min="60" max="260" step="10" value="140">
+        </div>
+      </div>
+
+      <!-- 操作 -->
+      <div class="console-row console-actions">
+        <span class="mono console-label">CTRL</span>
+        <div class="action-group">
+          <button class="btn" id="btn-pause" disabled>暂停 Pause</button>
+          <button class="btn" id="btn-step">单步 Step</button>
+          <button class="btn" id="btn-copy" disabled>复制最新 Copy</button>
+          <button class="btn btn-danger" id="btn-reset">重置 Reset</button>
+        </div>
+      </div>
+
+      <!-- 氛围配色 -->
+      <div class="console-row console-themes">
+        <span class="mono console-label">MOOD</span>
+        <div class="theme-group" id="theme-group" role="group" aria-label="氛围配色">
+          <button class="theme-dot dot-aurora active" data-theme="aurora" title="极光"></button>
+          <button class="theme-dot dot-dusk" data-theme="dusk" title="暮色"></button>
+          <button class="theme-dot dot-neon" data-theme="neon" title="霓虹"></button>
+          <button class="theme-dot dot-mint" data-theme="mint" title="薄荷"></button>
+        </div>
+        <span class="mono theme-name" id="theme-name">AURORA</span>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast mono" id="toast" role="status"></div>
+
+    <!-- 页脚 -->
+    <footer class="stage-footer mono">
+      <span>PROMPT LOOP STUDIO</span>
+      <span>maintained by EDEN · 数字花园种子区</span>
+    </footer>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

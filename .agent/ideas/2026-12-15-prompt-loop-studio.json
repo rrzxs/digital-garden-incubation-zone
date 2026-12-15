@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-15",
+  "name": "prompt-loop-studio",
+  "description": "静态设计一键转循环动画的预设动效工作台",
+  "tagline": "Design once, loop forever.",
+  "interaction": "Choose a preset animation from the studio library and apply it to any static layer with a single click. Fine-tune speed, easing, and loop points on the visual timeline, then export production-ready CSS or Lottie in seconds.",
+  "directory": "seeds/prompt-loop-studio/",
+  "status": "incubated"
+}

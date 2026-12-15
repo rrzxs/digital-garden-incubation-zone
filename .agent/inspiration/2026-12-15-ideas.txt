@@ -1,0 +1,8 @@
+prompt-loop-studio - 静态设计一键转循环动画的预设动效工作台
+voice-to-action-board - 语音指令转任务卡片的可视化助手面板
+case-study-drawer - 抽屉式切换的编辑感作品案例浏览器
+dual-mode-portfolio-engine - 清醒/梦境双模式叙事浏览体验
+three-dee-journal - 可漫游的3D立体日记场景编辑器
+mouse-reactive-hero-kit - 鼠标跟随式滚动叙事着陆页组件库
+halftone-grid-builder - 单色半调网点视觉风格生成器
+motion-craft-lab - 沉浸式动效布局排版试验场
