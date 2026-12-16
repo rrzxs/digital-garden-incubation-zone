@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-16",
+  "name": "orbit-sphere-nav",
+  "description": "可拖拽旋转的3D球面节点导航图",
+  "tagline": "Spin your ideas into orbit.",
+  "interaction": "Nodes are distributed across a rotatable 3D sphere that users can drag to spin freely in any direction. Hovering a node highlights it and reveals its label, while clicking zooms in and navigates to the target page. Momentum-based inertia keeps the sphere gliding naturally after release, making exploration feel playful and tactile.",
+  "directory": "seeds/orbit-sphere-nav/",
+  "status": "incubated"
+}

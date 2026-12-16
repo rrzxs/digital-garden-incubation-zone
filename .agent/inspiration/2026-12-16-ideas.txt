@@ -1,0 +1,7 @@
+voice-action-capture - 语音转结构化行动卡片的本地助手
+motion-timeline-lab - 拖拽编排关键帧并导出CSS动画
+halftone-forge - 将图片转为可调半调网点海报
+orbit-sphere-nav - 可拖拽旋转的3D球面节点导航图
+drawer-deck-browser - 抽屉式翻阅案例卡片的前端浏览壳
+dream-mode-reader - 一键切换清醒与梦境双氛围阅读器
+thread-weave-synth - 交互生成线性织纹视觉的生成器

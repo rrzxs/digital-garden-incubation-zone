@@ -1,1 +1,1 @@
-prompt-loop-studio
+orbit-sphere-nav

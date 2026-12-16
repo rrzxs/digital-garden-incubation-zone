@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit Sphere Nav · 轨道球导航</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="nebula">
+
+  <!-- ═══════════════════ 流体渐变背景 ═══════════════════ -->
+  <div class="ambient-field" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="grain"></div>
+  </div>
+
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════ 顶部 HUD ═══════════════════ -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-glyph">◉</span>
+      <div class="brand-text">
+        <span class="brand-name" data-scramble>ORBIT SPHERE NAV</span>
+        <span class="brand-sub">轨道球导航 · N-BODY CONSOLE</span>
+      </div>
+    </div>
+    <div class="hud-readout mono">
+      <span id="readout-node">NODE --/16</span>
+      <span class="sep">·</span>
+      <span id="readout-yaw">YAW 000°</span>
+      <span class="sep">·</span>
+      <span id="readout-spin">SPIN 0.00</span>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ 主舞台 ═══════════════════ -->
+  <main class="stage">
+    <div class="sphere-scene" id="sphereScene">
+      <div class="sphere-core" id="sphereCore">
+        <div class="core-inner"></div>
+        <div class="core-halo"></div>
+      </div>
+      <!-- 轨道节点由 JS 注入 #nodeLayer -->
+      <div class="node-layer" id="nodeLayer"></div>
+      <div class="orbit-ring ring-equator" aria-hidden="true"></div>
+      <div class="orbit-ring ring-meridian" aria-hidden="true"></div>
+    </div>
+
+    <!-- 聚焦详情面板 -->
+    <aside class="focus-panel" id="focusPanel" aria-live="polite">
+      <div class="panel-glow"></div>
+      <div class="panel-head mono">
+        <span class="panel-index" id="panelIndex">NODE 00</span>
+        <button class="panel-close" id="panelClose" aria-label="关闭">×</button>
+      </div>
+      <h2 class="panel-title" id="panelTitle">—</h2>
+      <p class="panel-desc" id="panelDesc">—</p>
+      <div class="panel-meta mono" id="panelMeta"></div>
+    </aside>
+
+    <p class="stage-hint mono" id="stageHint">DRAG TO ORBIT · CLICK NODE TO FOCUS</p>
+  </main>
+
+  <!-- ═══════════════════ 底部控制台 ═══════════════════ -->
+  <footer class="console">
+    <div class="console-block">
+      <span class="block-label mono">MOOD</span>
+      <div class="mood-row" id="moodRow" role="radiogroup" aria-label="氛围配色">
+        <button class="mood-dot" data-mood="nebula" title="星云"></button>
+        <button class="mood-dot" data-mood="aurora" title="极光"></button>
+        <button class="mood-dot" data-mood="ember" title="熔金"></button>
+        <button class="mood-dot" data-mood="abyss" title="深渊"></button>
+      </div>
+    </div>
+    <div class="console-block">
+      <span class="block-label mono">SPIN</span>
+      <input type="range" id="spinRange" min="0" max="100" value="24" aria-label="自转速度">
+    </div>
+    <div class="console-block">
+      <span class="block-label mono">LAYOUT</span>
+      <div class="mode-row" id="modeRow">
+        <button class="mode-btn active" data-layout="sphere">SPHERE</button>
+        <button class="mode-btn" data-layout="orbit">ORBIT</button>
+        <button class="mode-btn" data-layout="burst">BURST</button>
+      </div>
+    </div>
+    <button class="pulse-btn" id="pulseBtn">PULSE ⌁</button>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

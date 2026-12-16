@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Orbit Sphere Nav 轨道球导航',
+      description: '沉浸式 3D 轨道球导航体验。16 枚导航节点以斐波那契球面均匀分布于旋转球体——弹簧-阻尼惯性拖拽巡游、点击节点弹簧推镜聚焦与微晶玻璃态档案面板、乱码揭示标题、三种布局形态（球面/轨道/爆发）弹簧插值切换、脉冲冲击波波前点亮、粒子流场星尘巡游，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/orbit-sphere-nav/index.html',
+      tags: ['Interactive', 'Navigation', '3D', 'Micro-interaction'],
+      icon: '◉',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
+    },
+    {
       title: 'Ink Texture Forge 墨纹锻造炉',
       description: '沉浸式墨纹锻造工作台。边缘行者扩散算法驱动墨滴以分形噪声边缘在宣纸上有机生长——落墨/运笔/晕染/吹墨四种锻造模式、光标搅动力场、点击冲击波推墨溅墨、四维锻造参数（扩散/墨粒/流动/湿度）、撒墨随机构图与高清 PNG 导出，4种墨色氛围（墨玄/靛青/朱砂/松绿），流体渐变背景 + 微晶玻璃态容器 + 非线性动效',
       path: '/seed/seeds/ink-texture-forge/index.html',
