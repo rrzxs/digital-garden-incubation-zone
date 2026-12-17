@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-17",
+  "name": "voice-inbox",
+  "description": "语音转文字的速记收件箱与指令看板",
+  "tagline": "Talk is input.",
+  "interaction": "按住麦克风或快捷键随时口述，语音实时转为文字卡片落入收件箱流。在指令看板上拖拽卡片至 Todo / Waiting / Done 等列，或通过语音指令直接归档、置顶与派遣任务，让双手零输入完成速记与整理。",
+  "directory": "seeds/voice-inbox/",
+  "status": "incubated"
+}

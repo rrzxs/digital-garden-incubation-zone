@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Voice Inbox 声音收件箱',
+      description: '沉浸式语音信件收件箱。长按麦克风录制一封声音信件，松手即投递——信件以微晶玻璃胶囊形态落入收件箱，活体 RMS 电平流实时呈现录音、峰值波形进度双色填充、乱码解密标题、播放呼吸辉光与涟漪冲击波、星标过滤排序，无麦克风环境可一键注入合成演示信件，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
+      path: '/seed/seeds/voice-inbox/index.html',
+      tags: ['Interactive', 'Audio', 'Voice', 'Micro-interaction'],
+      icon: '✉',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
+    },
+    {
       title: 'Orbit Sphere Nav 轨道球导航',
       description: '沉浸式 3D 轨道球导航体验。16 枚导航节点以斐波那契球面均匀分布于旋转球体——弹簧-阻尼惯性拖拽巡游、点击节点弹簧推镜聚焦与微晶玻璃态档案面板、乱码揭示标题、三种布局形态（球面/轨道/爆发）弹簧插值切换、脉冲冲击波波前点亮、粒子流场星尘巡游，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
       path: '/seed/seeds/orbit-sphere-nav/index.html',
