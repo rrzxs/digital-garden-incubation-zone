@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-18",
+  "name": "step-synth-sequencer",
+  "description": "步进合成器联动动画时间轴",
+  "tagline": "Steps That Sing",
+  "interaction": "在网格化的步进音序器上点击开关各个步进点，播放头逐列推进，实时触发 Web Audio 合成音符。每个音符点亮的同时驱动时间轴动画产生连锁视觉反应——节奏、音色与动画三者同步呼吸。拖动调节 BPM、音高与波形，观看整条动画时间轴随音乐律动重构。",
+  "directory": "seeds/step-synth-sequencer/",
+  "status": "incubated"
+}

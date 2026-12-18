@@ -2750,6 +2750,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'animation'
+    },
+    {
+      title: 'Step Synth Sequencer 步进合成音序器',
+      description: '沉浸式步进合成音序器。五轨微晶玻璃态音序垫（底鼓/军鼓/踩镲/贝斯/主音）由 Web Audio 实时合成——点击点亮音序垫编织节拍，弹簧物理播放头扫过网格触发辉光闪烁，主总线示波器实时波形、BPM 变速与 Swing 摆动、涟漪冲击波与粒子流场，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/step-synth-sequencer/index.html',
+      tags: ['Interactive', 'Audio', 'Sequencer', 'Micro-interaction'],
+      icon: '♯',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
     }
   ]);
 

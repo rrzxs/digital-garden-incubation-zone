@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step Synth Sequencer · 步进合成音序器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="aurora">
+  <!-- === 流体渐变背景 === -->
+  <div class="bg-field" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="grain"></div>
+  </div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- === 主舞台 === -->
+  <main class="stage">
+    <header class="hero">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span>EDEN · SEED GARDEN</span>
+        <span class="hero-ver">v1.0</span>
+      </div>
+      <h1 class="hero-title" id="heroTitle" data-text="STEP SYNTH SEQUENCER">STEP SYNTH SEQUENCER</h1>
+      <p class="hero-sub">步进合成音序器 —— 五轨微晶玻璃垫上编织你的节拍宇宙</p>
+    </header>
+
+    <!-- === 音序矩阵 === -->
+    <section class="deck" id="deck">
+      <!-- 走带控制 -->
+      <div class="transport glass">
+        <button class="btn-play" id="btnPlay" aria-label="播放 / 暂停">
+          <span class="btn-play-icon"></span>
+        </button>
+        <div class="transport-block">
+          <label class="mono-label">BPM <span id="bpmVal">112</span></label>
+          <input type="range" id="bpm" min="60" max="180" value="112" step="1">
+        </div>
+        <div class="transport-block">
+          <label class="mono-label">SWING <span id="swingVal">12%</span></label>
+          <input type="range" id="swing" min="0" max="45" value="12" step="1">
+        </div>
+        <div class="transport-block">
+          <label class="mono-label">STEPS <span id="stepsVal">16</span></label>
+          <input type="range" id="stepsCount" min="8" max="16" value="16" step="1">
+        </div>
+        <div class="transport-actions">
+          <button class="btn-ghost" id="btnRandom">RANDOM</button>
+          <button class="btn-ghost" id="btnClear">CLEAR</button>
+        </div>
+      </div>
+
+      <!-- 轨道网格（JS 生成） -->
+      <div class="tracks" id="tracks"></div>
+
+      <!-- 主输出可视化 -->
+      <div class="scope glass">
+        <div class="scope-head">
+          <span class="mono-label">MASTER SCOPE · 主总线波形</span>
+          <span class="mono-dim" id="stepReadout">STEP 01 / 16</span>
+        </div>
+        <canvas id="scope" height="90"></canvas>
+      </div>
+
+      <!-- 氛围配色 -->
+      <div class="footer-bar">
+        <div class="themes" id="themes">
+          <button class="theme-dot t-aurora is-active" data-theme="aurora" title="Aurora 极光"></button>
+          <button class="theme-dot t-midnight" data-theme="midnight" title="Midnight 午夜"></button>
+          <button class="theme-dot t-ember" data-theme="ember" title="Ember 熔金"></button>
+          <button class="theme-dot t-mint" data-theme="mint" title="Mint 薄荷"></button>
+        </div>
+        <p class="mono-dim hint">点击点亮音序垫 · 空格播放 / 暂停 · R 随机 · C 清空</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
