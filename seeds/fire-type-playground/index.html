@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fire Type Playground · 火系精灵游乐场</title>
+  <meta name="description" content="沉浸式火系精灵微交互游乐场。火灵跟随光标呼吸流变，点击点燃冲击波，键入文字化为升腾焰字——弹簧物理、粒子余烬与四种焰色氛围。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-palette="ember" data-mode="follow">
+
+  <!-- ══════════════ 流体渐变背景层 ══════════════ -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-blob blob-a"></div>
+    <div class="ambient-blob blob-b"></div>
+    <div class="ambient-blob blob-c"></div>
+    <div class="ambient-blob blob-d"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- ══════════════ 主舞台 ══════════════ -->
+  <main class="stage" id="stage">
+    <canvas id="fire-canvas" aria-label="火系精灵交互画布"></canvas>
+
+    <!-- 自定义光标 -->
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+    <!-- 左上 · 标题 HUD -->
+    <header class="hud hud-title glass">
+      <div class="hud-brand">
+        <span class="brand-glyph" id="brand-glyph">🜂</span>
+        <div class="brand-text">
+          <h1 id="title-target">Fire Type <em>Playground</em></h1>
+          <p>火系精灵游乐场 · 点燃它们，喂养它们，听火低语</p>
+        </div>
+      </div>
+      <div class="readout mono" id="readout">
+        <span class="readout-line">MODE&nbsp;&nbsp;&nbsp;&nbsp;<b id="ro-mode">FOLLOW</b></span>
+        <span class="readout-line">SPRITES&nbsp;&nbsp;<b id="ro-sprites">0</b></span>
+        <span class="readout-line">EMBERS&nbsp;&nbsp;<b id="ro-embers">0</b></span>
+        <span class="readout-line">HEAT&nbsp;&nbsp;&nbsp;&nbsp;<b id="ro-heat">36.5°</b></span>
+      </div>
+    </header>
+
+    <!-- 右上 · 交互提示 -->
+    <aside class="hud hud-hint glass" aria-hidden="true">
+      <span class="hint-key mono">MOVE</span><span>火灵循迹而来</span>
+      <span class="hint-key mono">CLICK</span><span>点燃冲击波</span>
+      <span class="hint-key mono">TYPE</span><span>文字化焰升腾</span>
+      <span class="hint-key mono">HOLD</span><span>蓄力引燃全场</span>
+    </aside>
+
+    <!-- 底部 · 控制台 -->
+    <footer class="hud hud-console glass">
+      <section class="console-block">
+        <label class="block-label mono">BEHAVIOR · 行为模式</label>
+        <div class="seg-group" id="mode-group" role="group" aria-label="行为模式">
+          <button class="seg-btn is-active" data-mode="follow" type="button">循迹</button>
+          <button class="seg-btn" data-mode="wander" type="button">漫游</button>
+          <button class="seg-btn" data-mode="orbit" type="button">环绕</button>
+          <button class="seg-btn" data-mode="frenzy" type="button">狂燃</button>
+        </div>
+      </section>
+
+      <section class="console-block">
+        <label class="block-label mono">FLAME · 焰色氛围</label>
+        <div class="swatch-group" id="palette-group" role="group" aria-label="焰色氛围">
+          <button class="swatch is-active" data-palette="ember" type="button" aria-label="余烬焰"><i></i></button>
+          <button class="swatch" data-palette="ghost" type="button" aria-label="幽蓝焰"><i></i></button>
+          <button class="swatch" data-palette="witch" type="button" aria-label="翡翠鬼火"><i></i></button>
+          <button class="swatch" data-palette="violet" type="button" aria-label="紫焰"><i></i></button>
+        </div>
+      </section>
+
+      <section class="console-block console-sliders">
+        <div class="slider-field">
+          <label class="block-label mono" for="slider-intensity">INTENSITY <b id="val-intensity">62</b></label>
+          <input type="range" id="slider-intensity" min="10" max="100" value="62">
+        </div>
+        <div class="slider-field">
+          <label class="block-label mono" for="slider-population">POPULATION <b id="val-population">5</b></label>
+          <input type="range" id="slider-population" min="1" max="12" value="5">
+        </div>
+      </section>
+
+      <section class="console-block console-actions">
+        <button class="action-btn" id="btn-ignite" type="button">🜂 点燃全场</button>
+        <button class="action-btn" id="btn-whisper" type="button">✶ 火语低吟</button>
+      </section>
+    </footer>
+
+    <!-- 火语气泡层 -->
+    <div class="whisper-layer" id="whisper-layer" aria-live="polite"></div>
+
+    <!-- 升腾焰字层（DOM 混合渲染，带模糊景深） -->
+    <div class="glyph-layer" id="glyph-layer" aria-hidden="true"></div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

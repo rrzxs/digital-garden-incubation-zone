@@ -1,0 +1,8 @@
+clip-shelf - 剪贴内容可视化管理搁架工具
+gsap-timeline-studio - 可视化编排动画时间轴编辑器
+variable-font-lab - 可变字体轴参数试玩器
+motion-preset-lab - 为静态图套用循环动画预设
+fire-type-playground - 火焰文字选中微交互实验
+scrolltale-builder - 滚动驱动的单页世界叙事搭建器
+social-card-float - 悬浮社交卡片滚动排版预览器
+webgpu-toon-scene - 卡通描边3D微场景漫游

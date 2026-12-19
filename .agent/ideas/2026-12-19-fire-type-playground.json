@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-19",
+  "name": "fire-type-playground",
+  "description": "火焰文字选中微交互实验",
+  "tagline": "**Words ignite when touched.**",
+  "interaction": "当用户用鼠标划选文字时，选区会像火柴擦燃一样被逐字点燃，火焰粒子从文字边缘升腾，余烬缓缓飘散。松开鼠标后，火焰熄灭并留下温暖的余晖光效，让普通的文本选择变成一次点火仪式。",
+  "directory": "seeds/fire-type-playground/",
+  "status": "incubated"
+}

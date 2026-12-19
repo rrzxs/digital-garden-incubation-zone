@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Fire Type Playground 火系精灵游乐场',
+      description: '沉浸式火系精灵微交互游乐场。弹簧-阻尼物理驱动的活体火灵呼吸流变——循迹/漫游/环绕/狂燃四种行为模式、点击点燃冲击波、长按蓄力全燃、键入文字即刻化为升腾焰字、余烬粒子飘升、乱码揭示标题与火语低吟，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种焰色氛围',
+      path: '/seed/seeds/fire-type-playground/index.html',
+      tags: ['Interactive', 'Fire', 'Physics', 'Micro-interaction'],
+      icon: '🜂',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
+    },
+    {
       title: 'Voice Inbox 声音收件箱',
       description: '沉浸式语音信件收件箱。长按麦克风录制一封声音信件，松手即投递——信件以微晶玻璃胶囊形态落入收件箱，活体 RMS 电平流实时呈现录音、峰值波形进度双色填充、乱码解密标题、播放呼吸辉光与涟漪冲击波、星标过滤排序，无麦克风环境可一键注入合成演示信件，流体渐变背景 + 微晶玻璃态容器，4种氛围配色',
       path: '/seed/seeds/voice-inbox/index.html',

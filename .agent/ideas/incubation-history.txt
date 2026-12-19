@@ -260,3 +260,4 @@ prompt-loop-studio
 orbit-sphere-nav
 voice-inbox
 step-synth-sequencer
+fire-type-playground
