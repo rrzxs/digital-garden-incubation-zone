@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Clip Shelf 剪藏架',
+      description: '沉浸式灵感片段收纳架。输入文字即刻化为微晶玻璃胶囊以弹簧物理落座于悬浮架——乱码解密显形、拖拽重排 FLIP 弹簧落座、置顶辉光、复制涟漪确认、删除溶解迸散、点击架面空白触发冲击波推挤全部剪藏，粒子流场背景，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/clip-shelf/index.html',
+      tags: ['Interactive', 'Clipboard', 'Micro-interaction', 'Glassmorphism'],
+      icon: '▤',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
+    },
+    {
       title: 'Fire Type Playground 火系精灵游乐场',
       description: '沉浸式火系精灵微交互游乐场。弹簧-阻尼物理驱动的活体火灵呼吸流变——循迹/漫游/环绕/狂燃四种行为模式、点击点燃冲击波、长按蓄力全燃、键入文字即刻化为升腾焰字、余烬粒子飘升、乱码揭示标题与火语低吟，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种焰色氛围',
       path: '/seed/seeds/fire-type-playground/index.html',

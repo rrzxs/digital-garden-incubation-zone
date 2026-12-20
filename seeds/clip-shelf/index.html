@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clip Shelf · 剪藏架</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;500;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-mood="aurora">
+  <!-- ============ 流体网格渐变背景 ============ -->
+  <div class="mesh-field" aria-hidden="true">
+    <div class="mesh-blob blob-a"></div>
+    <div class="mesh-blob blob-b"></div>
+    <div class="mesh-blob blob-c"></div>
+    <div class="mesh-blob blob-d"></div>
+    <div class="grain-overlay"></div>
+  </div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ 主舞台 ============ -->
+  <main class="stage">
+    <!-- 顶栏 -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <span class="shelf-glyph" aria-hidden="true">▤</span>
+        <div class="title-block">
+          <h1 class="app-title" data-scramble="CLIP SHELF">CLIP SHELF</h1>
+          <p class="app-subtitle">剪藏架 · 灵感片段悬浮收纳系统</p>
+        </div>
+      </div>
+      <nav class="masthead-right">
+        <div class="mood-switch" role="group" aria-label="氛围配色切换">
+          <button class="mood-btn" data-mood="aurora" title="极光" aria-label="极光氛围"></button>
+          <button class="mood-btn" data-mood="ember" title="余烬" aria-label="余烬氛围"></button>
+          <button class="mood-btn" data-mood="abyss" title="深渊" aria-label="深渊氛围"></button>
+          <button class="mood-btn" data-mood="matcha" title="抹茶" aria-label="抹茶氛围"></button>
+        </div>
+        <span class="clock mono" id="telemetry-clock">--:--:--</span>
+      </nav>
+    </header>
+
+    <!-- 输入舱 -->
+    <section class="composer glass" id="composer">
+      <span class="composer-prompt mono" aria-hidden="true">&gt;_</span>
+      <textarea
+        id="clip-input"
+        class="clip-input"
+        rows="1"
+        placeholder="投入一段文字、一句灵感、一条线索…  (Enter 收纳 · Shift+Enter 换行)"
+        maxlength="280"
+      ></textarea>
+      <div class="composer-meta">
+        <span class="char-count mono" id="char-count">0 / 280</span>
+        <button class="shelve-btn" id="shelve-btn">
+          <span class="shelve-label">收入架上</span>
+          <span class="shelve-arrow" aria-hidden="true">↧</span>
+        </button>
+      </div>
+      <div class="composer-glow" aria-hidden="true"></div>
+    </section>
+
+    <!-- 过滤轨道 -->
+    <section class="rail-bar">
+      <div class="filter-group" role="tablist" aria-label="过滤模式">
+        <button class="rail-btn active" data-filter="all">全部</button>
+        <button class="rail-btn" data-filter="pinned">📌 置顶</button>
+        <button class="rail-btn" data-filter="recent">新鲜</button>
+      </div>
+      <div class="rail-actions">
+        <button class="rail-btn ghost" id="export-btn" title="导出全部剪藏">⇩ 导出</button>
+        <button class="rail-btn ghost danger" id="clear-btn" title="清空剪藏架">✕ 清空</button>
+      </div>
+    </section>
+
+    <!-- 剪藏架主体 -->
+    <section class="shelf glass" id="shelf">
+      <div class="shelf-hint" id="shelf-hint">
+        <span class="hint-glyph" aria-hidden="true">◌</span>
+        <p>架子还是空的 —— 投入第一枚剪藏，<br />它会以弹簧物理落座并乱码解密显形。</p>
+      </div>
+      <div class="clip-grid" id="clip-grid"></div>
+      <div class="shelf-ledge" aria-hidden="true"></div>
+    </section>
+
+    <footer class="footnote mono">
+      <span id="clip-tally">0 CLIPS SHELVED</span>
+      <span class="dot">·</span>
+      <span>DRAG TO REORDER</span>
+      <span class="dot">·</span>
+      <span>CLICK SHELF VOID FOR SHOCKWAVE</span>
+    </footer>
+  </main>
+
+  <!-- 复制成功的浮游吐司 -->
+  <div class="toast glass" id="toast" role="status">已复制到剪贴板</div>
+
+  <script src="main.js"></script>
+</body>
+</html>

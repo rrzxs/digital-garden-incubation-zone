@@ -261,3 +261,4 @@ orbit-sphere-nav
 voice-inbox
 step-synth-sequencer
 fire-type-playground
+clip-shelf

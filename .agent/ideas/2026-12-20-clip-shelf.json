@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-20",
+  "name": "clip-shelf",
+  "description": "剪贴板暂存架，拖拽复用片段",
+  "tagline": "**Your snippets, one drag away.**",
+  "interaction": "拖拽文本或文件到页面边缘的"暂存架"上，片段会像书架上的物品一样排列存放。需要时将片段从架子上拖回任意输入框或目标位置即可复用，悬停时可预览内容。",
+  "directory": "seeds/clip-shelf/",
+  "status": "incubated"
+}
