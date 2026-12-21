@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Distiller · 语录蒸馏器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;500;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-mood="aurora">
+  <!-- ============ 流体网格渐变背景 ============ -->
+  <div class="mesh-field" aria-hidden="true">
+    <div class="mesh-blob blob-a"></div>
+    <div class="mesh-blob blob-b"></div>
+    <div class="mesh-blob blob-c"></div>
+    <div class="mesh-blob blob-d"></div>
+    <div class="grain-overlay"></div>
+  </div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ 主舞台 ============ -->
+  <main class="stage">
+    <!-- 顶栏 -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <span class="retort-glyph" aria-hidden="true">⌬</span>
+        <div class="title-block">
+          <h1 class="app-title" data-scramble="QUOTE DISTILLER">QUOTE DISTILLER</h1>
+          <p class="app-subtitle">语录蒸馏器 · 将长文沸腾为一句精华</p>
+        </div>
+      </div>
+      <nav class="masthead-right">
+        <div class="mood-switch" role="group" aria-label="氛围配色切换">
+          <button class="mood-btn" data-mood="aurora" title="极光" aria-label="极光氛围"></button>
+          <button class="mood-btn" data-mood="ember" title="余烬" aria-label="余烬氛围"></button>
+          <button class="mood-btn" data-mood="abyss" title="深渊" aria-label="深渊氛围"></button>
+          <button class="mood-btn" data-mood="matcha" title="抹茶" aria-label="抹茶氛围"></button>
+        </div>
+        <span class="clock mono" id="telemetry-clock">--:--:--</span>
+      </nav>
+    </header>
+
+    <!-- 投料舱 -->
+    <section class="composer glass" id="composer">
+      <div class="composer-head">
+        <span class="composer-prompt mono" aria-hidden="true">&gt;_ 原料</span>
+        <span class="char-count mono" id="char-count">0 / 2000</span>
+      </div>
+      <textarea
+        id="raw-input"
+        class="raw-input"
+        rows="4"
+        placeholder="投入一段长文 —— 演讲、日记、书摘、碎碎念… 蒸馏器会将其煮沸，冷凝出一句最浓的精华。"
+        maxlength="2000"
+      ></textarea>
+      <div class="composer-meta">
+        <div class="seed-chips" id="seed-chips">
+          <button class="chip-btn" data-seed="ocean">海洋语料</button>
+          <button class="chip-btn" data-seed="star">星空语料</button>
+          <button class="chip-btn" data-seed="city">城市语料</button>
+        </div>
+        <button class="distill-btn" id="distill-btn">
+          <span class="distill-flame" aria-hidden="true">♨</span>
+          <span class="distill-label">开始蒸馏</span>
+        </button>
+      </div>
+      <div class="composer-glow" aria-hidden="true"></div>
+    </section>
+
+    <!-- 蒸馏釜舞台 -->
+    <section class="retort-stage">
+      <!-- 沸腾原液 -->
+      <div class="retort glass" id="retort" aria-hidden="true">
+        <div class="retort-liquid" id="retort-liquid"><span class="retort-idle-hint mono">AWAITING RAW MATERIAL</span></div>
+        <div class="retort-bubbles" id="retort-bubbles"></div>
+        <div class="retort-progress-track"><div class="retort-progress" id="retort-progress"></div></div>
+        <span class="retort-readout mono" id="retort-readout">TEMP 0°C · 0% DISTILLED</span>
+      </div>
+
+      <!-- 冷凝管粒子连接线由 canvas 承担 -->
+
+      <!-- 冷凝出的精华 -->
+      <article class="essence glass" id="essence" hidden>
+        <div class="essence-head">
+          <span class="essence-batch mono" id="essence-batch">BATCH NO.001</span>
+          <span class="essence-purity mono" id="essence-purity">PURITY 00.0%</span>
+        </div>
+        <blockquote class="essence-quote" id="essence-quote">「 … 」</blockquote>
+        <div class="essence-foot">
+          <span class="essence-source mono" id="essence-source">FROM RAW · 0 CHARS</span>
+          <div class="essence-actions">
+            <button class="chip-btn" id="re-distill-btn" title="再蒸馏一次">↻ 再蒸馏</button>
+            <button class="chip-btn" id="copy-btn" title="复制语录">⧉ 复制</button>
+            <button class="chip-btn accent" id="archive-btn" title="收入典藏架">↧ 典藏</button>
+          </div>
+        </div>
+        <div class="essence-glow" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <!-- 典藏架 -->
+    <section class="archive glass" id="archive">
+      <div class="archive-head">
+        <h2 class="archive-title mono" data-scramble="ESSENCE ARCHIVE">ESSENCE ARCHIVE</h2>
+        <span class="archive-tally mono" id="archive-tally">0 BOTTLED</span>
+        <button class="chip-btn danger" id="clear-btn">✕ 清空典藏</button>
+      </div>
+      <div class="archive-hint" id="archive-hint">
+        <span class="hint-glyph" aria-hidden="true">◌</span>
+        <p>典藏架还是空的 —— 蒸馏出第一句精华并收入，<br />它会以弹簧物理落座并乱码解密显形。</p>
+      </div>
+      <div class="quote-grid" id="quote-grid"></div>
+    </section>
+
+    <footer class="footnote mono">
+      <span>CLICK ANYWHERE FOR SHOCKWAVE</span>
+      <span class="dot">·</span>
+      <span>R DISTILL AGAIN</span>
+      <span class="dot">·</span>
+      <span>MAINTAINER: EDEN</span>
+    </footer>
+  </main>
+
+  <!-- 浮游吐司 -->
+  <div class="toast glass" id="toast" role="status">已复制到剪贴板</div>
+
+  <script src="main.js"></script>
+</body>
+</html>

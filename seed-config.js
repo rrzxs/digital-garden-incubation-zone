@@ -2780,6 +2780,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'tool'
+    },
+    {
+      title: 'Quote Distiller 语录蒸馏器',
+      description: '沉浸式语录蒸馏器。投入一段长文即刻煮沸——原液字符沸腾乱码、釜内气泡上浮、蒸汽粒子升腾与温控进度遥测，多维权重评分引擎冷凝出一句最浓的精华语录，乱码解密揭示、批次编号与纯度读数、再蒸馏换句、典藏架弹簧落座装瓶收藏与复制导出，点击空白冲击波涟漪，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/quote-distiller/index.html',
+      tags: ['Interactive', 'Typography', 'Micro-interaction', 'Glassmorphism'],
+      icon: '⌬',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
     }
   ]);
 

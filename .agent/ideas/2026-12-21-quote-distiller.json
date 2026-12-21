@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-21",
+  "name": "quote-distiller",
+  "description": "划线摘录生成分享卡片",
+  "tagline": "Distill Words Into Keepsakes",
+  "interaction": "用户在阅读时划线选中任意文字，松开鼠标的瞬间，一段摘录便优雅地流入侧边的"蒸馏瓶"中，逐渐凝结成一张排版精致的引言卡片。卡片可一键切换字体、配色与纸张质感，生成图片分享到社交平台。",
+  "directory": "seeds/quote-distiller/",
+  "status": "incubated"
+}
