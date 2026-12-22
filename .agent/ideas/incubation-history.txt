@@ -263,3 +263,4 @@ step-synth-sequencer
 fire-type-playground
 clip-shelf
 quote-distiller
+toon-chess-arena

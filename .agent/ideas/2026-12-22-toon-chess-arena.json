@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-22",
+  "name": "toon-chess-arena",
+  "description": "3D卡通棋子吃子动画对弈体验",
+  "tagline": "Checkmate With a Punchline!",
+  "interaction": "每次吃子时，3D卡通棋子会上演夸张的格斗动画——被吃的棋子会被锤扁、弹飞或爆成星星。玩家在经典规则对弈的同时，享受每一口"咬合"带来的喜剧演出，胜负与欢笑并存。",
+  "directory": "seeds/toon-chess-arena/",
+  "status": "incubated"
+}

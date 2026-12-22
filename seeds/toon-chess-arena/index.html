@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toon Chess Arena 卡通棋斗场</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-mood="candy">
+  <!-- === 流体渐变背景 === -->
+  <div class="bg-field" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <!-- === 顶部标题 === -->
+  <header class="arena-header">
+    <div class="header-glyph" aria-hidden="true">♞</div>
+    <div class="header-copy">
+      <h1 class="arena-title" data-scramble>TOON CHESS ARENA</h1>
+      <p class="arena-sub">卡通棋斗场 · 弹簧棋子 · 咕喱咕喱的将杀演出</p>
+    </div>
+    <div class="turn-chip glass" id="turnChip">
+      <span class="turn-dot" id="turnDot"></span>
+      <span id="turnLabel">白方回合</span>
+    </div>
+  </header>
+
+  <!-- === 主舞台 === -->
+  <main class="arena-stage">
+    <!-- 左侧：黑方战利品 -->
+    <aside class="side-panel glass" aria-label="黑方战利品">
+      <div class="panel-title mono">TROPHY · BLACK SIDE</div>
+      <div class="tray tray-black" id="trayBlack"></div>
+      <div class="score-line mono" id="scoreLine">材料差 +0</div>
+    </aside>
+
+    <!-- 中央：棋盘 -->
+    <section class="board-wrap glass" id="boardWrap">
+      <div class="board-frame">
+        <div class="coord coord-files mono">
+          <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+        </div>
+        <div class="board" id="board" role="grid" aria-label="卡通国际象棋棋盘"></div>
+        <div class="coord coord-ranks mono">
+          <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+        </div>
+      </div>
+      <!-- 升变选择弹层 -->
+      <div class="promo-pop" id="promoPop" hidden>
+        <div class="promo-title mono">升变！选择新形态</div>
+        <div class="promo-row" id="promoRow"></div>
+      </div>
+      <!-- 终局遮罩 -->
+      <div class="gameover-veil" id="gameoverVeil" hidden>
+        <div class="gameover-card glass">
+          <div class="gameover-emoji" id="gameoverEmoji">🏆</div>
+          <div class="gameover-title" id="gameoverTitle">白方获胜</div>
+          <div class="gameover-sub mono" id="gameoverSub">CHECKMATE</div>
+          <button class="btn btn-primary" id="rematchBtn">再来一局</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：白方战利品 + 控制台 -->
+    <aside class="side-panel glass" aria-label="白方战利品与控制台">
+      <div class="panel-title mono">TROPHY · WHITE SIDE</div>
+      <div class="tray tray-white" id="trayWhite"></div>
+      <div class="console">
+        <div class="panel-title mono">MOVE LOG</div>
+        <ol class="move-log mono" id="moveLog"></ol>
+        <div class="btn-row">
+          <button class="btn" id="undoBtn" title="悔棋">↩ 悔棋</button>
+          <button class="btn btn-primary" id="resetBtn" title="新对局">✦ 新对局</button>
+        </div>
+        <div class="mood-row" id="moodRow" role="radiogroup" aria-label="氛围配色">
+          <button class="mood-dot" data-mood="candy" title="糖果黄昏"></button>
+          <button class="mood-dot" data-mood="mint" title="薄荷角斗场"></button>
+          <button class="mood-dot" data-mood="night" title="星夜擂台"></button>
+          <button class="mood-dot" data-mood="lava" title="熔岩竞技场"></button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 粒子层 -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
