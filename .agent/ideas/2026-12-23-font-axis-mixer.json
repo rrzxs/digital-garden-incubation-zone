@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-23",
+  "name": "font-axis-mixer",
+  "description": "变量字体多轴实时混调试阅台",
+  "tagline": "Mix Every Axis, Mold Type Live",
+  "interaction": "拖动滑块实时混合变量字体的 weight、width、slant 等多个设计轴，像调音台一样瞬间塑形字体。每次参数组合会生成可分享的"字体配方"链接，并可预览大段排版样张。",
+  "directory": "seeds/font-axis-mixer/",
+  "status": "incubated"
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Axis Mixer — 字轴混音台</title>
+    <meta name="description" content="沉浸式字体坐标轴混音台。两块字体 Deck 以弹簧物理在流体曲线下混流——十字推子驱动字符级错峰翻面、共享轴连续插值、点击冲击波踢轴、乱码揭示与呼吸律动，流体渐变背景 + 微晶玻璃态容器">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a12'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='24' font-family='monospace' fill='%23c4b5fd'%3EFM%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Outfit:wght@100..900&family=Share+Tech+Mono&family=Roboto+Flex:opsz,wdth,slnt,wght,GRAD@8..144,25..151,-10..0,100..900,-200..150&family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="indigo">
+    <!-- 流体网格渐变背景 -->
+    <div class="mesh-bg" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <!-- 粒子流场画布 -->
+    <canvas class="field-canvas" id="field-canvas" aria-hidden="true"></canvas>
+
+    <!-- 光标柔光晕 -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <a href="../../index.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span>返回花园</span>
+    </a>
+
+    <div class="app-shell">
+        <!-- === 顶栏 === -->
+        <header class="panel-header glass-panel">
+            <div class="brand-group">
+                <h1 class="brand-title">Font<span class="brand-dot">·</span>Axis<span class="brand-dot">·</span>Mixer</h1>
+                <p class="brand-subtitle">字轴混音台 — 可变字体坐标轴的流体混合空间</p>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="btn-breathe" aria-label="呼吸律动" title="呼吸律动">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+                </button>
+                <button class="icon-btn" id="btn-theme" aria-label="切换配色" title="切换配色">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>
+                </button>
+                <button class="icon-btn" id="btn-shuffle" aria-label="随机混轴" title="随机混轴">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                </button>
+                <button class="icon-btn" id="btn-copy" aria-label="复制 CSS" title="复制 CSS">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="icon-btn" id="btn-reset" aria-label="重置" title="重置">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- === 主舞台：Deck A / 样张 / Deck B === -->
+        <section class="mixer-grid">
+            <aside class="deck deck-a glass-panel" id="deck-a"></aside>
+
+            <div class="stage-col">
+                <div class="stage glass-panel" id="stage">
+                    <div class="specimen" id="specimen" aria-label="字体样张"></div>
+                    <div class="stage-rings" id="stage-rings" aria-hidden="true"></div>
+                </div>
+                <div class="telemetry" id="telemetry" aria-hidden="true"></div>
+            </div>
+
+            <aside class="deck deck-b glass-panel" id="deck-b"></aside>
+        </section>
+
+        <!-- === 十字推子 === -->
+        <section class="fader-bar glass-panel">
+            <div class="fader-labels">
+                <span class="fader-deck-name" id="fader-name-a">DECK A</span>
+                <span class="fader-hint">推子 · 字符级错峰混流</span>
+                <span class="fader-deck-name" id="fader-name-b">DECK B</span>
+            </div>
+            <div class="crossfader" id="crossfader" role="slider" aria-label="字体混流推子" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div class="fader-track">
+                    <div class="fader-fill" id="fader-fill"></div>
+                    <div class="fader-ticks" aria-hidden="true"></div>
+                </div>
+                <div class="fader-thumb" id="fader-thumb">
+                    <span class="thumb-grip"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- === 底部控制条 === -->
+        <footer class="controls-bar glass-panel">
+            <div class="ctrl-group ctrl-text">
+                <label class="ctrl-label" for="sample-input">样本文字</label>
+                <input class="text-input" id="sample-input" type="text" value="Fluid Type" maxlength="24" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="ctrl-group ctrl-size">
+                <label class="ctrl-label" for="size-range">字号 <span class="ctrl-value" id="size-value">120</span></label>
+                <input type="range" id="size-range" min="48" max="200" step="1" value="120">
+            </div>
+            <div class="ctrl-group ctrl-presets">
+                <label class="ctrl-label">预设</label>
+                <div class="preset-row" id="preset-row"></div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -2792,6 +2792,16 @@
       category: 'tool'
     },
     {
+      title: 'Font Axis Mixer 字轴混音台',
+      description: '沉浸式字体坐标轴混音台。两块字体 Deck 各持可变字体坐标轴滑杆——十字推子以弹簧物理混流两款字体（共享轴连续插值 + 字符级错峰翻面波）、点击舞台冲击波踢轴回弹、随机混轴乱码揭示、呼吸律动与一键复制 CSS，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/font-axis-mixer/index.html',
+      tags: ['Interactive', 'Typography', 'Variable Font', 'Micro-interaction'],
+      icon: '≍',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
+    },
+    {
       title: 'Toon Chess Arena 卡通棋斗场',
       description: '沉浸式卡通国际象棋竞技场。手绘描边棋子悬浮于流体光雾——点选咕喱咕喱摇摆待命、落座挤压拉伸弹簧砸定、吃子 POW! 气泡与星尘迸散、棋盘震颤、升变荣耀闪光、将杀全屏庆祝星雨，完整规则引擎（易位/吃过路兵/升变/将杀判定）、贪心桌面 AI 对弈、双侧战利品托盘与实时棋谱、悔棋，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
       path: '/seed/seeds/toon-chess-arena/index.html',
