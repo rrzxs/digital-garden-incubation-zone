@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-24",
+  "name": "variable-font-lab",
+  "description": "可变字体参数实时调节与预览实验台",
+  "tagline": "Sculpt Type, Live.",
+  "interaction": "拖动滑杆实时调节字重、宽度、倾斜等可变字体轴，字母形态随参数即时流变。用户可在自定义文本预览区观察字形微妙变化，并导出参数组合或播放轴动画，让字体设计像调音台一样直观好玩。",
+  "directory": "seeds/variable-font-lab/",
+  "status": "incubated"
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variable Font Lab 可变字体实验室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="aurora">
+
+  <!-- 流体渐变背景 -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="mesh-grain"></div>
+  </div>
+
+  <!-- 粒子流场画布 -->
+  <canvas id="field-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage-wrap">
+
+    <!-- 顶部标题 -->
+    <header class="stage-header">
+      <p class="stage-kicker mono">// VARIABLE FONT AXIS FIELD</p>
+      <h1 class="stage-title" id="title-text">VARIABLE FONT LAB</h1>
+      <p class="stage-sub">每一个字形都是一个弹簧振子 —— 移动光标，让字重在你指尖呼吸。</p>
+    </header>
+
+    <!-- 主舞台：字形力场 -->
+    <section class="stage glass" id="stage">
+      <div class="specimen" id="specimen" contenteditable="true" spellcheck="false"
+        data-placeholder="在此输入任意文字…"></div>
+
+      <!-- 冲击波 HUD -->
+      <div class="stage-hud mono" aria-hidden="true">
+        <span id="hud-mode">MODE·PROXIMITY</span>
+        <span id="hud-family">INTER</span>
+        <span id="hud-glyphs">0 GLYPHS</span>
+      </div>
+
+      <div class="stage-edge edge-top"></div>
+      <div class="stage-edge edge-bottom"></div>
+    </section>
+
+    <!-- 控制台 -->
+    <section class="console glass">
+
+      <!-- 文本输入 -->
+      <div class="console-row console-input-row">
+        <label class="mono console-label" for="text-input">TEXT</label>
+        <div class="input-shell">
+          <input id="text-input" type="text" maxlength="42" value="Wght is a feeling 敏捷的棕色狐狸" autocomplete="off" spellcheck="false">
+          <button class="btn btn-primary" id="btn-apply">注入 <span class="arrow">→</span></button>
+        </div>
+      </div>
+
+      <!-- 字体家族 -->
+      <div class="console-row">
+        <span class="mono console-label">FAMILY</span>
+        <div class="seg-group" id="family-group" role="group" aria-label="字体家族">
+          <button class="seg active" data-family="Inter">Inter</button>
+          <button class="seg" data-family="Outfit">Outfit</button>
+          <button class="seg" data-family="Share Tech Mono">Tech Mono</button>
+        </div>
+      </div>
+
+      <!-- 力场模式 -->
+      <div class="console-row">
+        <span class="mono console-label">MODE</span>
+        <div class="seg-group" id="mode-group" role="group" aria-label="力场模式">
+          <button class="seg active" data-mode="proximity">邻近 Proximity</button>
+          <button class="seg" data-mode="wave">波浪 Wave</button>
+          <button class="seg" data-mode="breath">呼吸 Breath</button>
+          <button class="seg" data-mode="still">静默 Still</button>
+        </div>
+      </div>
+
+      <!-- 参数滑杆 -->
+      <div class="console-row console-sliders">
+        <div class="slider-cell">
+          <label class="mono console-label" for="slider-base">WGHT·BASE <b id="val-base">400</b></label>
+          <input type="range" id="slider-base" min="100" max="900" step="1" value="400">
+        </div>
+        <div class="slider-cell">
+          <label class="mono console-label" for="slider-amp">AMPLITUDE <b id="val-amp">500</b></label>
+          <input type="range" id="slider-amp" min="0" max="800" step="10" value="500">
+        </div>
+        <div class="slider-cell">
+          <label class="mono console-label" for="slider-size">SIZE <b id="val-size">72px</b></label>
+          <input type="range" id="slider-size" min="28" max="140" step="1" value="72">
+        </div>
+        <div class="slider-cell">
+          <label class="mono console-label" for="slider-track">TRACKING <b id="val-track">0.00em</b></label>
+          <input type="range" id="slider-track" min="-4" max="20" step="1" value="0">
+        </div>
+      </div>
+
+      <!-- 主题与动作 -->
+      <div class="console-row console-actions">
+        <span class="mono console-label">MOOD</span>
+        <div class="theme-group" id="theme-group" role="group" aria-label="氛围配色">
+          <button class="theme-dot t-aurora active" data-theme="aurora" title="极光"></button>
+          <button class="theme-dot t-ember" data-theme="ember" title="余烬"></button>
+          <button class="theme-dot t-abyss" data-theme="abyss" title="深渊"></button>
+          <button class="theme-dot t-mint" data-theme="mint" title="薄荷"></button>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-ghost" id="btn-shock">冲击波 ⌁</button>
+          <button class="btn btn-ghost" id="btn-copy">复制 CSS</button>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="stage-foot mono">
+      <span>SEED·VARIABLE-FONT-LAB</span>
+      <span>MAINTAINER·EDEN</span>
+      <span>EASE·cubic-bezier(0.16, 1, 0.3, 1)</span>
+    </footer>
+  </main>
+
+  <div class="toast mono" id="toast">CSS 已复制到剪贴板</div>
+
+  <script src="main.js"></script>
+</body>
+</html>

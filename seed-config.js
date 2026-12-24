@@ -2810,6 +2810,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'game'
+    },
+    {
+      title: 'Variable Font Lab 可变字体实验室',
+      description: '沉浸式可变字体坐标轴实验场。每个字形都是弹簧-阻尼振子——光标邻近力场驱动字重实时呼吸，波浪/呼吸/静默三种律动模式、点击行进波前冲击波踢轴回弹、Inter/Outfit/Share Tech Mono 三家族、字重振幅字号字距四维滑杆、乱码揭示换文与一键复制 CSS，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/variable-font-lab/index.html',
+      tags: ['Interactive', 'Typography', 'Variable Font', 'Micro-interaction'],
+      icon: '↋',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
     }
   ]);
 

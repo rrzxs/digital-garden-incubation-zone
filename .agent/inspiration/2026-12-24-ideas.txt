@@ -1,0 +1,7 @@
+variable-font-lab - 可变字体参数实时调节与预览实验台
+particle-forge - 可组合粒子系统在线搭建与导出工具
+scroll-story-canvas - 滚动驱动的分章节沉浸叙事编辑器
+highlight-clipper - 网页摘句高亮整理与卡片导出工具
+poker-hand-replay - 德州扑克牌局动画复盘播放器
+glyph-remixer - 品牌字形拖拽变形与海报生成器
+scene-recipe-player - JSON驱动的共享画布3D场景播放器
