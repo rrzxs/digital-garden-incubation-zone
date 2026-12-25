@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Particle Spark Lab · 粒子火花实验室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="plasma">
+
+  <!-- 流体渐变背景 -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="blob blob-d"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- 粒子画布 -->
+  <canvas id="spark-canvas"></canvas>
+
+  <!-- 光标火花环 -->
+  <div class="cursor-halo" id="cursor-halo" aria-hidden="true"></div>
+
+  <main class="stage">
+
+    <!-- 顶部标题区 -->
+    <header class="lab-header">
+      <div class="brand">
+        <span class="brand-glyph">✦</span>
+        <div class="brand-text">
+          <h1 class="scramble-title" data-text="PARTICLE SPARK LAB">PARTICLE SPARK LAB</h1>
+          <p class="brand-sub">粒子火花实验室 · 高阶微交互试验场</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat">
+          <span class="stat-value" id="stat-particles">0</span>
+          <span class="stat-label">SPARKS</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-bursts">0</span>
+          <span class="stat-label">BURSTS</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 微晶玻璃态控制台 -->
+    <section class="console" id="console">
+
+      <div class="console-block">
+        <span class="block-label">MODE</span>
+        <div class="seg-group" id="mode-group" role="tablist">
+          <button class="seg-btn active" data-mode="burst" role="tab">迸射</button>
+          <button class="seg-btn" data-mode="orbit" role="tab">环绕</button>
+          <button class="seg-btn" data-mode="flow" role="tab">流场</button>
+          <button class="seg-btn" data-mode="vortex" role="tab">涡旋</button>
+        </div>
+      </div>
+
+      <div class="console-block">
+        <span class="block-label">FIELD</span>
+        <div class="seg-group" id="field-group" role="tablist">
+          <button class="seg-btn" data-field="attract">引力</button>
+          <button class="seg-btn active" data-field="repel">斥力</button>
+          <button class="seg-btn" data-field="none">无</button>
+        </div>
+      </div>
+
+      <div class="console-block slider-block">
+        <div class="slider-row">
+          <span class="block-label">ENERGY</span>
+          <span class="slider-value" id="energy-value">1.0×</span>
+        </div>
+        <input type="range" id="energy-slider" class="range" min="0.3" max="2.5" step="0.05" value="1">
+      </div>
+
+      <div class="console-block slider-block">
+        <div class="slider-row">
+          <span class="block-label">TRAIL</span>
+          <span class="slider-value" id="trail-value">0.86</span>
+        </div>
+        <input type="range" id="trail-slider" class="range" min="0.5" max="0.97" step="0.01" value="0.86">
+      </div>
+
+      <div class="console-block">
+        <span class="block-label">MOOD</span>
+        <div class="theme-dots" id="theme-dots">
+          <button class="theme-dot active" data-theme="plasma" style="--dot:#ff5c8a" aria-label="plasma"></button>
+          <button class="theme-dot" data-theme="aurora" style="--dot:#3ddc97" aria-label="aurora"></button>
+          <button class="theme-dot" data-theme="ember" style="--dot:#ff9f43" aria-label="ember"></button>
+          <button class="theme-dot" data-theme="cyber" style="--dot:#6c9bff" aria-label="cyber"></button>
+        </div>
+      </div>
+
+      <div class="console-block actions">
+        <button class="action-btn" id="btn-cascade">级联礼花</button>
+        <button class="action-btn ghost" id="btn-clear">清空</button>
+      </div>
+
+    </section>
+
+    <!-- 提示条 -->
+    <footer class="hint-bar">
+      <span class="hint-key">CLICK</span> 迸发火花
+      <span class="hint-sep">·</span>
+      <span class="hint-key">HOLD</span> 蓄力全燃
+      <span class="hint-sep">·</span>
+      <span class="hint-key">MOVE</span> 光标力场扰动
+    </footer>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+variable-font-arena - 可变字体参数游乐场，实时调试字重字宽
+identity-remixer - 品牌标志生成操控台，拖拽重组图形
+particle-spark-lab - 粒子特效创作沙盒，编排交互火光
+highlight-garden - 本地网页摘录高亮笔记，导出分享卡片
+hand-replay-board - 牌局复盘可视化器，动画重演决策
+scene-recipe-stage - 三维场景配方播放器，切换JSON布景
+scroll-memory-lane - 滚动叙事时间轴，照片渐显讲述

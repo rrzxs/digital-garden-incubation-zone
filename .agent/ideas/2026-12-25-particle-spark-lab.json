@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-25",
+  "name": "particle-spark-lab",
+  "description": "粒子特效创作沙盒，编排交互火光",
+  "tagline": "Spark Your Art",
+  "interaction": "用户在画布上拖拽、点击即可唤出流动的火光粒子，粒子实时跟随光标舞动并随物理参数（重力、风速、色温）变化。通过侧边调节器编排粒子的发射模式与生命周期，像指挥一场火焰交响乐一样创作属于自己的特效作品。",
+  "directory": "seeds/particle-spark-lab/",
+  "status": "incubated"
+}

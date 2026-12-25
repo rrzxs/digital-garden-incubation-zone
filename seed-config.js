@@ -1,6 +1,16 @@
 (function attachSeedConfig(globalScope) {
   const RAW_SEEDS = Object.freeze([
     {
+      title: 'Particle Spark Lab 粒子火花实验室',
+      description: '沉浸式粒子火花微交互试验场。螺旋旋臂迸射、长按蓄力全燃爆发、光标力场（引力/斥力）扰动、四种运动模式（迸射/环绕/流场/涡旋）、级联礼花与散场清空、乱码揭示标题，流体渐变背景 + 微晶玻璃态控制台 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/particle-spark-lab/index.html',
+      tags: ['Interactive', 'Particle', 'Physics', 'Micro-interaction'],
+      icon: '✦',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
+    },
+    {
       title: 'Clip Shelf 剪藏架',
       description: '沉浸式灵感片段收纳架。输入文字即刻化为微晶玻璃胶囊以弹簧物理落座于悬浮架——乱码解密显形、拖拽重排 FLIP 弹簧落座、置顶辉光、复制涟漪确认、删除溶解迸散、点击架面空白触发冲击波推挤全部剪藏，粒子流场背景，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
       path: '/seed/seeds/clip-shelf/index.html',
