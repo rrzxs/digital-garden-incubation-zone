@@ -267,3 +267,4 @@ toon-chess-arena
 font-axis-mixer
 variable-font-lab
 particle-spark-lab
+audio-logo-kinetoscope

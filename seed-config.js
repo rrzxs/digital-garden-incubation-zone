@@ -2830,6 +2830,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'tool'
+    },
+    {
+      title: 'Audio Logo Kinetoscope 声波徽标活动镜',
+      description: '沉浸式声波徽标活动电影镜。品牌名的确定性哈希同时铸造音动机（Web Audio 五声合成：双失谐振荡器+副低音+延迟空间）与活体形徽标（谐波+Simplex 噪声流变）——手摇曲柄驱动一切、停摇即停摆，4种运动模式（呼吸/自旋/脉冲/液态）、点击冲击波重音、光标力场、SHUFFLE 换形与乱码揭示，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/audio-logo-kinetoscope/index.html',
+      tags: ['Interactive', 'Audio', 'Generative', 'Micro-interaction'],
+      icon: '◎',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
     }
   ]);
 

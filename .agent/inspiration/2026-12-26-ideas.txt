@@ -1,0 +1,6 @@
+hand-range-grid - 扑克起手牌范围热图编辑推演器
+margin-highlight-deck - 划线高亮摘录并生成分享卡片
+scene-recipe-canvas - JSON配方驱动的3D纸艺场景沙盒
+syntax-glyph-lens - 变量字体轴驱动的代码高亮实验场
+audio-logo-kinetoscope - 声音响应的动态标志操控台
+memory-story-loom - 长滚动图文纪念叙事编织器

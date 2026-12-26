@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Logo Kinetoscope 声波徽标活动镜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="aurora" data-mode="breathe">
+  <!-- 流体渐变背景 -->
+  <div class="bg-field" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="stage">
+    <!-- 标题区 -->
+    <header class="masthead">
+      <p class="kicker">SEED · AUDIO LOGO KINETOSCOPE</p>
+      <h1 class="title" id="scramble-title">声波徽标活动镜</h1>
+      <p class="subtitle">输入一个名字，摇动手柄——它在镜中呼吸、发声、成为徽标。</p>
+    </header>
+
+    <!-- 主体：活动镜装置 -->
+    <section class="kinetoscope">
+      <!-- 左侧控制舱 -->
+      <aside class="panel panel-left">
+        <div class="panel-block">
+          <label class="label" for="brand-input">BRAND MARK</label>
+          <input id="brand-input" type="text" maxlength="18" value="AURORA" autocomplete="off" spellcheck="false">
+          <p class="hint">徽标与音动机由名字确定性生成</p>
+        </div>
+        <div class="panel-block">
+          <p class="label">MOTION MODE</p>
+          <div class="seg" id="mode-seg">
+            <button class="seg-btn active" data-mode="breathe">呼吸</button>
+            <button class="seg-btn" data-mode="spin">自旋</button>
+            <button class="seg-btn" data-mode="pulse">脉冲</button>
+            <button class="seg-btn" data-mode="liquid">液态</button>
+          </div>
+        </div>
+        <div class="panel-block">
+          <p class="label">AMBIENCE</p>
+          <div class="swatches" id="theme-swatches">
+            <button class="swatch active" data-theme="aurora" title="极光"></button>
+            <button class="swatch" data-theme="abyss" title="深海"></button>
+            <button class="swatch" data-theme="ember" title="熔岩"></button>
+            <button class="swatch" data-theme="moss" title="苔原"></button>
+          </div>
+        </div>
+        <div class="panel-block slider-block">
+          <label class="label" for="tempo-slider">TEMPO <span id="tempo-readout">92</span> BPM</label>
+          <input type="range" id="tempo-slider" min="50" max="160" value="92">
+        </div>
+        <div class="panel-block slider-block">
+          <label class="label" for="space-slider">SPACE <span id="space-readout">35</span>%</label>
+          <input type="range" id="space-slider" min="0" max="100" value="35">
+        </div>
+      </aside>
+
+      <!-- 中央镜舱 -->
+      <div class="viewer-wrap">
+        <div class="viewer">
+          <div class="reel reel-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="lens-frame">
+            <canvas id="lens-canvas"></canvas>
+            <div class="lens-glare" aria-hidden="true"></div>
+            <div class="lens-ring" aria-hidden="true"></div>
+          </div>
+          <div class="brand-mark" id="brand-mark">AURORA</div>
+          <div class="reel reel-bottom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <!-- 曲柄手柄 -->
+        <div class="crank" id="crank" title="摇动我">
+          <div class="crank-disc">
+            <div class="crank-arm" id="crank-arm">
+              <div class="crank-knob"></div>
+            </div>
+          </div>
+          <p class="crank-label">CRANK · 摇柄驱动</p>
+        </div>
+      </div>
+
+      <!-- 右侧遥测舱 -->
+      <aside class="panel panel-right">
+        <p class="label">TELEMETRY</p>
+        <dl class="telemetry">
+          <div><dt>RPM</dt><dd id="tele-rpm">0.0</dd></div>
+          <div><dt>NOTE</dt><dd id="tele-note">--</dd></div>
+          <div><dt>RMS</dt><dd id="tele-rms">0.00</dd></div>
+          <div><dt>FPS</dt><dd id="tele-fps">60</dd></div>
+        </dl>
+        <div class="motif-strip" id="motif-strip" aria-label="音动机序列"></div>
+        <p class="hint">点击镜面触发冲击波 · 停止摇柄即停摆</p>
+        <div class="panel-block actions">
+          <button class="action-btn" id="btn-strike">STRIKE 敲击</button>
+          <button class="action-btn" id="btn-shuffle">SHUFFLE 换形</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="colophon">
+      <span class="dot"></span>
+      <span>maintainer: EDEN · digital garden incubation zone</span>
+    </footer>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

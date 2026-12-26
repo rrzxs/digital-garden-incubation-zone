@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-26",
+  "name": "audio-logo-kinetoscope",
+  "description": "声音响应的动态标志操控台",
+  "tagline": "See Your Sound",
+  "interaction": "The logo deforms and pulses in real time, driven by live frequency analysis of microphone or audio-file input. Users drag, spin and zoom the kinetoscope-style viewport while tuning sensitivity and smoothing sliders to sculpt the logo's geometry. A record button captures the animation for export as a looping visual ident.",
+  "directory": "seeds/audio-logo-kinetoscope/",
+  "status": "incubated"
+}
