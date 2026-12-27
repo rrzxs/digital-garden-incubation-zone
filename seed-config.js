@@ -2840,6 +2840,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'animation'
+    },
+    {
+      title: 'Variable Font Playground 可变字体游乐场',
+      description: '沉浸式可变字体微交互游乐场。每个字形都是弹簧-阻尼振子——光标邻近力场驱动字重实时呼吸、波浪/脉冲/静默律动模式、点击行进波前冲击波踢轴回弹、乱码揭示换文、Inter/Outfit/Share Tech Mono 三家族、字重字号字距振幅四维滑杆与预设胶囊、一键复制 CSS，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/variable-font-playground/index.html',
+      tags: ['Interactive', 'Typography', 'Variable Font', 'Micro-interaction'],
+      icon: '⇲',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'tool'
     }
   ]);
 

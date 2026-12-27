@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-27",
+  "name": "variable-font-playground",
+  "description": "拖动滑杆实时预览可变字体轴参数",
+  "tagline": "Bend Type, Live.",
+  "interaction": "Drag intuitive sliders to morph a variable font in real time, adjusting axes like weight, width, and slant with instant visual feedback. Every change renders immediately on sample text, letting you explore the full design space of the typeface. Fine-tune values precisely or animate between extremes to discover your perfect typography.",
+  "directory": "seeds/variable-font-playground/",
+  "status": "incubated"
+}

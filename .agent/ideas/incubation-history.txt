@@ -268,3 +268,4 @@ font-axis-mixer
 variable-font-lab
 particle-spark-lab
 audio-logo-kinetoscope
+variable-font-playground

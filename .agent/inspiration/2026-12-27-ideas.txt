@@ -1,0 +1,7 @@
+variable-font-playground - 拖动滑杆实时预览可变字体轴参数
+particle-spark-lab - 手势驱动的WebGPU粒子火花画布
+poker-hand-replay - 逐步回放并可视化德州牌局胜率
+scroll-story-weaver - 滚动驱动插图叙事的编排画布
+code-ink-highlighter - 用着色字体实时高亮代码的编辑器
+motion-identity-remix - 拖拽重塑品牌标志并生成动态图形
+ribbon-scene-recipes - 用JSON配方在共享画布重演3D纸带场景
