@@ -2850,6 +2850,16 @@
       status: '已发布',
       maintainer: 'EDEN',
       category: 'tool'
+    },
+    {
+      title: 'Memory Story Atlas 记忆故事图集',
+      description: '沉浸式记忆星座地图。点击星空播种记忆——微晶玻璃态播种器（命名/故事/情绪五色），记忆按时间顺序以流动贝塞尔曲线连成故事路径，弹簧-阻尼拖拽、乱码揭示落成礼花、聚焦面板打字机叙事、回放轨道依次脉冲每颗记忆星与陨落消散，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色，localStorage 持久化',
+      path: '/seed/seeds/memory-story-atlas/index.html',
+      tags: ['Interactive', 'Memory', 'Constellation', 'Micro-interaction'],
+      icon: '✧',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'visual'
     }
   ]);
 

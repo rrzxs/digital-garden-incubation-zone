@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-28",
+  "name": "memory-story-atlas",
+  "description": "长卷滚动式口述故事纪念册",
+  "tagline": "Where Voices Chart Memory.",
+  "interaction": "用户以长卷滚动方式纵向展开一幅故事地图，随着滚动深入，不同讲述者的口述音频节点依次点亮，仿佛展开一条声音与记忆交织的河流。每次点击节点可收听一段口述故事，同时地图上留下永久印记，他人经过时能看到前人留下的聆听轨迹，让纪念册在集体参与中不断生长。",
+  "directory": "seeds/memory-story-atlas/",
+  "status": "incubated"
+}

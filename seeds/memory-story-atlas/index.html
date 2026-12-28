@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Story Atlas 记忆故事图集 - 沉浸式记忆星座地图</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-palette="dusk">
+    <a href="../../index.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+        </svg>
+        <span>返回数字花园</span>
+    </a>
+
+    <!-- === 流体渐变背景 === -->
+    <div class="mesh-bg" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <!-- === 粒子流场画布 === -->
+    <canvas id="flow-canvas" aria-hidden="true"></canvas>
+
+    <!-- === 星图舞台：SVG 连线 + 记忆节点 === -->
+    <main class="atlas-stage" id="atlas-stage">
+        <svg class="link-layer" id="link-layer" aria-hidden="true">
+            <defs>
+                <linearGradient id="link-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="var(--node-a)"></stop>
+                    <stop offset="100%" stop-color="var(--node-b)"></stop>
+                </linearGradient>
+            </defs>
+            <g id="link-group"></g>
+        </svg>
+
+        <header class="atlas-header">
+            <div class="brand">
+                <span class="brand-glyph">✧</span>
+                <div class="brand-text">
+                    <h1 class="brand-title scramble" data-text="Memory Story Atlas">Memory Story Atlas</h1>
+                    <p class="brand-sub">记忆故事图集 — 每段记忆都是一颗星</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn ghost-btn" id="btn-seed" title="注入演示记忆">
+                    <span class="btn-icon">❖</span><span class="btn-label">演示星图</span>
+                </button>
+                <button class="btn ghost-btn" id="btn-clear" title="清空所有记忆">
+                    <span class="btn-icon">⌫</span><span class="btn-label">抹除星图</span>
+                </button>
+                <div class="palette-switch" id="palette-switch" title="氛围配色">
+                    <button class="palette-dot" data-palette="dusk"></button>
+                    <button class="palette-dot" data-palette="abyss"></button>
+                    <button class="palette-dot" data-palette="dawn"></button>
+                    <button class="palette-dot" data-palette="moss"></button>
+                </div>
+            </div>
+        </header>
+
+        <div class="hint-toast" id="hint-toast">
+            <span class="hint-mono">TIP</span> 点击星空任意处 · 播种一段记忆
+        </div>
+    </main>
+
+    <!-- === 记忆播种器 === -->
+    <section class="composer glass" id="composer" aria-hidden="true">
+        <div class="composer-head">
+            <span class="composer-coord mono" id="composer-coord">X:0000 · Y:0000</span>
+            <button class="composer-close" id="composer-close" aria-label="关闭">✕</button>
+        </div>
+        <input type="text" class="composer-title" id="composer-title" maxlength="24" placeholder="为这段记忆命名…" autocomplete="off">
+        <textarea class="composer-note" id="composer-note" maxlength="140" rows="3" placeholder="写下那一刻的故事…"></textarea>
+        <div class="emotion-row" id="emotion-row">
+            <button class="emotion-chip" data-emotion="warm">温暖</button>
+            <button class="emotion-chip" data-emotion="joy">欢愉</button>
+            <button class="emotion-chip" data-emotion="calm">宁静</button>
+            <button class="emotion-chip" data-emotion="ache">怅然</button>
+            <button class="emotion-chip" data-emotion="wonder">惊奇</button>
+        </div>
+        <button class="btn plant-btn" id="btn-plant">
+            <span class="btn-icon">✦</span><span class="btn-label">播种记忆</span>
+        </button>
+    </section>
+
+    <!-- === 记忆回放轨道 === -->
+    <footer class="replay-dock glass" id="replay-dock">
+        <button class="btn play-btn" id="btn-replay" aria-label="回放故事">
+            <span class="play-icon" id="play-icon">▶</span>
+        </button>
+        <div class="replay-track">
+            <div class="replay-progress" id="replay-progress"></div>
+            <div class="replay-ticks" id="replay-ticks"></div>
+        </div>
+        <span class="replay-count mono" id="replay-count">0 MEMORIES</span>
+    </footer>
+
+    <!-- === 记忆聚焦面板 === -->
+    <aside class="focus-panel glass" id="focus-panel" aria-hidden="true">
+        <div class="focus-glow" id="focus-glow"></div>
+        <div class="focus-head">
+            <span class="focus-index mono" id="focus-index">Nº 00</span>
+            <span class="focus-emotion" id="focus-emotion">温暖</span>
+            <button class="focus-close" id="focus-close" aria-label="关闭">✕</button>
+        </div>
+        <h2 class="focus-title scramble" id="focus-title">Title</h2>
+        <p class="focus-note" id="focus-note"></p>
+        <div class="focus-foot">
+            <span class="focus-date mono" id="focus-date"></span>
+            <button class="btn focus-delete" id="btn-delete-memory">
+                <span class="btn-icon">☄</span><span class="btn-label">陨落此忆</span>
+            </button>
+        </div>
+    </aside>
+</body>
+<script src="main.js"></script>
+</html>
