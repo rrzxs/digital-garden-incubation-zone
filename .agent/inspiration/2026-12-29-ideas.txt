@@ -1,0 +1,7 @@
+particle-playground - WebGPU 粒子系统可视化创作工具
+career-timeline-canvas - 可拖拽交互式个人履历时间轴生成器
+logo-remixer - 品牌标志动态变形与配色实验台
+card-fan-gallery - 3D 翻转扇形展开式作品卡片墙
+ribbon-type-racer - 丝带飘带上超大字滚动排版器
+poker-hand-viz - 扑克牌局数据动效可视化模拟器
+scrolly-story-book - 纵向滚动驱动的插画叙事翻页器

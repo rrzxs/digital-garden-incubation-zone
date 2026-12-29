@@ -270,3 +270,4 @@ particle-spark-lab
 audio-logo-kinetoscope
 variable-font-playground
 memory-story-atlas
+ribbon-type-racer

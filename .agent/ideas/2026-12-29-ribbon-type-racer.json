@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-29",
+  "name": "ribbon-type-racer",
+  "description": "丝带飘带上超大字滚动排版器",
+  "tagline": "Words Race on Silk",
+  "interaction": "超大号文字沿多条飘动丝带高速滚动，字体大小随丝带起伏动态缩放，形成流动的排版竞赛感。用户可通过滚动或拖拽控制丝带的速度与波幅，让文字如赛车般在绸带上飞驰、交错与重叠。",
+  "directory": "seeds/ribbon-type-racer/",
+  "status": "incubated"
+}

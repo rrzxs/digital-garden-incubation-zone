@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ribbon Type Racer 缎带打字竞速 - 沉浸式打字竞速体验</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="../../index.html" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+        </svg>
+        <span>返回数字花园</span>
+    </a>
+
+    <div class="mesh-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <main class="app-shell">
+        <header class="panel-header">
+            <div class="brand-group">
+                <h1 class="brand-title" id="brand-title">Ribbon<span class="brand-dot">.</span></h1>
+                <p class="brand-subtitle">缎带打字竞速 · 键入即飞驰</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-chip">
+                    <span class="stat-icon">⏱</span>
+                    <span class="stat-val" id="stat-wpm">0</span>
+                    <span class="stat-label">WPM</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-icon">⌁</span>
+                    <span class="stat-val" id="stat-combo">0</span>
+                    <span class="stat-label">连击</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-icon">✎</span>
+                    <span class="stat-val" id="stat-progress">0%</span>
+                    <span class="stat-label">进度</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-icon">◈</span>
+                    <span class="stat-val" id="stat-best">--</span>
+                    <span class="stat-label">最佳</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="stage-area" id="stage-area">
+            <canvas id="ribbon-canvas"></canvas>
+
+            <div class="combo-burst" id="combo-burst"></div>
+
+            <div class="stage-hint" id="stage-hint">
+                <span class="hint-dot"></span>
+                <span class="hint-text">点击开始 · 顺着缎带键入文字</span>
+            </div>
+
+            <div class="countdown-veil" id="countdown-veil">
+                <span class="countdown-num" id="countdown-num">3</span>
+            </div>
+
+            <div class="result-veil" id="result-veil">
+                <div class="result-card">
+                    <p class="result-label" id="result-label">RACE COMPLETE</p>
+                    <p class="result-wpm"><span id="result-wpm-val">0</span><small> WPM</small></p>
+                    <p class="result-meta" id="result-meta">准确率 100% · 连击 0</p>
+                    <button class="result-btn" id="btn-again">再跑一圈</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="ribbon-strip" id="ribbon-strip">
+            <div class="strip-track" id="strip-track">
+                <div class="strip-ribbon-layer" id="strip-ribbon-layer">
+                    <svg class="strip-ribbon-svg" id="strip-ribbon-svg" preserveAspectRatio="none">
+                        <path id="ribbon-path-body" class="ribbon-path-body" d=""></path>
+                        <path id="ribbon-path-edge" class="ribbon-path-edge" d=""></path>
+                    </svg>
+                </div>
+                <div class="strip-chars" id="strip-chars"></div>
+                <div class="strip-cursor" id="strip-cursor">
+                    <span class="cursor-core"></span>
+                    <span class="cursor-boost" id="cursor-boost"></span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="controls-bar">
+            <div class="control-group">
+                <label class="control-label">速度基准</label>
+                <div class="slider-wrap">
+                    <input type="range" id="ctrl-speed" min="10" max="60" value="24" class="slider">
+                    <span class="slider-val" id="val-speed">24</span>
+                </div>
+            </div>
+            <div class="control-group">
+                <label class="control-label">缎带波幅</label>
+                <div class="slider-wrap">
+                    <input type="range" id="ctrl-amp" min="0" max="40" value="18" class="slider">
+                    <span class="slider-val" id="val-amp">18</span>
+                </div>
+            </div>
+
+            <div class="palette-group">
+                <button class="palette-btn active" data-palette="obsidian" aria-label="黑曜石">
+                    <span class="swatch" style="background:linear-gradient(135deg,#6366f1,#8b5cf6,#ec48ec)"></span>
+                </button>
+                <button class="palette-btn" data-palette="aurora" aria-label="极光">
+                    <span class="swatch" style="background:linear-gradient(135deg,#00d4ff,#a855f7,#00ff88)"></span>
+                </button>
+                <button class="palette-btn" data-palette="ember" aria-label="余烬">
+                    <span class="swatch" style="background:linear-gradient(135deg,#f97316,#ef4444,#fbbf24)"></span>
+                </button>
+                <button class="palette-btn" data-palette="frost" aria-label="霜降">
+                    <span class="swatch" style="background:linear-gradient(135deg,#67e8f9,#a5b4fc,#e0e7ff)"></span>
+                </button>
+            </div>
+
+            <div class="action-group">
+                <button class="action-btn" id="btn-restart">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>重开</span>
+                </button>
+                <button class="action-btn" id="btn-shuffle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                    <span>换赛道</span>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
