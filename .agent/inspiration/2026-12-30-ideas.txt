@@ -1,0 +1,7 @@
+spark-particle-lab - 可组合粒子系统交互实验场
+collage-orb-weaver - 拖拽图片生成旋转3D拼贴球
+hand-replay-theater - 牌局过程动画回放可视化
+scroll-saga-canvas - 长卷滚动叙事插画编辑器
+scene-recipe-mixer - 调参JSON实时重建3D纸带场景
+drift-timeline-cards - 可拖拽卡片式生涯时间轴
+codec-chronicle-wall - 技术编年史垂直滚动数据墙

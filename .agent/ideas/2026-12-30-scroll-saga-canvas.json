@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-30",
+  "name": "scroll-saga-canvas",
+  "description": "长卷滚动叙事插画编辑器",
+  "tagline": "Every scroll tells a saga.",
+  "interaction": "用户在一块无限延伸的垂直画布上分层绘制插画，每个笔触被自动绑定到滚动进度轴上。滚动时场景随视口推移逐帧展开——视差、渐显与转场自然发生，画布即故事、滚动即放映。",
+  "directory": "seeds/scroll-saga-canvas/",
+  "status": "incubated"
+}

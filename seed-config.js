@@ -2862,6 +2862,16 @@
       category: 'visual'
     },
     {
+      title: 'Scroll Saga Canvas 滚动史诗画布',
+      description: '沉浸式滚动史诗画布。垂直滚动实时转译为水平史诗篇章流动——六块微晶玻璃章节面板在粘性舞台巡游，速度形变（倾斜/模糊）、乱码解密揭示标题、字符级错峰入场、粒子流场洋流加速、右侧进度轨道与 HUD 遥测，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
+      path: '/seed/seeds/scroll-saga-canvas/index.html',
+      tags: ['Interactive', 'Scroll', 'Micro-interaction', 'Animation'],
+      icon: '▤',
+      status: '已发布',
+      maintainer: 'EDEN',
+      category: 'animation'
+    },
+    {
       title: 'Ribbon Type Racer 缎带打字竞速',
       description: '沉浸式缎带打字竞速体验。一条正弦波动的文字缎带在微晶玻璃态赛道上流淌——键入正确字符以弹簧-阻尼物理推动车手光标飞驰，粒子迸射、连击能量冲刺、错误震颤反冲、整词礼花与 WPM 实时遥测，标题乱码揭示与最佳纪录持久化，流体渐变背景 + 微晶玻璃态容器 + 非线性动效，4种氛围配色',
       path: '/seed/seeds/ribbon-type-racer/index.html',

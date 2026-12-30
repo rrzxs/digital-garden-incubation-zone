@@ -1,0 +1,623 @@
+/* ============================================================
+   Scroll Saga Canvas 滚动史诗画布
+   流体渐变背景 + 微晶玻璃态容器 + 非线性动效
+   ============================================================ */
+
+/* === 设计令牌 === */
+:root {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --font-body: 'Inter', 'Outfit', -apple-system, sans-serif;
+    --font-display: 'Outfit', 'Inter', sans-serif;
+    --font-mono: 'Share Tech Mono', 'JetBrains Mono', monospace;
+}
+
+/* === 氛围配色 === */
+[data-mood="aurora"] {
+    --bg-0: #06080f;
+    --bg-1: #0b1220;
+    --blob-a: #2de2c5;
+    --blob-b: #4e7cff;
+    --blob-c: #9a5cff;
+    --accent: #3ef0d0;
+    --accent-2: #7aa2ff;
+    --text-1: rgba(240, 248, 255, 0.94);
+    --text-2: rgba(200, 218, 240, 0.62);
+    --glass-bg: rgba(16, 26, 44, 0.38);
+    --glass-brd: rgba(120, 200, 255, 0.16);
+}
+[data-mood="ember"] {
+    --bg-0: #100805;
+    --bg-1: #1c0e08;
+    --blob-a: #ff7a3c;
+    --blob-b: #ff3d6e;
+    --blob-c: #ffb23c;
+    --accent: #ffab5e;
+    --accent-2: #ff6f9c;
+    --text-1: rgba(255, 244, 238, 0.94);
+    --text-2: rgba(240, 205, 190, 0.62);
+    --glass-bg: rgba(38, 18, 12, 0.38);
+    --glass-brd: rgba(255, 170, 110, 0.18);
+}
+[data-mood="abyss"] {
+    --bg-0: #03060c;
+    --bg-1: #071018;
+    --blob-a: #1c6f8c;
+    --blob-b: #235c9c;
+    --blob-c: #3c8f6f;
+    --accent: #55c8e8;
+    --accent-2: #7ee0b8;
+    --text-1: rgba(230, 244, 252, 0.94);
+    --text-2: rgba(180, 205, 222, 0.60);
+    --glass-bg: rgba(10, 22, 32, 0.42);
+    --glass-brd: rgba(110, 190, 230, 0.15);
+}
+[data-mood="orchid"] {
+    --bg-0: #0c0614;
+    --bg-1: #150b24;
+    --blob-a: #c95cff;
+    --blob-b: #ff5c9e;
+    --blob-c: #5c7cff;
+    --accent: #d88cff;
+    --accent-2: #ff8cc0;
+    --text-1: rgba(248, 240, 255, 0.94);
+    --text-2: rgba(215, 195, 240, 0.62);
+    --glass-bg: rgba(28, 16, 44, 0.40);
+    --glass-brd: rgba(210, 150, 255, 0.18);
+}
+
+/* === 基础 === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-0);
+    color: var(--text-1);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background 0.8s var(--ease-out);
+}
+
+.mono { font-family: var(--font-mono); letter-spacing: 0.08em; }
+
+/* ============================================================
+   1. 流体渐变背景
+   ============================================================ */
+.bg-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background:
+        radial-gradient(120% 90% at 50% 0%, var(--bg-1) 0%, var(--bg-0) 70%);
+}
+
+.bg-blob {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    mix-blend-mode: screen;
+    opacity: 0.30;
+    transition: background 1.2s var(--ease-out);
+    will-change: transform;
+}
+.bg-blob-1 {
+    background: var(--blob-a);
+    top: -18vmax;
+    left: -14vmax;
+    animation: drift-1 26s ease-in-out infinite alternate;
+}
+.bg-blob-2 {
+    background: var(--blob-b);
+    bottom: -20vmax;
+    right: -16vmax;
+    animation: drift-2 32s ease-in-out infinite alternate;
+}
+.bg-blob-3 {
+    background: var(--blob-c);
+    top: 30%;
+    left: 34%;
+    width: 40vmax;
+    height: 40vmax;
+    opacity: 0.22;
+    animation: drift-3 40s ease-in-out infinite alternate;
+}
+
+@keyframes drift-1 {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(16vmax, 10vmax) scale(1.18); }
+}
+@keyframes drift-2 {
+    from { transform: translate(0, 0) scale(1.1); }
+    to   { transform: translate(-14vmax, -12vmax) scale(0.94); }
+}
+@keyframes drift-3 {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to   { transform: translate(-10vmax, 12vmax) rotate(40deg); }
+}
+
+/* 噪点颗粒 */
+.bg-grain {
+    position: absolute;
+    inset: -50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+#particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================================================
+   2. 微晶玻璃态
+   ============================================================ */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    border: 1px solid var(--glass-brd);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(1.5);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    border: 1px solid var(--glass-brd);
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================================
+   3. 顶部导航
+   ============================================================ */
+.topbar {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+.topbar.hidden {
+    transform: translateX(-50%) translateY(-140%);
+    opacity: 0;
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+}
+.brand-glyph {
+    color: var(--accent);
+    font-size: 18px;
+    filter: drop-shadow(0 0 8px var(--accent));
+}
+
+.topbar-hud {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+}
+.hud-label { color: var(--text-2); font-size: 10px; }
+.hud-value { color: var(--accent); font-size: 13px; min-width: 4ch; }
+.hud-sep { color: var(--text-2); }
+
+.mood-switch { display: flex; gap: 8px; }
+.mood-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+.mood-dot:hover { transform: scale(1.25); }
+.mood-dot.active {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15), 0 0 12px currentColor;
+}
+.mood-switch .mood-dot[data-mood="aurora"] { background: #2de2c5; color: #2de2c5; }
+.mood-switch .mood-dot[data-mood="ember"]  { background: #ff7a3c; color: #ff7a3c; }
+.mood-switch .mood-dot[data-mood="abyss"]  { background: #55c8e8; color: #55c8e8; }
+.mood-switch .mood-dot[data-mood="orchid"] { background: #c95cff; color: #c95cff; }
+
+/* ============================================================
+   4. 页面结构
+   ============================================================ */
+.page { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+
+/* --- Hero --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+}
+.hero-kicker {
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 26px;
+}
+.hero-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(42px, 7vw, 92px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+.hero-title .line { display: block; }
+.hero-title .line-accent {
+    background: linear-gradient(100deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+    max-width: 640px;
+    margin-top: 28px;
+    color: var(--text-2);
+    font-size: 16px;
+}
+
+/* 滚动提示 */
+.hero-scroll-hint {
+    margin-top: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-2);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+.hero-scroll-hint.fade {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+}
+.hint-mouse {
+    width: 22px;
+    height: 36px;
+    border: 1.5px solid var(--text-2);
+    border-radius: 12px;
+    position: relative;
+}
+.hint-mouse::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 3px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    animation: hint-drop 1.8s var(--ease-out) infinite;
+}
+@keyframes hint-drop {
+    0%   { opacity: 0; transform: translate(-50%, -4px); }
+    35%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, 12px); }
+}
+.hint-ring {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation: hint-pulse 2.6s ease-out infinite;
+}
+@keyframes hint-pulse {
+    0%   { transform: scale(0.6); opacity: 0.8; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+.hint-text { font-size: 10px; }
+
+/* ============================================================
+   5. 史诗粘性舞台
+   ============================================================ */
+.saga-stage {
+    position: relative;
+    height: 380vh; /* 滚动行程供给水平位移 */
+}
+.saga-viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+.saga-track {
+    display: flex;
+    gap: clamp(24px, 4vw, 56px);
+    padding: 0 clamp(24px, 8vw, 120px);
+    will-change: transform;
+}
+
+/* --- 史诗面板 --- */
+.saga-panel {
+    position: relative;
+    flex: 0 0 auto;
+    width: clamp(300px, 38vw, 520px);
+    min-height: 58vh;
+    padding: 44px 40px;
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    transition:
+        border-color 0.5s var(--ease-out),
+        box-shadow 0.5s var(--ease-out),
+        transform 0.5s var(--ease-out),
+        opacity 0.6s var(--ease-out);
+}
+.saga-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.07) 0%, transparent 42%);
+    pointer-events: none;
+}
+.saga-panel.is-active {
+    border-color: var(--accent);
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.42),
+        0 0 44px color-mix(in srgb, var(--accent) 22%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.panel-number {
+    font-size: clamp(52px, 6vw, 84px);
+    font-weight: 400;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text-2);
+    opacity: 0.6;
+    line-height: 1;
+    transition: color 0.6s var(--ease-out), -webkit-text-stroke-color 0.6s var(--ease-out);
+}
+.saga-panel.is-active .panel-number {
+    color: var(--accent);
+    -webkit-text-stroke: 1px transparent;
+    opacity: 1;
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 50%, transparent));
+}
+
+.panel-meta {
+    margin-top: 18px;
+    font-size: 11px;
+    color: var(--accent-2);
+}
+
+.panel-title {
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.panel-desc {
+    margin-top: 16px;
+    color: var(--text-2);
+    font-size: 15px;
+    max-width: 40ch;
+}
+
+.panel-tags {
+    margin-top: auto;
+    padding-top: 28px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.panel-tags span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-2);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-brd);
+    background: rgba(255, 255, 255, 0.03);
+    transition: all 0.4s var(--ease-out);
+}
+.saga-panel:hover .panel-tags span {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    transform: translateY(-2px);
+}
+
+/* 面板装饰轨道环 */
+.panel-orbit {
+    position: absolute;
+    right: -30px;
+    bottom: -30px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 1px dashed var(--glass-brd);
+    opacity: 0.6;
+    animation: orbit-spin 22s linear infinite;
+    pointer-events: none;
+}
+.panel-orbit::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    filter: drop-shadow(0 0 8px var(--accent));
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   6. 终幕
+   ============================================================ */
+.epilogue {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+}
+.epilogue-kicker { color: var(--accent); font-size: 12px; }
+.epilogue-title {
+    margin-top: 18px;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 800;
+}
+.epilogue-sub { margin-top: 16px; color: var(--text-2); }
+
+.btn-restart {
+    margin-top: 44px;
+    padding: 14px 34px;
+    border-radius: 999px;
+    color: var(--text-1);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.4s var(--ease-out);
+}
+.btn-restart:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 32px color-mix(in srgb, var(--accent) 30%, transparent);
+    transform: translateY(-3px);
+}
+.btn-restart:active { transform: translateY(0) scale(0.97); }
+
+/* ============================================================
+   7. 右侧进度轨道
+   ============================================================ */
+.saga-rail {
+    position: fixed;
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 12px;
+    border-radius: 999px;
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+.saga-rail.hidden { opacity: 0; transform: translateY(-50%) translateX(40px); pointer-events: none; }
+
+.rail-track {
+    width: 2px;
+    height: 120px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+.rail-fill {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    border-radius: 2px;
+    transition: height 0.3s linear;
+}
+
+.rail-dots { display: flex; flex-direction: column; gap: 10px; }
+.rail-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--text-2);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.4s var(--ease-out);
+}
+.rail-dot:hover { transform: scale(1.4); border-color: var(--accent); }
+.rail-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.rail-label {
+    font-size: 10px;
+    color: var(--text-2);
+    writing-mode: vertical-rl;
+}
+
+/* ============================================================
+   8. 字符揭示 & 入场
+   ============================================================ */
+.char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.6em) rotate(6deg);
+    filter: blur(6px);
+    transition:
+        opacity 0.7s var(--ease-out),
+        transform 0.7s var(--ease-out),
+        filter 0.7s var(--ease-out);
+}
+.char.on {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+}
+
+.reveal-fade {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+        opacity 0.9s var(--ease-out),
+        transform 0.9s var(--ease-out);
+}
+.reveal-fade.on {
+    opacity: 1;
+    transform: none;
+}
+
+/* ============================================================
+   9. 响应式 & 可访问性
+   ============================================================ */
+@media (max-width: 760px) {
+    .page { padding: 0 18px; }
+    .topbar { gap: 14px; padding: 8px 16px; }
+    .topbar-hud { display: none; }
+    .saga-panel { width: 78vw; min-height: 62vh; padding: 30px 26px; }
+    .saga-rail { right: 12px; padding: 14px 9px; }
+    .rail-track { height: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-blob, .panel-orbit, .hint-mouse::after, .hint-ring { animation: none; }
+    html { scroll-behavior: auto; }
+}

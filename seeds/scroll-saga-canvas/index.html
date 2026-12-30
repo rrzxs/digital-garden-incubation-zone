@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Saga Canvas 滚动史诗画布</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="aurora">
+
+    <!-- === 流体渐变背景 === -->
+    <div class="bg-field" aria-hidden="true">
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
+        <div class="bg-blob bg-blob-3"></div>
+        <div class="bg-grain"></div>
+        <canvas id="particle-canvas"></canvas>
+    </div>
+
+    <!-- === 顶部导航 === -->
+    <header class="topbar glass">
+        <div class="topbar-brand">
+            <span class="brand-glyph">▤</span>
+            <span class="brand-name">Scroll&nbsp;Saga&nbsp;Canvas</span>
+        </div>
+        <div class="topbar-hud">
+            <span class="hud-label">VELOCITY</span>
+            <span class="hud-value" id="hud-velocity">0.00</span>
+            <span class="hud-sep">/</span>
+            <span class="hud-label">SAGA</span>
+            <span class="hud-value" id="hud-saga">01</span>
+        </div>
+        <div class="mood-switch" id="mood-switch" title="切换氛围配色">
+            <button class="mood-dot" data-mood="aurora" aria-label="Aurora 配色"></button>
+            <button class="mood-dot" data-mood="ember" aria-label="Ember 配色"></button>
+            <button class="mood-dot" data-mood="abyss" aria-label="Abyss 配色"></button>
+            <button class="mood-dot" data-mood="orchid" aria-label="Orchid 配色"></button>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <!-- === 序幕 Hero === -->
+        <section class="hero">
+            <p class="hero-kicker mono reveal-chars" data-reveal-chars>SAGA · ONE · CANVAS</p>
+            <h1 class="hero-title">
+                <span class="line reveal-chars" data-reveal-chars>每一次滚动</span>
+                <span class="line line-accent reveal-chars" data-reveal-chars>都在书写史诗</span>
+            </h1>
+            <p class="hero-sub reveal-fade">垂直滚动被实时转译为史诗画布上的篇章流动 —— 六块微晶玻璃章节在粘性舞台上巡游，速度形变、字符揭示、多层视差与粒子流场，一切由你的指尖律动驱动。</p>
+            <div class="hero-scroll-hint" id="scroll-hint">
+                <span class="hint-ring"></span>
+                <span class="hint-mouse"></span>
+                <span class="hint-text mono">SCROLL TO BEGIN THE SAGA</span>
+            </div>
+        </section>
+
+        <!-- === 史诗粘性舞台（垂直 → 水平） === -->
+        <section class="saga-stage" id="saga-stage">
+            <div class="saga-viewport">
+                <div class="saga-track" id="saga-track">
+
+                    <article class="saga-panel glass" data-index="0">
+                        <div class="panel-number mono">01</div>
+                        <div class="panel-meta mono">CHAPTER / 呼唤</div>
+                        <h2 class="panel-title">启程之章</h2>
+                        <p class="panel-desc">史诗始于一次轻微的滚动。粘性舞台将垂直动量折叠为水平旅程，第一章在微晶玻璃中苏醒，字符自迷雾中逐个解密浮现。</p>
+                        <div class="panel-tags"><span>sticky</span><span>translate</span><span>awaken</span></div>
+                        <div class="panel-orbit"></div>
+                    </article>
+
+                    <article class="saga-panel glass" data-index="1">
+                        <div class="panel-number mono">02</div>
+                        <div class="panel-meta mono">CHAPTER / 风驰</div>
+                        <h2 class="panel-title">速度形变</h2>
+                        <p class="panel-desc">滚动越快，画布越倾斜、越模糊、越失重；缓步浏览时，一切归于宁静的秩序。速度本身就是叙事的语速，由你决定史诗的呼吸。</p>
+                        <div class="panel-tags"><span>skew</span><span>velocity</span><span>blur</span></div>
+                        <div class="panel-orbit"></div>
+                    </article>
+
+                    <article class="saga-panel glass" data-index="2">
+                        <div class="panel-number mono">03</div>
+                        <div class="panel-meta mono">CHAPTER / 解密</div>
+                        <h2 class="panel-title">乱码揭示</h2>
+                        <p class="panel-desc">每一章标题在抵达时经历一次乱码解密 —— 字符在噪声与真文之间震荡，最终凝聚为可读的铭文，如同封印被缓缓揭开。</p>
+                        <div class="panel-tags"><span>scramble</span><span>glyph</span><span>reveal</span></div>
+                        <div class="panel-orbit"></div>
+                    </article>
+
+                    <article class="saga-panel glass" data-index="3">
+                        <div class="panel-number mono">04</div>
+                        <div class="panel-meta mono">CHAPTER / 纵深</div>
+                        <h2 class="panel-title">多层视差</h2>
+                        <p class="panel-desc">编号、轨道与面板以不同速率运动，构建可被感知的纵深。前景疾驰，背景凝视 —— 你的视線在图层之间穿行。</p>
+                        <div class="panel-tags"><span>parallax</span><span>depth</span><span>layers</span></div>
+                        <div class="panel-orbit"></div>
+                    </article>
+
+                    <article class="saga-panel glass" data-index="4">
+                        <div class="panel-number mono">05</div>
+                        <div class="panel-meta mono">CHAPTER / 洋流</div>
+                        <h2 class="panel-title">粒子流场</h2>
+                        <p class="panel-desc">数百枚粒子在噪声流场中游弋，随滚动速度加速奔涌。它们是史诗的洋流，托举着每一块画布面板前行。</p>
+                        <div class="panel-tags"><span>particles</span><span>noise</span><span>current</span></div>
+                        <div class="panel-orbit"></div>
+                    </article>
+
+                    <article class="saga-panel glass" data-index="5">
+                        <div class="panel-number mono">06</div>
+                        <div class="panel-meta mono">CHAPTER / 终章</div>
+                        <h2 class="panel-title">微晶之匣</h2>
+                        <p class="panel-desc">backdrop-filter 模糊叠加发光描边，让每一章都像悬浮在流体渐变中的微晶玻璃。史诗结束于一块透明的匣子，而匣中装着整个旅程。</p>
+                        <div class="panel-tags"><span>glass</span><span>material</span><span>finale</span></div>
+                        <div class="panel-orbit"></div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- === 终幕 === -->
+        <section class="epilogue">
+            <p class="epilogue-kicker mono reveal-chars" data-reveal-chars>THE SAGA IS YOURS</p>
+            <h2 class="epilogue-title reveal-fade">滚动不止，史诗不熄</h2>
+            <p class="epilogue-sub reveal-fade">回到顶部，以另一种速度再书写一遍 —— 快与慢，会讲出两个不同的故事。</p>
+            <button class="btn-restart glass-strong mono" id="btn-restart">↺ REWRITE THE SAGA</button>
+        </section>
+
+    </main>
+
+    <!-- === 右侧进度轨道 === -->
+    <nav class="saga-rail glass" id="saga-rail" aria-label="史诗章节进度">
+        <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
+        <div class="rail-dots" id="rail-dots"></div>
+        <span class="rail-label mono" id="rail-label">01 / 06</span>
+    </nav>
+
+    <script src="main.js"></script>
+</body>
+</html>

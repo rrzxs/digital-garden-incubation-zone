@@ -271,3 +271,4 @@ audio-logo-kinetoscope
 variable-font-playground
 memory-story-atlas
 ribbon-type-racer
+scroll-saga-canvas
